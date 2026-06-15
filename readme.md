@@ -1,4 +1,1 @@
-hello git
-
-updated file
-
+hello
