@@ -1,0 +1,20 @@
+# Secrets — never commit
+.env
+*.env
+!.env.example
+backend/supabase/functions/.env
+android/local.properties
+# Build / IDE
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/.kotlin/
+*.iml
+.DS_Store
+# Supabase local state
+backend/supabase/.branches/
+backend/supabase/.temp/
+
+# Supabase CLI cache created when the CLI is run from the repo root (the project is in backend/supabase)
+supabase/.temp/

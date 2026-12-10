@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TwinView palette, carried over from the original app: dark industrial surfaces,
+     copper accents, maroon action buttons and brushed-silver primary buttons. -->
+<resources>
+    <color name="tv_bg">#10151B</color>
+    <color name="tv_surface">#151C23</color>
+    <color name="tv_surface_high">#1D262E</color>
+    <color name="tv_track">#26313B</color>
+    <color name="tv_outline">#AEBBC4</color>
+    <color name="tv_outline_soft">#3A4650</color>
+    <color name="tv_card_stroke">#DCE3E8</color>
+    <color name="tv_copper">#D8A27C</color>
+    <color name="tv_copper_dark">#C58B68</color>
+    <color name="tv_maroon">#6A263A</color>
+    <color name="tv_maroon_light">#8A3550</color>
+    <color name="tv_silver">#C7CDD2</color>
+    <color name="tv_ink">#101417</color>
+    <color name="tv_text">#FFFFFF</color>
+    <color name="tv_text_secondary">#B9C0C7</color>
+    <color name="tv_text_muted">#AAB2BD</color>
+    <color name="tv_hint">#AAB4BC</color>
+    <color name="tv_status_ok">#4CAF7A</color>
+    <color name="tv_status_warn">#E0A030</color>
+    <color name="tv_status_bad">#D9534F</color>
+    <color name="tv_status_neutral">#8A949E</color>
+    <color name="tv_status_dim">#5A636B</color>
+    <color name="tv_offline">#5A2A2A</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

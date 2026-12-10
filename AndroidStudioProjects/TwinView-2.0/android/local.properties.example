@@ -1,0 +1,6 @@
+# Copy to local.properties (git-ignored). Android Studio adds sdk.dir automatically.
+# sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_ANON_KEY=YOUR-SUPABASE-ANON-OR-PUBLISHABLE-KEY
+# For the local Supabase stack on the Android emulator use:
+# SUPABASE_URL=http://10.0.2.2:54321

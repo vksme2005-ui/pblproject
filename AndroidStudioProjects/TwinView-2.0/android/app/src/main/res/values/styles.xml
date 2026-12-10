@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- parent="" is required on dotted names without a library parent: otherwise AAPT
+         treats "TwinView.X" as inheriting from a (non-existent) style named "TwinView". -->
+    <!-- Text -->
+    <style name="TwinView.Brand" parent="">
+        <item name="android:textColor">@color/tv_copper</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.15</item>
+    </style>
+
+    <style name="TwinView.Headline" parent="">
+        <item name="android:textColor">@color/tv_text</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TwinView.SectionTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:textColor">@color/tv_copper_dark</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="TwinView.Body" parent="">
+        <item name="android:textColor">@color/tv_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TwinView.Caption" parent="">
+        <item name="android:textColor">@color/tv_text_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TwinView.Label" parent="">
+        <item name="android:textColor">@color/tv_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TwinView.Chip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Containers -->
+    <style name="TwinView.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:background">@drawable/bg_card_dark</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/card_padding</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="TwinView.ActionButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="backgroundTint">@color/tv_maroon</item>
+        <item name="android:textColor">@color/tv_text</item>
+        <item name="iconTint">@color/tv_text</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Brushed-silver primary button from the original login screen. -->
+    <style name="TwinView.SilverButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textColor">@color/tv_ink</item>
+        <item name="android:background">@drawable/bg_button_silver_selector</item>
+        <item name="backgroundTint">@null</item>
+        <item name="iconTint">@color/tv_ink</item>
+    </style>
+
+    <style name="TwinView.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/tv_copper</item>
+        <item name="iconTint">@color/tv_copper</item>
+        <item name="strokeColor">@color/tv_copper_dark</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <style name="TwinView.TextButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/tv_card_stroke</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TwinView.DangerButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/tv_status_bad</item>
+        <item name="iconTint">@color/tv_status_bad</item>
+        <item name="strokeColor">@color/tv_status_bad</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Inputs: rounded dark fields matching the original bg_input_dark look. -->
+    <style name="TwinView.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_input</item>
+        <item name="boxBackgroundColor">@color/tv_surface_high</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="hintTextColor">@color/tv_copper</item>
+        <item name="android:textColorHint">@color/tv_hint</item>
+        <item name="endIconTint">@color/tv_hint</item>
+        <item name="android:layout_marginTop">10dp</item>
+    </style>
+
+    <style name="TwinView.Input.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_input</item>
+        <item name="boxBackgroundColor">@color/tv_surface_high</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="hintTextColor">@color/tv_copper</item>
+        <item name="android:textColorHint">@color/tv_hint</item>
+        <item name="android:layout_marginTop">10dp</item>
+    </style>
+
+    <style name="TwinView.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/tv_surface</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/TwinView.BottomNav.Indicator</item>
+    </style>
+
+    <style name="TwinView.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/tv_maroon</item>
+    </style>
+
+    <style name="TwinView.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/tv_bg</item>
+        <item name="titleTextColor">@color/tv_text</item>
+        <item name="navigationIconTint">@color/tv_text</item>
+    </style>
+</resources>
