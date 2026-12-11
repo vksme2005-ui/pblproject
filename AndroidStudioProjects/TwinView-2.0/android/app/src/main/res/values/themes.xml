@@ -1,0 +1,35 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- TwinView is a dark-only industrial UI (same identity as the original app). -->
+    <style name="Theme.TwinView" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/tv_copper</item>
+        <item name="colorOnPrimary">@color/tv_ink</item>
+        <item name="colorPrimaryContainer">@color/tv_maroon</item>
+        <item name="colorOnPrimaryContainer">@color/tv_text</item>
+        <item name="colorSecondary">@color/tv_maroon_light</item>
+        <item name="colorOnSecondary">@color/tv_text</item>
+        <item name="colorSecondaryContainer">@color/tv_maroon</item>
+        <item name="colorOnSecondaryContainer">@color/tv_text</item>
+        <item name="colorTertiary">@color/tv_silver</item>
+        <item name="colorError">@color/tv_status_bad</item>
+        <item name="android:colorBackground">@color/tv_bg</item>
+        <item name="colorSurface">@color/tv_surface</item>
+        <item name="colorSurfaceContainer">@color/tv_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/tv_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/tv_surface_high</item>
+        <item name="colorOnSurface">@color/tv_text</item>
+        <item name="colorOnSurfaceVariant">@color/tv_text_secondary</item>
+        <item name="colorOutline">@color/tv_outline</item>
+        <item name="colorOutlineVariant">@color/tv_outline_soft</item>
+        <item name="android:statusBarColor" tools:targetApi="34">@android:color/transparent</item>
+        <item name="android:navigationBarColor" tools:targetApi="34">@color/tv_surface</item>
+        <item name="textInputStyle">@style/TwinView.Input</item>
+        <item name="materialButtonStyle">@style/TwinView.ActionButton</item>
+        <item name="bottomNavigationStyle">@style/TwinView.BottomNav</item>
+        <item name="toolbarStyle">@style/TwinView.Toolbar</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    </style>
+
+    <style name="Theme.TwinView.Auth" parent="Theme.TwinView">
+        <item name="android:windowBackground">@drawable/twinview_factory_bg</item>
+    </style>
+</resources>

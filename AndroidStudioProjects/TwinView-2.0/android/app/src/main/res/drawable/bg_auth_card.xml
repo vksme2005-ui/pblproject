@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Login/register card over the factory photo (original bg_card_dark with a stronger edge). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="linear" android:angle="270"
+        android:startColor="#CC101419" android:centerColor="#C8101820" android:endColor="#D810171D" />
+    <corners android:radius="30dp" />
+    <stroke android:width="1.5dp" android:color="#DCE3E8" />
+</shape>
