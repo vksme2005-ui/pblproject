@@ -37,7 +37,7 @@ function validResult(unknown = false) {
       overview: unknown ? null : "A centrifugal pump transfers fluid by rotating an impeller.",
       operating_principle: unknown ? null : "Rotation imparts velocity to fluid, which is converted to pressure in the casing.",
       typical_applications: unknown ? [] : ["General liquid transfer; verify site-specific service."],
-      component_functions: unknown ? [] : [{ component: "impeller", function: "Moves fluid through the pump casing." }],
+      component_functions: unknown ? [] : [{ component: "motor", function: "Drives the pump through its shaft." }],
       inspection_points: unknown ? [] : ["Check for visible leakage and abnormal vibration during an authorized inspection."],
       maintenance_considerations: unknown ? [] : ["Follow the manufacturer service intervals and site isolation procedures."],
       scope_notice: "General only.",
@@ -46,14 +46,14 @@ function validResult(unknown = false) {
   };
 }
 
-function validVisualAssessment() {
+function validVisualAssessment(unknown = false) {
   return {
     schema: "twinview.visual-assessment.v1",
-    unknown_machine: false,
-    machine_category: field("pump", "vision", "pump casing and inlet/outlet geometry"),
-    machine_type: field("Centrifugal pump", "vision", "visible volute casing"),
-    visual_description: field("Compact pump coupled to an electric motor.", "vision", "motor mounted behind a volute-shaped casing"),
-    visible_components: [field("motor", "vision", "electric motor mounted behind pump")],
+    unknown_machine: unknown,
+    machine_category: field(unknown ? null : "pump", unknown ? "none" : "vision", unknown ? null : "pump casing and inlet/outlet geometry"),
+    machine_type: field(unknown ? null : "Centrifugal pump", unknown ? "none" : "vision", unknown ? null : "visible volute casing"),
+    visual_description: field(unknown ? null : "Compact pump coupled to an electric motor.", unknown ? "none" : "vision", unknown ? null : "motor mounted behind a volute-shaped casing"),
+    visible_components: unknown ? [] : [field("motor", "vision", "electric motor mounted behind pump")],
     visible_damage: [],
     uncertainty: [],
   };
@@ -105,7 +105,7 @@ function setup(options: { mode?: Mode; ownerId?: string; sessionId?: string; ima
       if (mode === "invalid") return jsonRes({ choices: [{ message: { content: "not json" } }], usage: {} });
       const requestContent = (body as { messages?: Array<{ content?: Array<{ text?: string }> }> }).messages?.[0]?.content ?? [];
       const visualOnly = requestContent[0]?.text?.includes("VISUAL-ONLY PASS") === true;
-      const payload = visualOnly ? validVisualAssessment() : modelResult;
+      const payload = visualOnly ? validVisualAssessment(options.unknown ?? false) : modelResult;
       const completion = { choices: [{ message: { content: JSON.stringify(payload) } }], usage: { prompt_tokens: 300, completion_tokens: 120 } };
       return jsonRes(completion);
     }
@@ -168,6 +168,7 @@ Deno.test("machine-recognition: clear machine image identifies and persists stru
   strictEqual(data.result.fields.machine_type.verification_status, "visual_estimate_unverified");
   strictEqual(data.result.fields.model_number.verification_status, "ocr_unverified");
   strictEqual(data.result.industrial_intelligence.source, "general_knowledge");
+  strictEqual(data.result.industrial_intelligence.component_functions[0].component, "motor");
   ok(data.result.industrial_intelligence.scope_notice.includes("not verified for this specific asset"));
   ok(data.result.input_fingerprint);
   strictEqual(data.result.visible_damage[0].value, "paint abrasion near base");
@@ -185,6 +186,11 @@ Deno.test("machine-recognition: clear machine image identifies and persists stru
   ok(storagePaths.some((path) => path.endsWith("/processed.jpg")));
   const groqCalls = s.calls.filter((c) => c.url.hostname === "api.groq.com");
   strictEqual(groqCalls.length, 2);
+  const formats = groqCalls.map((call) => (call.body as { response_format: { type: string; json_schema: { strict: boolean; name: string } } }).response_format);
+  strictEqual(formats[0].type, "json_schema");
+  strictEqual(formats[0].json_schema.strict, true);
+  strictEqual(formats[0].json_schema.name, "twinview_visual_assessment_v1");
+  strictEqual(formats[1].json_schema.name, "twinview_machine_recognition_v2");
   const visualPrompt = (groqCalls[0].body as { messages: Array<{ content: Array<{ text?: string }> }> }).messages[0].content[0].text ?? "";
   const fusedPrompt = (groqCalls[1].body as { messages: Array<{ content: Array<{ text?: string }> }> }).messages[0].content[0].text ?? "";
   ok(visualPrompt.includes("VISUAL-ONLY PASS"));
@@ -271,6 +277,26 @@ Deno.test("machine-recognition: unknown machine is represented without invented 
   strictEqual(data.result.fields.model_number.value, null);
   strictEqual(data.result.fields.serial_number.value, null);
   strictEqual(data.result.fields.model_number.source, "none");
+});
+
+Deno.test("machine-recognition: model and serial conflicts with labeled OCR are left unknown", async () => {
+  const s = setup({
+    images: [
+      { id: "machine", client_capture_id: "c1", kind: "full_machine", original_path: `${USER_ID}/${SESSION}/c1/original.jpg`, processed_path: `${USER_ID}/${SESSION}/c1/processed.jpg`, mime_type: "image/jpeg", sha256: "machine", ocr: null },
+      { id: "plate", client_capture_id: "c2", kind: "nameplate", original_path: `${USER_ID}/${SESSION}/c2/original.jpg`, processed_path: `${USER_ID}/${SESSION}/c2/processed.jpg`, mime_type: "image/jpeg", sha256: "plate", ocr: { blocks: [{ lines: [{ text: "TYPE Y3-112-M4 SERIAL NO: SN-44" }] }] } },
+    ],
+  });
+  const conflicting = validResult();
+  conflicting.fields.model_number = field("VISUAL-9", "vision", "visual type marking");
+  conflicting.fields.serial_number = field("VISUAL-SN", "vision", "visual serial marking");
+  s.setModelResult(conflicting);
+  const response = await s.handler(post({ action: "identify", session_id: SESSION }));
+  strictEqual(response.status, 200);
+  const { data } = await response.json();
+  strictEqual(data.result.fields.model_number.value, null);
+  strictEqual(data.result.fields.serial_number.value, null);
+  strictEqual(data.result.fields.model_number.verification_status, "unknown");
+  ok(data.result.fields.model_number.uncertainty.includes("different labeled machine identity"));
 });
 
 Deno.test("machine-recognition: Groq failure persists a retryable error and retry succeeds", async () => {

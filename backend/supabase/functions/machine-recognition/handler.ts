@@ -544,6 +544,7 @@ function normalizeResult(
     category.verification_status = "unknown";
   }
   const components = normalizeList(obj.visible_components, 16, ocrText, false);
+  if (components.some((item) => item.source !== "vision")) throw invalidModelResponse();
   const visualDescription = obj.visual_description === undefined
     ? emptyRecognitionField()
     : normalizeField(obj.visual_description, ocrText, "visual_description");
@@ -551,7 +552,8 @@ function normalizeResult(
   const visibleDamage = normalizeList(obj.visible_damage ?? [], 12, ocrText, false);
   if (visibleDamage.some((item) => item.source !== "vision")) throw invalidModelResponse();
   const specs = normalizeList(obj.technical_specifications, 24, ocrText, true);
-  const industrialIntelligence = normalizeIndustrialIntelligence(obj.industrial_intelligence);
+  const noReliableType = !normalized.machine_category.value && !normalized.machine_type.value;
+  const industrialIntelligence = normalizeIndustrialIntelligence(obj.industrial_intelligence, obj.unknown_machine === true || noReliableType, components);
   const uncertainty = stringList(obj.uncertainty, 12, 240);
   return {
     schema: RESULT_SCHEMA,
@@ -596,6 +598,16 @@ function normalizeField(raw: unknown, ocrText: string, fieldKey?: string): Recog
     !containsEvidence(ocrText, evidence ?? "") ||
     ((exactTranscription || textIdentity) && !containsEvidence(evidence ?? "", value))
   );
+  if (value !== null && exactTranscription && hasConflictingOcrIdentity(ocrText, fieldKey, value)) {
+    return {
+      value: null,
+      confidence: null,
+      source: "none",
+      evidence,
+      uncertainty: "The OCR contains a different labeled machine identity value; this field was left blank for user verification.",
+      verification_status: "unknown",
+    };
+  }
   if ((exactTranscription || textIdentity) && ocrSourceWithoutMatch) {
     return {
       value: null,
@@ -642,9 +654,26 @@ function normalizeField(raw: unknown, ocrText: string, fieldKey?: string): Recog
   return { value, confidence: fieldConfidence, source: normalizedSource, evidence, uncertainty, verification_status: verificationStatus };
 }
 
-function normalizeIndustrialIntelligence(raw: unknown): Record<string, unknown> {
+function normalizeIndustrialIntelligence(
+  raw: unknown,
+  unknownMachine: boolean,
+  visibleComponents: Array<Record<string, unknown>>,
+): Record<string, unknown> {
+  if (unknownMachine) {
+    return {
+      source: "general_knowledge",
+      overview: null,
+      operating_principle: null,
+      typical_applications: [],
+      component_functions: [],
+      inspection_points: [],
+      maintenance_considerations: [],
+      scope_notice: "No reliable machine type was identified, so machine-specific general guidance is unavailable.",
+    };
+  }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw invalidModelResponse();
   const item = raw as Record<string, unknown>;
+  const observedNames = visibleComponents.map((component) => String(component.value ?? "").toLocaleLowerCase());
   const textOrNull = (value: unknown, max: number): string | null => {
     if (value === null) return null;
     if (typeof value !== "string") throw invalidModelResponse();
@@ -656,6 +685,8 @@ function normalizeIndustrialIntelligence(raw: unknown): Record<string, unknown> 
     const component = textOrNull((entry as Record<string, unknown>).component, 100);
     const fn = textOrNull((entry as Record<string, unknown>).function, 400);
     if (!component || !fn) return [];
+    const candidate = component.toLocaleLowerCase();
+    if (!observedNames.some((name) => name === candidate || (name.length >= 3 && candidate.includes(name)) || (candidate.length >= 3 && name.includes(candidate)))) return [];
     return [{ component, function: fn, source: "general_knowledge" }];
   });
   return {
@@ -820,9 +851,26 @@ function stringList(value: unknown, max: number, maxLength: number): string[] {
 }
 
 function containsEvidence(ocrText: string, evidence: string): boolean {
-  const norm = (s: string) => s.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-  const needle = norm(evidence);
-  return !!needle && norm(ocrText).includes(needle);
+  const needle = normalizedEvidence(evidence);
+  return !!needle && normalizedEvidence(ocrText).includes(needle);
+}
+
+function normalizedEvidence(value: string): string {
+  return value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+function hasConflictingOcrIdentity(ocrText: string, fieldKey: string | undefined, candidate: string): boolean {
+  const pattern = fieldKey === "model_number"
+    ? /\b(?:model|type)\s*(?:number|no\.?)?(?:\s*[:=#]\s*|\s+)([A-Z0-9][A-Z0-9./-]{1,})/gi
+    : fieldKey === "serial_number"
+    ? /\b(?:serial(?:\s*(?:number|no\.?)?)?|s\s*\/\s*n|sn)(?:\s*[:=#-]\s*|\s+)([A-Z0-9][A-Z0-9./-]{1,})/gi
+    : null;
+  if (!pattern) return false;
+  const candidateNorm = normalizedEvidence(candidate);
+  for (const match of ocrText.matchAll(pattern)) {
+    if (match[1] && normalizedEvidence(match[1]) !== candidateNorm) return true;
+  }
+  return false;
 }
 
 function bytesToBase64(bytes: Uint8Array): string {

@@ -103,7 +103,13 @@ class MachineCaptureViewModel(
             val list = withContext(Dispatchers.IO) { store.listCaptures(id) }
             val server = withContext(Dispatchers.IO) { store.readServerSessionId(id) }
             if (_state.value.sessionId.isBlank() || _state.value.sessionId == id) {
-                _state.value = _state.value.copy(sessionId = id, captures = list, serverSessionId = server)
+                val current = _state.value
+                val captures = (list + current.captures).distinctBy { it.id }.sortedBy { it.createdAt }
+                _state.value = current.copy(
+                    sessionId = id,
+                    captures = captures,
+                    serverSessionId = server ?: current.serverSessionId,
+                )
             }
         }
     }
@@ -210,8 +216,10 @@ class MachineCaptureViewModel(
             _state.value = _state.value.copy(identifying = true, identificationFailed = false)
             when (val r = sync.identify(sessionId)) {
                 is AppResult.Success -> {
-                    if (_state.value.sessionId == sessionId) _state.value = _state.value.copy(identifying = false, serverSessionId = r.data.sessionId)
-                    _messages.send(CaptureMessage.Identified(r.data))
+                    if (_state.value.sessionId == sessionId) {
+                        _state.value = _state.value.copy(identifying = false, serverSessionId = r.data.sessionId)
+                        _messages.send(CaptureMessage.Identified(r.data))
+                    }
                 }
                 is AppResult.Failure -> {
                     if (_state.value.sessionId == sessionId) _state.value = _state.value.copy(identifying = false, identificationFailed = true)
