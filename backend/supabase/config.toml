@@ -22,7 +22,7 @@ port = 54323
 
 [storage]
 enabled = true
-file_size_limit = "20MiB"
+file_size_limit = "25MiB"
 
 [auth]
 enabled = true
@@ -61,4 +61,7 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.machine-recognition]
+verify_jwt = true
+
+[functions.asset-intelligence-summary]
 verify_jwt = true

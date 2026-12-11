@@ -3,6 +3,7 @@ package com.twinview.app.data
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
+import com.twinview.app.R
 import com.twinview.app.data.mapper.Mappers
 import com.twinview.app.data.remote.ApiSource
 import com.twinview.app.data.remote.ErrorMapper
@@ -14,6 +15,7 @@ import com.twinview.app.data.remote.dto.MaintenanceDto
 import com.twinview.app.domain.model.*
 import com.twinview.app.domain.result.AppError
 import com.twinview.app.domain.result.ConflictReason
+import com.twinview.app.ui.common.backendReadinessMessageRes
 import com.twinview.app.domain.validation.Field
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -130,6 +132,13 @@ class MappersAndErrorsTest {
         assertTrue(errors.fromHttp(503, """{"error":{"code":"ai_not_configured","message":"No AI provider"}}""", ApiSource.FUNCTIONS) is AppError.BackendNotReady)
         assertTrue(errors.fromHttp(502, """{"error":{"code":"ai_unavailable","message":"down"}}""", ApiSource.FUNCTIONS) is AppError.ServiceUnavailable)
         assertTrue(errors.fromHttp(422, """{"error":{"code":"validation_failed","message":"message is required."}}""", ApiSource.FUNCTIONS) is AppError.Rejected)
+    }
+
+    @Test fun backendReadinessErrorsNameTheMissingPrerequisite() {
+        assertEquals(R.string.error_backend_schema_not_ready, backendReadinessMessageRes("[PGRST205] missing table"))
+        assertEquals(R.string.error_backend_function_not_ready, backendReadinessMessageRes("[NOT_FOUND] Function not found"))
+        assertEquals(R.string.error_backend_storage_not_ready, backendReadinessMessageRes("[Bucket not found]"))
+        assertEquals(R.string.error_backend_ai_not_ready, backendReadinessMessageRes("[ai_not_configured] no provider key"))
     }
 
     @Test fun missingBackendObjectsAreNotReportedAsMissingRecords() {

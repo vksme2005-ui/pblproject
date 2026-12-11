@@ -116,6 +116,33 @@ data class AssetInput(
 
 data class AssetImage(val id: String, val assetId: String, val storagePath: String, val createdAt: Instant)
 
+data class AssetDocument(
+    val id: String,
+    val assetId: String,
+    val fileName: String,
+    val mimeType: String,
+    val storagePath: String,
+    val sizeBytes: Long,
+    val uploadedAt: Instant,
+)
+
+data class AssetTimelineEvent(
+    val id: String,
+    val eventType: String,
+    val title: String,
+    val detail: String?,
+    val sourceId: String?,
+    val at: Instant,
+)
+
+data class AssetIntelligenceSummary(
+    val assetId: String,
+    val summary: String,
+    val provider: AiProviderId?,
+    val model: String,
+    val generatedAt: Instant,
+)
+
 data class ChecklistItem(val item: String, val ok: Boolean?, val note: String? = null)
 
 object DefaultChecklist {
@@ -280,6 +307,9 @@ data class RecognitionImageInfo(
 )
 
 data class RecognitionSessionDetail(val session: RecognitionSessionInfo, val images: List<RecognitionImageInfo>)
+
+data class RecognitionProfileImage(val kind: String, val originalUrl: String?, val processedUrl: String?)
+data class RecognitionProfile(val session: RecognitionSessionInfo, val images: List<RecognitionProfileImage>)
 
 /** Everything needed to upload one photo; bytes are read lazily from the device store. */
 class RecognitionImageUpload(

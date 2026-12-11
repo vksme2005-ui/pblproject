@@ -59,6 +59,13 @@ private class FakeAssets : AssetRepository {
     override suspend fun addImage(assetId: String, jpeg: ByteArray, width: Int, height: Int): AppResult<AssetImage> = AppResult.Failure(AppError.Forbidden)
     override suspend fun deleteImage(image: AssetImage) = AppResult.Success(Unit)
     override suspend fun imageUrl(storagePath: String) = AppResult.Success("https://x")
+    override suspend fun listDocuments(assetId: String) = AppResult.Success(emptyList<AssetDocument>())
+    override suspend fun addDocument(assetId: String, fileName: String, mimeType: String, bytes: ByteArray): AppResult<AssetDocument> = AppResult.Failure(AppError.Forbidden)
+    override suspend fun deleteDocument(document: AssetDocument) = AppResult.Success(Unit)
+    override suspend fun documentUrl(storagePath: String) = AppResult.Success("https://x")
+    override suspend fun listTimeline(assetId: String) = AppResult.Success(emptyList<AssetTimelineEvent>())
+    override suspend fun getIntelligenceSummary(assetId: String) = AppResult.Success(null)
+    override suspend fun generateIntelligenceSummary(assetId: String): AppResult<AssetIntelligenceSummary> = AppResult.Failure(AppError.Forbidden)
 }
 
 private fun <T> AppResult<T>.fieldErrors(): Map<Field, Issue> =

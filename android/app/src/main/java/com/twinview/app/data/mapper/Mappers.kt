@@ -19,6 +19,51 @@ object Mappers {
 
     fun date(s: String?): LocalDate? = s?.let { runCatching { LocalDate.parse(it.take(10)) }.getOrNull() }
 
+    /** Null, JSON null, empty objects, and non-object payloads mean no saved AI/OCR result. */
+    private fun JsonElement?.nonEmptyObjectJson(): String? {
+        if (this == null || isJsonNull || !isJsonObject) return null
+        return asJsonObject.takeIf { it.size() > 0 }?.toString()
+    }
+
+    fun recognitionSession(d: RecognitionSessionDto): RecognitionSessionInfo? {
+        val id = d.id ?: return null
+        val clientSessionId = d.clientSessionId ?: return null
+        return RecognitionSessionInfo(
+            id = id,
+            clientSessionId = clientSessionId,
+            status = d.status?.takeIf(String::isNotBlank) ?: "draft",
+            pipelineVersion = d.pipelineVersion.orEmpty(),
+            recognitionEngine = d.recognitionEngine,
+            ocrResultsJson = d.ocrResults.nonEmptyObjectJson(),
+            recognitionResultJson = d.recognitionResult.nonEmptyObjectJson(),
+            recognitionError = d.recognitionError,
+            confirmedAssetId = d.confirmedAssetId,
+            createdAt = instant(d.createdAt),
+            updatedAt = instant(d.updatedAt),
+        )
+    }
+
+    /** Rejects incomplete function responses instead of presenting them as successful AI output. */
+    fun machineIdentificationReply(d: MachineRecognitionDataDto?): MachineIdentificationReply? {
+        val data = d ?: return null
+        val sessionId = data.sessionId?.takeIf(String::isNotBlank) ?: return null
+        val result = data.result
+            ?.takeIf { !it.isJsonNull && it.isJsonObject }
+            ?.asJsonObject
+            ?.takeIf { it.size() > 0 }
+            ?: return null
+        val schema = result.get("schema")
+            ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
+            ?.asString
+        val unknownMachine = result.get("unknown_machine")
+            ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }
+            ?.asBoolean
+        if (schema !in MACHINE_RECOGNITION_SCHEMAS || unknownMachine == null) return null
+        return MachineIdentificationReply(sessionId, result.toString(), data.cached == true)
+    }
+
+    private val MACHINE_RECOGNITION_SCHEMAS = setOf("twinview.machine-recognition.v1", "twinview.machine-recognition.v2")
+
     fun user(dto: UserDto?): User? {
         val id = dto?.id ?: return null
         return User(id, dto.email.orEmpty())
@@ -69,6 +114,53 @@ object Mappers {
         val asset = d.assetId ?: return null
         val path = d.storagePath ?: return null
         return AssetImage(id, asset, path, instant(d.createdAt) ?: Instant.EPOCH)
+    }
+
+    fun assetDocument(d: AssetDocumentDto): AssetDocument? {
+        val id = d.id ?: return null
+        return AssetDocument(
+            id = id,
+            assetId = d.assetId ?: return null,
+            fileName = d.fileName ?: return null,
+            mimeType = d.mimeType.orEmpty(),
+            storagePath = d.storagePath ?: return null,
+            sizeBytes = d.sizeBytes ?: 0L,
+            uploadedAt = instant(d.uploadedAt) ?: Instant.EPOCH,
+        )
+    }
+
+    fun assetTimelineEvent(d: AssetTimelineEventDto): AssetTimelineEvent? {
+        val id = d.id ?: return null
+        return AssetTimelineEvent(
+            id = id,
+            eventType = d.eventType.orEmpty(),
+            title = d.title.orEmpty(),
+            detail = d.detail,
+            sourceId = d.sourceId,
+            at = instant(d.eventAt) ?: Instant.EPOCH,
+        )
+    }
+
+    fun assetIntelligenceSummary(d: AssetIntelligenceSummaryDto): AssetIntelligenceSummary? {
+        val text = d.summary?.takeIf(String::isNotBlank) ?: return null
+        return AssetIntelligenceSummary(
+            assetId = d.assetId ?: return null,
+            summary = text,
+            provider = AiProviderId.fromOrNull(d.provider),
+            model = d.model.orEmpty(),
+            generatedAt = instant(d.generatedAt) ?: Instant.EPOCH,
+        )
+    }
+
+    fun assetIntelligenceSummary(d: AssetIntelligenceSummaryResponseDto): AssetIntelligenceSummary? {
+        val text = d.summary?.takeIf(String::isNotBlank) ?: return null
+        return AssetIntelligenceSummary(
+            assetId = d.assetId ?: return null,
+            summary = text,
+            provider = AiProviderId.fromOrNull(d.provider),
+            model = d.model.orEmpty(),
+            generatedAt = instant(d.generatedAt) ?: Instant.EPOCH,
+        )
     }
 
     fun inspection(d: InspectionDto): Inspection? {

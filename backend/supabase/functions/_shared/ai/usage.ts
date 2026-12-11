@@ -24,7 +24,7 @@ export async function enforceDailyLimit(serviceDb: SupabaseRest, userId: string,
 export async function recordUsage(
   serviceDb: SupabaseRest,
   userId: string,
-  feature: "chat" | "inspection_summary" | "report",
+  feature: "chat" | "inspection_summary" | "asset_summary" | "report",
   attempts: Attempt[],
   result: CompletionResult | null,
   conversationId: string | null = null,

@@ -2,6 +2,7 @@ package com.twinview.app.ui.recognition
 
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,7 +13,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DiffUtil
@@ -41,6 +44,7 @@ import com.twinview.app.ui.common.appViewModels
 import com.twinview.app.ui.common.collectWhileStarted
 import com.twinview.app.ui.common.toMessage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,6 +54,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
+import java.util.UUID
 
 data class CaptureUiState(
     val sessionId: String = "",
@@ -82,17 +87,24 @@ class MachineCaptureViewModel(
     private val store: CaptureStore,
     private val processor: CaptureProcessor,
     private val sync: RecognitionSync,
+    private val handle: SavedStateHandle,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(CaptureUiState())
+    private val launchSessionId = handle.get<String>(MachineCaptureFragment.ARG_SESSION)
+        ?.let { runCatching { UUID.fromString(it).toString() }.getOrNull() }
+        ?: UUID.randomUUID().toString().also { handle[MachineCaptureFragment.ARG_SESSION] = it }
+    private val _state = MutableStateFlow(CaptureUiState(sessionId = launchSessionId))
     val state: StateFlow<CaptureUiState> = _state.asStateFlow()
     private val _messages = Channel<CaptureMessage>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
 
     init {
         viewModelScope.launch {
-            val (id, list) = withContext(Dispatchers.IO) { store.currentSessionId().let { it to store.listCaptures(it) } }
+            val id = withContext(Dispatchers.IO) { store.openSession(launchSessionId) }
+            val list = withContext(Dispatchers.IO) { store.listCaptures(id) }
             val server = withContext(Dispatchers.IO) { store.readServerSessionId(id) }
-            _state.value = _state.value.copy(sessionId = id, captures = list, serverSessionId = server)
+            if (_state.value.sessionId.isBlank() || _state.value.sessionId == id) {
+                _state.value = _state.value.copy(sessionId = id, captures = list, serverSessionId = server)
+            }
         }
     }
 
@@ -105,18 +117,24 @@ class MachineCaptureViewModel(
         val kind = _state.value.kind
         viewModelScope.launch {
             val session = _state.value.sessionId.ifEmpty { withContext(Dispatchers.IO) { store.currentSessionId() } }
+            if (_state.value.sessionId.isBlank()) _state.value = _state.value.copy(sessionId = session)
+            if (_state.value.sessionId != session) return@launch
             _state.value = _state.value.copy(processing = _state.value.processing + uris.size)
             for (uri in uris) {
                 when (val r = processor.ingest(session, uri, kind, source)) {
                     is IngestResult.Stored -> {
-                        _state.value = _state.value.copy(captures = _state.value.captures + r.record)
+                        if (_state.value.sessionId == session) {
+                            _state.value = _state.value.copy(captures = _state.value.captures + r.record)
+                        }
                         if (r.record.status == CaptureStatus.PROCESSING_FAILED) say("Photo kept, but it could not be processed: ${r.record.error}")
                         else if (r.record.assessment?.verdict == QualityVerdict.RETAKE) say("Quality too low for recognition - please take another photo.")
                         else if (r.record.ocr?.status == OcrRunStatus.FAILED) say("Photo kept, but its text could not be read: ${r.record.ocr.error}")
                     }
                     is IngestResult.Rejected -> say(r.reason)
                 }
-                _state.value = _state.value.copy(processing = _state.value.processing - 1)
+                if (_state.value.sessionId == session) {
+                    _state.value = _state.value.copy(processing = (_state.value.processing - 1).coerceAtLeast(0))
+                }
             }
         }
     }
@@ -142,18 +160,42 @@ class MachineCaptureViewModel(
         }
     }
 
+    /** Ensures Review has local ML Kit OCR, including photos captured before choosing Nameplate. */
+    suspend fun prepareNameplateReview(): String? {
+        val initial = _state.value
+        // Gallery ingestion can finish before the ViewModel's initial session load. Recover the
+        // session from its persisted capture so Review never navigates with an empty argument.
+        val knownSession = initial.sessionId.ifBlank { initial.captures.lastOrNull()?.sessionId.orEmpty() }
+        val session = knownSession.ifBlank { withContext(Dispatchers.IO) { store.currentSessionId() } }
+        val captures = withContext(Dispatchers.IO) { store.listCaptures(session) }
+        if (session.isBlank() || captures.isEmpty()) return null
+        val current = initial.copy(sessionId = session, captures = captures)
+        _state.value = current
+        if (current.hasNameplateText || current.processing > 0) return session
+        val candidate = current.captures.lastOrNull { it.kind == PhotoKind.NAMEPLATE } ?: current.captures.last()
+        _state.value = current.copy(processing = current.processing + 1)
+        val updated = runCatching { processor.readText(candidate) }.getOrNull()
+        val latest = _state.value
+        _state.value = latest.copy(
+            processing = (latest.processing - 1).coerceAtLeast(0),
+            captures = updated?.let { result -> latest.captures.map { if (it.id == result.id) result else it } } ?: latest.captures,
+        )
+        return session
+    }
+
     /** Uploads this machine's photos, metadata and OCR to the user's private recognition storage. */
     fun saveToServer() {
-        if (_state.value.syncing || _state.value.captures.isEmpty()) return
+        val sessionId = _state.value.sessionId
+        if (sessionId.isBlank() || _state.value.syncing || _state.value.captures.isEmpty()) return
         viewModelScope.launch {
             _state.value = _state.value.copy(syncing = true)
-            when (val r = sync.sync(_state.value.sessionId)) {
+            when (val r = sync.sync(sessionId)) {
                 is AppResult.Success -> {
-                    _state.value = _state.value.copy(syncing = false, serverSessionId = r.data.id)
+                    if (_state.value.sessionId == sessionId) _state.value = _state.value.copy(syncing = false, serverSessionId = r.data.id)
                     say("Saved ${_state.value.captures.size} photo(s) to your private recognition storage. No asset was created.")
                 }
                 is AppResult.Failure -> {
-                    _state.value = _state.value.copy(syncing = false)
+                    if (_state.value.sessionId == sessionId) _state.value = _state.value.copy(syncing = false)
                     _messages.send(CaptureMessage.Error(r.error))
                 }
             }
@@ -162,16 +204,17 @@ class MachineCaptureViewModel(
 
     fun identifyMachine() {
         val current = _state.value
-        if (current.identifying || current.processing > 0 || current.captures.isEmpty()) return
+        if (current.sessionId.isBlank() || current.identifying || current.processing > 0 || current.captures.isEmpty()) return
+        val sessionId = current.sessionId
         viewModelScope.launch {
             _state.value = _state.value.copy(identifying = true, identificationFailed = false)
-            when (val r = sync.identify(_state.value.sessionId)) {
+            when (val r = sync.identify(sessionId)) {
                 is AppResult.Success -> {
-                    _state.value = _state.value.copy(identifying = false, serverSessionId = r.data.sessionId)
+                    if (_state.value.sessionId == sessionId) _state.value = _state.value.copy(identifying = false, serverSessionId = r.data.sessionId)
                     _messages.send(CaptureMessage.Identified(r.data))
                 }
                 is AppResult.Failure -> {
-                    _state.value = _state.value.copy(identifying = false, identificationFailed = true)
+                    if (_state.value.sessionId == sessionId) _state.value = _state.value.copy(identifying = false, identificationFailed = true)
                     _messages.send(CaptureMessage.Error(r.error))
                 }
             }
@@ -182,7 +225,16 @@ class MachineCaptureViewModel(
     fun newMachine() {
         viewModelScope.launch {
             val id = withContext(Dispatchers.IO) { store.newSession() }
-            _state.value = _state.value.copy(sessionId = id, captures = emptyList(), serverSessionId = null)
+            handle[MachineCaptureFragment.ARG_SESSION] = id
+            _state.value = _state.value.copy(
+                sessionId = id,
+                captures = emptyList(),
+                processing = 0,
+                syncing = false,
+                identifying = false,
+                identificationFailed = false,
+                serverSessionId = null,
+            )
         }
     }
 
@@ -193,7 +245,7 @@ class MachineCaptureViewModel(
 class MachineCaptureFragment : Fragment() {
     private var _b: FragmentMachineCaptureBinding? = null
     private val b get() = _b!!
-    private val vm by appViewModels { c, _ -> MachineCaptureViewModel(c.captureStore, c.captureProcessor, c.recognitionSync) }
+    private val vm by appViewModels { c, h -> MachineCaptureViewModel(c.captureStore, c.captureProcessor, c.recognitionSync, h) }
     private var pendingCapture: Uri? = null
 
     private val pickImages = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PICK)) { uris ->
@@ -226,7 +278,27 @@ class MachineCaptureFragment : Fragment() {
         b.btnCamera.setOnClickListener { capture() }
         b.btnGallery.setOnClickListener { pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         b.btnReviewNameplate.setOnClickListener {
-            findNavController().navigate(R.id.nameplateReviewFragment, bundleOf("sessionId" to vm.state.value.sessionId))
+            Log.i(REVIEW_LOG_TAG, "Review nameplate button clicked")
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    val sessionId = vm.prepareNameplateReview()
+                    if (sessionId.isNullOrBlank()) {
+                        Log.w(REVIEW_LOG_TAG, "Review stopped: no local capture session was found")
+                        Toast.makeText(requireContext(), R.string.capture_review_unavailable, Toast.LENGTH_LONG).show()
+                        return@launch
+                    }
+                    findNavController().navigate(
+                        R.id.nameplateReviewFragment,
+                        bundleOf(NameplateReviewFragment.ARG_SESSION to sessionId),
+                    )
+                    Log.i(REVIEW_LOG_TAG, "Navigated to nameplate review")
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Log.e(REVIEW_LOG_TAG, "Could not open nameplate review", error)
+                    Toast.makeText(requireContext(), R.string.capture_review_failed, Toast.LENGTH_LONG).show()
+                }
+            }
         }
         b.btnSave.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
@@ -262,7 +334,7 @@ class MachineCaptureFragment : Fragment() {
             b.tvSummary.visibility = if (s.captures.isEmpty()) View.GONE else View.VISIBLE
             adapter.submitList(s.captures)
             b.actionsRow.visibility = if (s.captures.isEmpty()) View.GONE else View.VISIBLE
-            b.btnReviewNameplate.isEnabled = s.hasNameplateText && s.processing == 0
+            b.btnReviewNameplate.isEnabled = s.captures.isNotEmpty() && s.processing == 0
             b.btnSave.isEnabled = !s.syncing && s.processing == 0
             b.btnSave.setText(if (s.syncing) R.string.capture_saving else if (s.serverSessionId != null) R.string.capture_save_again else R.string.capture_save)
             b.btnIdentifyMachine.isEnabled = s.captures.isNotEmpty() && s.processing == 0 && !s.syncing && !s.identifying
@@ -380,7 +452,9 @@ class MachineCaptureFragment : Fragment() {
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 
-    private companion object {
+    companion object {
+        const val ARG_SESSION = "captureSessionId"
+        const val REVIEW_LOG_TAG = "MachineCaptureReview"
         const val KEY_CAPTURE = "pending_machine_capture"
         const val KEY_RECOGNITION_SESSION = "recognitionSessionId"
         const val KEY_RECOGNITION_RESULT = "recognitionResultJson"

@@ -31,7 +31,7 @@ class InspectionRepositoryImpl(
         val q = buildMap {
             put("select", WITH_ASSET_NAME)
             put("order", "inspected_at.desc")
-            put("limit", "200")
+            put("limit", "1000")
             assetId?.let { put("asset_id", eq(it)) }
         }
         return caller.call(ApiSource.REST) { rest.inspections(q) }.many(Mappers::inspection)
@@ -64,7 +64,7 @@ class MaintenanceRepositoryImpl(
         val q = buildMap {
             put("select", WITH_ASSET_NAME)
             put("order", "performed_on.desc.nullsfirst,created_at.desc")
-            put("limit", "300")
+            put("limit", "1000")
             assetId?.let { put("asset_id", eq(it)) }
         }
         return caller.call(ApiSource.REST) { rest.maintenance(q) }.many(Mappers::maintenance)

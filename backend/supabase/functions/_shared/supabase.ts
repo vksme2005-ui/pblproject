@@ -76,6 +76,19 @@ export class SupabaseRest {
     return body ?? [];
   }
 
+  async upsert<T>(table: string, rows: unknown, conflict: string): Promise<T[]> {
+    const qs = new URLSearchParams({ on_conflict: conflict }).toString();
+    const { body } = await this.send<T[]>(`/rest/v1/${table}?${qs}`, {
+      method: "POST",
+      headers: this.headers({
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=representation",
+      }),
+      body: JSON.stringify(rows),
+    });
+    return body ?? [];
+  }
+
   async update<T>(table: string, filter: Record<string, string>, patch: unknown): Promise<T[]> {
     const qs = new URLSearchParams(filter).toString();
     const { body } = await this.send<T[]>(`/rest/v1/${table}?${qs}`, {

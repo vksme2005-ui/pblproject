@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -40,6 +41,7 @@ import com.twinview.app.ui.common.pickDate
 import com.twinview.app.ui.common.render
 import com.twinview.app.ui.common.showError
 import com.twinview.app.ui.common.snack
+import com.twinview.app.ui.recognition.MachineCaptureFragment
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,6 +52,7 @@ import kotlinx.coroutines.launch
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import java.util.UUID
 
 data class AssetEditInit(
     val form: AssetForm,
@@ -63,65 +66,124 @@ data class MachineIdentificationField(
     val source: String,
     val evidence: String?,
     val uncertainty: String?,
+    val verificationStatus: String,
 )
 
 data class MachineIdentificationSpecification(
     val display: String,
     val source: String,
     val confidence: Double?,
+    val evidence: String?,
+    val verificationStatus: String,
+)
+
+data class IndustrialIntelligence(
+    val overview: String?,
+    val operatingPrinciple: String?,
+    val typicalApplications: List<String>,
+    val componentFunctions: List<Pair<String, String>>,
+    val inspectionPoints: List<String>,
+    val maintenanceConsiderations: List<String>,
+    val scopeNotice: String?,
 )
 
 data class MachineIdentificationReview(
-    val confidence: Double,
+    val confidence: Double?,
     val unknownMachine: Boolean,
     val fields: Map<String, MachineIdentificationField>,
     val components: List<MachineIdentificationField>,
     val specifications: List<MachineIdentificationSpecification>,
+    val industrialIntelligence: IndustrialIntelligence?,
     val uncertainty: List<String>,
 ) {
     companion object {
         fun parse(json: String): MachineIdentificationReview? = runCatching {
-            val root = JsonParser.parseString(json).asJsonObject
-            require(root.get("schema")?.asString == "twinview.machine-recognition.v1")
-            val fieldsObj = root.getAsJsonObject("fields")
+            val rootElement = JsonParser.parseString(json)
+            require(rootElement.isJsonObject)
+            val root = rootElement.asJsonObject
+            fun string(element: com.google.gson.JsonElement?): String? = element
+                ?.takeIf { !it.isJsonNull && it.isJsonPrimitive && (it.asJsonPrimitive.isString || it.asJsonPrimitive.isNumber) }
+                ?.asString
+            fun number(element: com.google.gson.JsonElement?): Double? = element
+                ?.takeIf { !it.isJsonNull && it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+                ?.asDouble
+                ?.takeIf(Double::isFinite)
+            fun boolean(element: com.google.gson.JsonElement?): Boolean? = element
+                ?.takeIf { !it.isJsonNull && it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }
+                ?.asBoolean
+            require(string(root.get("schema")) in setOf("twinview.machine-recognition.v1", "twinview.machine-recognition.v2"))
+            val fieldsObj = root.get("fields")?.takeIf { it.isJsonObject }?.asJsonObject
             fun field(obj: JsonObject?): MachineIdentificationField {
-                fun string(key: String): String? = obj?.get(key)?.takeUnless { it is JsonNull || it.isJsonNull }?.asString
-                val confidence = obj?.get("confidence")?.takeUnless { it.isJsonNull }?.asDouble
+                fun value(key: String): String? = string(obj?.get(key))
+                val confidence = number(obj?.get("confidence"))
                 return MachineIdentificationField(
-                    value = string("value"), confidence = confidence, source = string("source") ?: "none",
-                    evidence = string("evidence"), uncertainty = string("uncertainty"),
+                    value = value("value"), confidence = confidence, source = value("source") ?: "none",
+                    evidence = value("evidence"), uncertainty = value("uncertainty"),
+                    verificationStatus = value("verification_status") ?: when (value("source")) {
+                        "ocr" -> "ocr_unverified"
+                        "vision" -> "visual_estimate_unverified"
+                        "ocr_vision" -> "cross_checked_unverified"
+                        "user" -> "user_confirmed"
+                        else -> "unknown"
+                    },
                 )
             }
-            val fields = fieldsObj.entrySet().associate { (key, value) ->
+            val fields = fieldsObj?.entrySet()?.associate { (key, value) ->
                 key to field(value.takeIf { it.isJsonObject }?.asJsonObject)
-            }
-            val components = root.getAsJsonArray("visible_components")?.mapNotNull { item ->
+            }.orEmpty()
+            val components = root.get("visible_components")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { item ->
                 item.takeIf { it.isJsonObject }?.asJsonObject?.let(::field)
             }.orEmpty()
-            val specs = root.getAsJsonArray("technical_specifications")?.mapNotNull { item ->
+            val specs = root.get("technical_specifications")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { item ->
                 val spec = item.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
-                val name = spec.get("name")?.takeUnless { it.isJsonNull }?.asString ?: return@mapNotNull null
-                val value = spec.get("value")?.takeUnless { it.isJsonNull }?.asString ?: return@mapNotNull null
-                val unit = spec.get("unit")?.takeUnless { it.isJsonNull }?.asString.orEmpty()
+                val name = string(spec.get("name")) ?: return@mapNotNull null
+                val value = string(spec.get("value")) ?: return@mapNotNull null
+                val unit = string(spec.get("unit")).orEmpty()
                 MachineIdentificationSpecification(
                     display = "$name: $value${if (unit.isBlank()) "" else " $unit"}",
-                    source = spec.get("source")?.takeUnless { it.isJsonNull }?.asString ?: "none",
-                    confidence = spec.get("confidence")?.takeUnless { it.isJsonNull }?.asDouble,
+                    source = string(spec.get("source")) ?: "none",
+                    confidence = number(spec.get("confidence")),
+                    evidence = string(spec.get("evidence")),
+                    verificationStatus = string(spec.get("verification_status")) ?: when (string(spec.get("source"))) {
+                        "ocr" -> "ocr_unverified"
+                        "vision" -> "visual_estimate_unverified"
+                        "ocr_vision" -> "cross_checked_unverified"
+                        else -> "unknown"
+                    },
                 )
             }.orEmpty()
-            val uncertainty = root.getAsJsonArray("uncertainty")?.mapNotNull { if (it.isJsonPrimitive) it.asString else null }.orEmpty()
+            val industrial = root.get("industrial_intelligence")?.takeIf { it.isJsonObject }?.asJsonObject?.let { info ->
+                fun strings(key: String) = info.get(key)?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull(::string).orEmpty()
+                val componentFunctions = info.get("component_functions")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { entry ->
+                    val function = entry.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
+                    val component = string(function.get("component")) ?: return@mapNotNull null
+                    val description = string(function.get("function")) ?: return@mapNotNull null
+                    component to description
+                }.orEmpty()
+                IndustrialIntelligence(
+                    overview = string(info.get("overview")),
+                    operatingPrinciple = string(info.get("operating_principle")),
+                    typicalApplications = strings("typical_applications"),
+                    componentFunctions = componentFunctions,
+                    inspectionPoints = strings("inspection_points"),
+                    maintenanceConsiderations = strings("maintenance_considerations"),
+                    scopeNotice = string(info.get("scope_notice")),
+                )
+            }
+            val uncertainty = root.get("uncertainty")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { string(it) }.orEmpty()
             MachineIdentificationReview(
-                confidence = root.get("confidence")?.asDouble ?: 0.0,
-                unknownMachine = root.get("unknown_machine")?.asBoolean ?: true,
+                confidence = number(root.get("confidence")),
+                unknownMachine = boolean(root.get("unknown_machine")) ?: true,
                 fields = fields,
                 components = components,
                 specifications = specs,
+                industrialIntelligence = industrial,
                 uncertainty = uncertainty,
             )
         }.getOrNull()
     }
 
-    fun field(key: String) = fields[key] ?: MachineIdentificationField(null, null, "none", null, null)
+    fun field(key: String) = fields[key] ?: MachineIdentificationField(null, null, "none", null, null, "unknown")
 }
 
 sealed interface AssetEditEvent {
@@ -194,6 +256,14 @@ class AssetEditViewModel(
         val notes = buildList {
             review.field("industrial_application").value?.let { add("Industrial application: $it") }
             if (review.components.isNotEmpty()) add("Visible components: ${review.components.mapNotNull { it.value }.joinToString(", ")}")
+            review.industrialIntelligence?.let { info ->
+                info.overview?.let { add("General machine overview (AI knowledge; not asset-verified): $it") }
+                info.operatingPrinciple?.let { add("General operating principle (AI knowledge; not asset-verified): $it") }
+                if (info.typicalApplications.isNotEmpty()) add("Typical applications (general guidance): ${info.typicalApplications.joinToString(", ")}")
+                if (info.inspectionPoints.isNotEmpty()) add("Suggested inspection points (general guidance): ${info.inspectionPoints.joinToString(", ")}")
+                if (info.maintenanceConsiderations.isNotEmpty()) add("Maintenance considerations (general guidance): ${info.maintenanceConsiderations.joinToString("; ")}")
+                info.scopeNotice?.let { add("Industrial guidance scope: $it") }
+            }
         }.joinToString("\n")
         return form.copy(
             name = designation ?: type ?: form.name,
@@ -250,7 +320,12 @@ class AssetEditFragment : Fragment() {
         populated = false
         if (vm.assetId != null) requireActivity().title = getString(R.string.edit_asset_title)
         b.btnIdentifyFromPhoto.visibility = if (vm.assetId == null) View.VISIBLE else View.GONE
-        b.btnIdentifyFromPhoto.setOnClickListener { findNavController().navigate(R.id.machineCaptureFragment) }
+        b.btnIdentifyFromPhoto.setOnClickListener {
+            findNavController().navigate(
+                R.id.machineCaptureFragment,
+                bundleOf(MachineCaptureFragment.ARG_SESSION to UUID.randomUUID().toString()),
+            )
+        }
         b.btnSave.setOnClickListener {
             collectForm()
             if (vm.recognitionSessionId != null) {
@@ -357,7 +432,11 @@ class AssetEditFragment : Fragment() {
             "user" -> "User entered"
             else -> "Not found"
         }
-        fun confidence(field: MachineIdentificationField) = field.confidence?.let { " · model confidence ${(it * 100).toInt()}%" }.orEmpty()
+        fun confidence(field: MachineIdentificationField): String = buildString {
+            field.confidence?.let { append(" · AI estimate ${(it * 100).toInt()}%") }
+            append(" · ${field.verificationStatus.replace('_', ' ')}")
+            field.evidence?.takeIf(String::isNotBlank)?.let { append(" · Evidence: $it") }
+        }
         val initialName = review.field("designation").value ?: review.field("machine_type").value
         val initialManufacturer = review.field("manufacturer").value ?: review.field("brand").value
         val initialCategory = review.field("machine_category").value
@@ -370,7 +449,8 @@ class AssetEditFragment : Fragment() {
             Triple("Serial number", review.field("serial_number"), b.etSerial.text?.toString().orEmpty() != review.field("serial_number").value.orEmpty()),
         )
         val lines = mutableListOf<String>()
-        lines += "Groq Vision estimate: ${(review.confidence * 100).toInt()}% model confidence${if (review.unknownMachine) " · machine not identified" else ""}. Review each value before saving."
+        val overallConfidence = review.confidence?.let { "${(it * 100).toInt()}% model confidence" } ?: "model confidence unavailable"
+        lines += "Groq Vision estimate: $overallConfidence${if (review.unknownMachine) " · machine not identified" else ""}. Review each value before saving."
         rows.forEach { (label, field, changed) ->
             val value = when (label) {
                 "Category" -> field.value?.let { slug -> categories.firstOrNull { it.slug == slug }?.label ?: slug }
@@ -392,7 +472,7 @@ class AssetEditFragment : Fragment() {
             val changed = b.etSpecs.text?.toString().orEmpty() != initialSpecs
             lines += if (changed) "Technical specifications: ${b.etSpecs.text?.toString().orEmpty()} · User corrected"
             else "Technical specifications: " + review.specifications.joinToString("; ") {
-                "${it.display} · ${when (it.source) { "ocr" -> "OCR"; "ocr_vision" -> "AI + OCR"; "vision" -> "AI visual"; else -> "Not found" }}${it.confidence?.let { c -> " ${(c * 100).toInt()}%" }.orEmpty()}"
+                "${it.display} · ${when (it.source) { "ocr" -> "OCR"; "ocr_vision" -> "AI + OCR"; "vision" -> "AI visual"; else -> "Not found" }}${it.confidence?.let { c -> " ${(c * 100).toInt()}%" }.orEmpty()} · ${it.verificationStatus.replace('_', ' ')}${it.evidence?.let { e -> " · Evidence: $e" }.orEmpty()}"
             }
         } else if (b.etSpecs.text?.isNotBlank() == true) {
             lines += "Technical specifications: ${b.etSpecs.text} · User entered"
@@ -402,6 +482,16 @@ class AssetEditFragment : Fragment() {
             val changed = noteWasChanged("Visible components", review.components.mapNotNull { it.value }.joinToString(", "))
             val provenance = if (changed) "User corrected" else review.components.take(8).joinToString(", ") { source(it) + confidence(it) }
             lines += "Visible components: ${componentNames.joinToString(", ")} · $provenance"
+        }
+        review.industrialIntelligence?.let { info ->
+            lines += "General industrial intelligence (not verified for this asset)"
+            info.overview?.let { lines += "Overview: $it" }
+            info.operatingPrinciple?.let { lines += "Operating principle: $it" }
+            if (info.componentFunctions.isNotEmpty()) lines += "Component functions: ${info.componentFunctions.take(6).joinToString("; ") { (component, function) -> "$component: $function" }}"
+            if (info.typicalApplications.isNotEmpty()) lines += "Typical applications: ${info.typicalApplications.take(6).joinToString(", ")}"
+            if (info.inspectionPoints.isNotEmpty()) lines += "Inspection points: ${info.inspectionPoints.take(6).joinToString("; ")}"
+            if (info.maintenanceConsiderations.isNotEmpty()) lines += "Maintenance considerations: ${info.maintenanceConsiderations.take(6).joinToString("; ")}"
+            info.scopeNotice?.let { lines += it }
         }
         val uncertainty = review.uncertainty + review.fields.values.mapNotNull { it.uncertainty }.distinct()
         if (uncertainty.isNotEmpty()) lines += "Uncertainty: ${uncertainty.distinct().take(4).joinToString("; ")}"

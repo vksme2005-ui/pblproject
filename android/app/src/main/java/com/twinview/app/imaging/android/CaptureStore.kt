@@ -36,8 +36,15 @@ class CaptureStore(rootDir: File, private val gson: Gson = defaultGson) {
 
     fun newSession(): String {
         val id = UUID.randomUUID().toString()
-        File(root, id).mkdirs()
+        openSession(id)
         writeAtomic(currentFile, id.toByteArray())
+        return id
+    }
+
+    /** Opens only the caller-supplied UUID session without changing the legacy current-session pointer. */
+    fun openSession(sessionId: String): String {
+        val id = UUID.fromString(sessionId).toString()
+        File(root, id).mkdirs()
         return id
     }
 

@@ -35,4 +35,6 @@ object Buckets {
     const val REPORTS = "reports"
     /** Private bucket for machine-recognition photos (proposed migration 20261209001100). */
     const val RECOGNITION_IMAGES = "recognition-images"
+    /** Private asset manuals and other supporting records (proposed profile migration). */
+    const val ASSET_DOCUMENTS = "asset-documents"
 }

@@ -59,7 +59,11 @@ import kotlinx.coroutines.launch
 
 // ---------------------------------------------------------------- list
 
-class InspectionListViewModel(private val repo: InspectionRepository, private val changes: DataChanges) : ViewModel() {
+class InspectionListViewModel(
+    private val repo: InspectionRepository,
+    private val changes: DataChanges,
+    private val assetId: String?,
+) : ViewModel() {
     private val gate = RefreshGate()
     private val _state = MutableStateFlow<LoadState<List<Inspection>>>(LoadState.Loading)
     val state: StateFlow<LoadState<List<Inspection>>> = _state.asStateFlow()
@@ -71,7 +75,7 @@ class InspectionListViewModel(private val repo: InspectionRepository, private va
         _state.value = if (cur is LoadState.Loaded) cur.copy(refreshing = true) else LoadState.Loading
         gate.started(changes.version)
         viewModelScope.launch {
-            val r = repo.listInspections()
+            val r = repo.listInspections(assetId)
             gate.finished(r is AppResult.Success)
             _state.value = when (r) {
                 is AppResult.Success -> LoadState.Loaded(r.data)
@@ -89,7 +93,7 @@ class InspectionListViewModel(private val repo: InspectionRepository, private va
 class InspectionListFragment : Fragment() {
     private var _b: FragmentRecordListBinding? = null
     private val b get() = _b!!
-    private val vm by appViewModels { c, _ -> InspectionListViewModel(c.inspectionRepository, c.dataChanges) }
+    private val vm by appViewModels { c, h -> InspectionListViewModel(c.inspectionRepository, c.dataChanges, h["assetId"]) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _b = FragmentRecordListBinding.inflate(inflater, container, false)

@@ -18,7 +18,9 @@
     <fragment
         android:id="@+id/inspectionListFragment"
         android:name="com.twinview.app.ui.inspection.InspectionListFragment"
-        android:label="@string/inspections" />
+        android:label="@string/inspections">
+        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/assistantFragment"
@@ -86,7 +88,9 @@
     <fragment
         android:id="@+id/machineCaptureFragment"
         android:name="com.twinview.app.ui.recognition.MachineCaptureFragment"
-        android:label="@string/nav_identify_machine" />
+        android:label="@string/nav_identify_machine">
+        <argument android:name="captureSessionId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/nameplateReviewFragment"

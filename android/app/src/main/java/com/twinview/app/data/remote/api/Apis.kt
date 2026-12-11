@@ -87,6 +87,23 @@ interface RestApi {
     @DELETE("rest/v1/asset_images")
     suspend fun deleteAssetImage(@Query("id") idEq: String): Response<Unit>
 
+    // Asset documents (proposed profile migration); rows contain metadata only.
+    @GET("rest/v1/asset_documents")
+    suspend fun assetDocuments(@Query("asset_id") assetIdEq: String, @Query("order") order: String = "uploaded_at.desc"): Response<List<AssetDocumentDto>>
+
+    @Headers(RETURN_REPRESENTATION)
+    @POST("rest/v1/asset_documents")
+    suspend fun insertAssetDocument(@Body body: AssetDocumentWriteDto): Response<List<AssetDocumentDto>>
+
+    @DELETE("rest/v1/asset_documents")
+    suspend fun deleteAssetDocument(@Query("id") idEq: String): Response<Unit>
+
+    @GET("rest/v1/asset_timeline_events")
+    suspend fun assetTimeline(@Query("asset_id") assetIdEq: String, @Query("order") order: String = "event_at.desc", @Query("limit") limit: Int = 500): Response<List<AssetTimelineEventDto>>
+
+    @GET("rest/v1/asset_intelligence_summaries")
+    suspend fun assetIntelligenceSummaries(@Query("asset_id") assetIdEq: String): Response<List<AssetIntelligenceSummaryDto>>
+
     // inspections
     @GET("rest/v1/inspections")
     suspend fun inspections(@QueryMap query: Map<String, String>): Response<List<InspectionDto>>
@@ -197,6 +214,9 @@ interface FunctionsApi {
 
     @POST("functions/v1/inspection-summary")
     suspend fun inspectionSummary(@Body body: InspectionSummaryRequestDto): Response<EnvelopeDto<InspectionSummaryDto>>
+
+    @POST("functions/v1/asset-intelligence-summary")
+    suspend fun assetIntelligenceSummary(@Body body: AssetIntelligenceSummaryRequestDto): Response<EnvelopeDto<AssetIntelligenceSummaryResponseDto>>
 
     @POST("functions/v1/generate-report")
     suspend fun generateReport(@Body body: ReportRequestDto): Response<EnvelopeDto<ReportDto>>

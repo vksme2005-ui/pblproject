@@ -8,6 +8,9 @@ import com.twinview.app.data.remote.ApiCaller
 import com.twinview.app.data.remote.ApiSource
 import com.twinview.app.data.remote.api.RestApi
 import com.twinview.app.data.remote.api.StorageApi
+import com.twinview.app.data.remote.api.FunctionsApi
+import com.twinview.app.data.remote.dto.AssetDocumentWriteDto
+import com.twinview.app.data.remote.dto.AssetIntelligenceSummaryRequestDto
 import com.twinview.app.data.remote.dto.AssetImageWriteDto
 import com.twinview.app.data.remote.dto.PrefixesBody
 import com.twinview.app.data.remote.dto.PrimaryImagePatchDto
@@ -20,6 +23,9 @@ import com.twinview.app.domain.model.AssetCategory
 import com.twinview.app.domain.model.AssetImage
 import com.twinview.app.domain.model.AssetInput
 import com.twinview.app.domain.model.AssetStatus
+import com.twinview.app.domain.model.AssetDocument
+import com.twinview.app.domain.model.AssetIntelligenceSummary
+import com.twinview.app.domain.model.AssetTimelineEvent
 import com.twinview.app.domain.repository.AssetRepository
 import com.twinview.app.domain.result.AppError
 import com.twinview.app.domain.result.AppResult
@@ -32,6 +38,7 @@ import java.util.UUID
 class AssetRepositoryImpl(
     private val rest: RestApi,
     private val storage: StorageApi,
+    private val functions: FunctionsApi,
     private val caller: ApiCaller,
     private val sessions: SessionManager,
     private val config: AppConfig,
@@ -55,11 +62,14 @@ class AssetRepositoryImpl(
 
     override suspend fun deleteAsset(id: String): AppResult<Unit> {
         // Collect image paths first: the rows cascade-delete with the asset, the files do not.
-        val paths = listImages(id).getOrNull().orEmpty().map { it.storagePath }
+        val imagePaths = listImages(id).getOrNull().orEmpty().map { it.storagePath }
+        val documentPaths = listDocuments(id).getOrNull().orEmpty().map { it.storagePath }
         val result = caller.callUnit(ApiSource.REST) { rest.deleteAsset(eq(id)) }
-        if (result is AppResult.Success && paths.isNotEmpty()) {
-            caller.call(ApiSource.STORAGE) { storage.delete(Buckets.ASSET_IMAGES, PrefixesBody(paths)) }
-                .let { if (it is AppResult.Failure) logger.w(TAG, "Orphaned ${paths.size} image file(s) for deleted asset") }
+        if (result is AppResult.Success) {
+            if (imagePaths.isNotEmpty()) caller.call(ApiSource.STORAGE) { storage.delete(Buckets.ASSET_IMAGES, PrefixesBody(imagePaths)) }
+                .let { if (it is AppResult.Failure) logger.w(TAG, "Orphaned ${imagePaths.size} image file(s) for deleted asset") }
+            if (documentPaths.isNotEmpty()) caller.call(ApiSource.STORAGE) { storage.delete(Buckets.ASSET_DOCUMENTS, PrefixesBody(documentPaths)) }
+                .let { if (it is AppResult.Failure) logger.w(TAG, "Orphaned ${documentPaths.size} document file(s) for deleted asset") }
         }
         return result
     }
@@ -108,8 +118,69 @@ class AssetRepositoryImpl(
     }
 
     override suspend fun imageUrl(storagePath: String): AppResult<String> =
+        signedUrl(Buckets.ASSET_IMAGES, storagePath)
+
+    override suspend fun listDocuments(assetId: String): AppResult<List<AssetDocument>> =
+        caller.call(ApiSource.REST) { rest.assetDocuments(eq(assetId)) }.many(Mappers::assetDocument)
+
+    override suspend fun addDocument(
+        assetId: String, fileName: String, mimeType: String, bytes: ByteArray,
+    ): AppResult<AssetDocument> {
+        if (mimeType !in DOCUMENT_MIME_TYPES || bytes.isEmpty() || bytes.size > MAX_DOCUMENT_BYTES) {
+            return AppResult.Failure(AppError.Rejected("Choose a supported PDF, DOCX, XLSX, CSV or text file up to 25 MB."))
+        }
+        val displayName = fileName.substringAfterLast('/').substringAfterLast('\\').trim().take(240)
+        if (displayName.isBlank()) return AppResult.Failure(AppError.Rejected("The document needs a file name."))
+        return requireUser(sessions.currentUserId).flatMap { uid ->
+            val path = "$uid/$assetId/${UUID.randomUUID()}"
+            val content = bytes.toRequestBody(mimeType.toMediaType())
+            caller.call(ApiSource.STORAGE) {
+                storage.upload(Buckets.ASSET_DOCUMENTS, encodePath(path), "false", content)
+            }.flatMap {
+                val inserted = caller.call(ApiSource.REST) {
+                    rest.insertAssetDocument(AssetDocumentWriteDto(assetId, displayName, mimeType, path, bytes.size.toLong()))
+                }.single(Mappers::assetDocument)
+                if (inserted is AppResult.Failure) {
+                    caller.call(ApiSource.STORAGE) { storage.delete(Buckets.ASSET_DOCUMENTS, PrefixesBody(listOf(path))) }
+                }
+                inserted
+            }
+        }
+    }
+
+    override suspend fun deleteDocument(document: AssetDocument): AppResult<Unit> {
+        val deleted = caller.callUnit(ApiSource.REST) { rest.deleteAssetDocument(eq(document.id)) }
+        if (deleted is AppResult.Success) {
+            caller.call(ApiSource.STORAGE) { storage.delete(Buckets.ASSET_DOCUMENTS, PrefixesBody(listOf(document.storagePath))) }
+                .let { if (it is AppResult.Failure) logger.w(TAG, "Orphaned document file for asset ${document.assetId}") }
+        }
+        return deleted
+    }
+
+    override suspend fun documentUrl(storagePath: String): AppResult<String> =
+        signedUrl(Buckets.ASSET_DOCUMENTS, storagePath)
+
+    override suspend fun listTimeline(assetId: String): AppResult<List<AssetTimelineEvent>> =
+        caller.call(ApiSource.REST) { rest.assetTimeline(eq(assetId)) }.many(Mappers::assetTimelineEvent)
+
+    override suspend fun getIntelligenceSummary(assetId: String): AppResult<AssetIntelligenceSummary?> =
+        caller.call(ApiSource.REST) { rest.assetIntelligenceSummaries(eq(assetId)) }.flatMap { rows ->
+            if (rows.isEmpty()) AppResult.Success(null)
+            else Mappers.assetIntelligenceSummary(rows.first())?.let { AppResult.Success(it) }
+                ?: AppResult.Failure(AppError.Unknown("Malformed asset summary"))
+        }
+
+    override suspend fun generateIntelligenceSummary(assetId: String): AppResult<AssetIntelligenceSummary> =
+        caller.call(ApiSource.FUNCTIONS) {
+            functions.assetIntelligenceSummary(AssetIntelligenceSummaryRequestDto(assetId))
+        }.flatMap { envelope ->
+            envelope.data?.let(Mappers::assetIntelligenceSummary)?.let { AppResult.Success(it) }
+                ?: AppResult.Failure(AppError.Unknown("Asset summary returned no content"))
+        }
+
+    private suspend fun signedUrl(bucket: String, storagePath: String): AppResult<String> =
         caller.call(ApiSource.STORAGE) {
-            storage.sign(Buckets.ASSET_IMAGES, encodePath(storagePath), SignUrlBody(config.signedUrlTtlSeconds))
+            storage.sign(bucket, encodePath(storagePath), SignUrlBody(config.signedUrlTtlSeconds))
         }.flatMap { dto ->
             dto.signedUrl?.let { AppResult.Success(config.supabaseUrl + "/storage/v1" + it) }
                 ?: AppResult.Failure(AppError.Unknown("No signed URL"))
@@ -117,6 +188,14 @@ class AssetRepositoryImpl(
 
     private companion object {
         const val TAG = "AssetRepository"
+        const val MAX_DOCUMENT_BYTES = 25 * 1024 * 1024
+        val DOCUMENT_MIME_TYPES = setOf(
+            "application/pdf",
+            "text/plain",
+            "text/csv",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
         val JPEG = "image/jpeg".toMediaType()
     }
 }

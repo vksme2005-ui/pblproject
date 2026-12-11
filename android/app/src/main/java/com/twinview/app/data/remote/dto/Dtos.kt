@@ -102,6 +102,50 @@ data class AssetImageWriteDto(
     @SerializedName("size_bytes") val sizeBytes: Long?,
 )
 
+data class AssetDocumentDto(
+    val id: String?,
+    @SerializedName("asset_id") val assetId: String?,
+    @SerializedName("file_name") val fileName: String?,
+    @SerializedName("mime_type") val mimeType: String?,
+    @SerializedName("storage_path") val storagePath: String?,
+    @SerializedName("size_bytes") val sizeBytes: Long?,
+    @SerializedName("uploaded_at") val uploadedAt: String?,
+)
+
+data class AssetDocumentWriteDto(
+    @SerializedName("asset_id") val assetId: String,
+    @SerializedName("file_name") val fileName: String,
+    @SerializedName("mime_type") val mimeType: String,
+    @SerializedName("storage_path") val storagePath: String,
+    @SerializedName("size_bytes") val sizeBytes: Long,
+)
+
+data class AssetTimelineEventDto(
+    val id: String?,
+    @SerializedName("event_type") val eventType: String?,
+    val title: String?,
+    val detail: String?,
+    @SerializedName("source_id") val sourceId: String?,
+    @SerializedName("event_at") val eventAt: String?,
+)
+
+data class AssetIntelligenceSummaryDto(
+    @SerializedName("asset_id") val assetId: String?,
+    val summary: String?,
+    val provider: String?,
+    val model: String?,
+    @SerializedName("generated_at") val generatedAt: String?,
+)
+
+data class AssetIntelligenceSummaryRequestDto(@SerializedName("asset_id") val assetId: String)
+data class AssetIntelligenceSummaryResponseDto(
+    @SerializedName("asset_id") val assetId: String?,
+    val summary: String?,
+    val provider: String?,
+    val model: String?,
+    @SerializedName("generated_at") val generatedAt: String?,
+)
+
 data class NameRefDto(val name: String?)
 
 data class ChecklistItemDto(val item: String?, val ok: Boolean?, val note: String?)
@@ -242,7 +286,8 @@ data class MachineRecognitionRequestDto(
 
 data class MachineRecognitionDataDto(
     @SerializedName("session_id") val sessionId: String?,
-    val result: com.google.gson.JsonObject?,
+    // Use JsonElement so both JSON null and an unexpected JSON shape can be handled by the mapper.
+    val result: com.google.gson.JsonElement?,
     val cached: Boolean?,
     val asset: AssetDto?,
     val created: Boolean?,
@@ -253,11 +298,11 @@ data class RecognitionSessionDto(
     val id: String?,
     @SerializedName("client_session_id") val clientSessionId: String?,
     val status: String?,
-    @SerializedName("ocr_results") val ocrResults: com.google.gson.JsonObject?,
-    @SerializedName("quality_summary") val qualitySummary: com.google.gson.JsonObject?,
-    @SerializedName("recognition_result") val recognitionResult: com.google.gson.JsonObject?,
+    @SerializedName("ocr_results") val ocrResults: com.google.gson.JsonElement?,
+    @SerializedName("quality_summary") val qualitySummary: com.google.gson.JsonElement?,
+    @SerializedName("recognition_result") val recognitionResult: com.google.gson.JsonElement?,
     @SerializedName("recognition_error") val recognitionError: String?,
-    @SerializedName("candidate_matches") val candidateMatches: com.google.gson.JsonArray?,
+    @SerializedName("candidate_matches") val candidateMatches: com.google.gson.JsonElement?,
     @SerializedName("confirmed_asset_id") val confirmedAssetId: String?,
     @SerializedName("recognition_engine") val recognitionEngine: String?,
     @SerializedName("pipeline_version") val pipelineVersion: String?,

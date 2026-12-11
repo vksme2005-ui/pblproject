@@ -76,7 +76,7 @@ class AppContainer(app: Application) {
     // Repositories
     val authRepository: AuthRepository = AuthRepositoryImpl(authApi, sessionManager, caller, gson)
     val profileRepository: ProfileRepository = ProfileRepositoryImpl(restApi, caller, sessionManager)
-    val assetRepository: AssetRepository = AssetRepositoryImpl(restApi, storageApi, caller, sessionManager, config, logger)
+    val assetRepository: AssetRepository = AssetRepositoryImpl(restApi, storageApi, functionsApi, caller, sessionManager, config, logger)
     val inspectionRepository: InspectionRepository = InspectionRepositoryImpl(restApi, functionsApi, caller)
     val maintenanceRepository: MaintenanceRepository = MaintenanceRepositoryImpl(restApi, caller)
     val aiRepository: AiRepository = AiRepositoryImpl(restApi, functionsApi, caller)
@@ -99,6 +99,6 @@ class AppContainer(app: Application) {
     val captureProcessor by lazy { CaptureProcessor(app, captureStore, pipelineConfig, logger, ocrEngine) }
     val nameplateService by lazy { NameplateService(captureStore) }
     // Milestone 3: recognition sessions/photos in Supabase (needs the recognition migration applied).
-    val recognitionRepository: RecognitionRepository by lazy { RecognitionRepositoryImpl(restApi, storageApi, functionsApi, caller, sessionManager, gson) }
+    val recognitionRepository: RecognitionRepository by lazy { RecognitionRepositoryImpl(restApi, storageApi, functionsApi, caller, sessionManager, config, gson) }
     val recognitionSync by lazy { RecognitionSync(captureStore, recognitionRepository, nameplateService, pipelineConfig, gson) }
 }

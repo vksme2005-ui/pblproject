@@ -38,6 +38,14 @@ interface AssetRepository {
     suspend fun deleteImage(image: AssetImage): AppResult<Unit>
     /** Short-lived signed URL for displaying a private image. */
     suspend fun imageUrl(storagePath: String): AppResult<String>
+    suspend fun listDocuments(assetId: String): AppResult<List<AssetDocument>>
+    /** Uploads to the private asset-documents bucket and records metadata under the caller's RLS. */
+    suspend fun addDocument(assetId: String, fileName: String, mimeType: String, bytes: ByteArray): AppResult<AssetDocument>
+    suspend fun deleteDocument(document: AssetDocument): AppResult<Unit>
+    suspend fun documentUrl(storagePath: String): AppResult<String>
+    suspend fun listTimeline(assetId: String): AppResult<List<AssetTimelineEvent>>
+    suspend fun getIntelligenceSummary(assetId: String): AppResult<AssetIntelligenceSummary?>
+    suspend fun generateIntelligenceSummary(assetId: String): AppResult<AssetIntelligenceSummary>
 }
 
 interface InspectionRepository {
@@ -84,4 +92,6 @@ interface RecognitionRepository {
     /** Atomically creates the asset and associates it to this recognition session on the server. */
     suspend fun confirmAsset(sessionId: String, input: AssetInput): AppResult<Asset>
     suspend fun getSession(sessionId: String): AppResult<RecognitionSessionDetail>
+    /** Confirmed sessions associated with the caller's asset, including short-lived image URLs. */
+    suspend fun listForAsset(assetId: String): AppResult<List<RecognitionProfile>>
 }

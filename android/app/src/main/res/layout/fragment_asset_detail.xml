@@ -130,6 +130,65 @@
                 <TextView style="@style/TwinView.SectionTitle" android:text="@string/specifications" />
                 <LinearLayout android:id="@+id/specRows" style="@style/TwinView.Card" />
 
+                <TextView style="@style/TwinView.SectionTitle" android:text="@string/asset_intelligence" />
+                <TextView
+                    android:id="@+id/tvAiSummary"
+                    style="@style/TwinView.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no_asset_summary" />
+                <TextView
+                    android:id="@+id/tvAiSummaryMeta"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGenerateSummary"
+                    style="@style/TwinView.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/generate_asset_summary"
+                    app:icon="@drawable/ic_ai" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <TextView style="@style/TwinView.SectionTitle" android:text="@string/recognition_history" />
+                <LinearLayout android:id="@+id/recognitionRows" style="@style/TwinView.Card" />
+                <TextView
+                    android:id="@+id/tvNoRecognition"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no_recognition_history"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/tvRecognitionUnavailable"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <TextView style="@style/TwinView.SectionTitle" android:text="@string/asset_timeline" />
+                <LinearLayout android:id="@+id/timelineRows" style="@style/TwinView.Card" />
+                <TextView
+                    android:id="@+id/tvNoTimeline"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no_asset_timeline"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/tvTimelineUnavailable"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
                 <!-- Inspections -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -192,6 +251,35 @@
                     android:layout_marginTop="10dp"
                     android:text="@string/log_maintenance"
                     app:icon="@drawable/ic_build" />
+
+                <TextView style="@style/TwinView.SectionTitle" android:text="@string/asset_documents" />
+                <LinearLayout android:id="@+id/documentRows" style="@style/TwinView.Card" />
+                <TextView
+                    android:id="@+id/tvNoDocuments"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no_asset_documents"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/tvDocumentsUnavailable"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUploadDocument"
+                    style="@style/TwinView.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/upload_document"
+                    app:icon="@drawable/ic_add" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressDocument"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
 
                 <!-- Manage -->
                 <com.google.android.material.button.MaterialButton

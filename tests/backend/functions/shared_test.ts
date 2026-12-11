@@ -1,6 +1,6 @@
 import { ok, strictEqual, throws } from "node:assert/strict";
 import { csvCell, toCsv } from "../../../backend/supabase/functions/_shared/csv.ts";
-import { buildAssetContext, buildChatMessages, titleFromMessage } from "../../../backend/supabase/functions/_shared/ai/prompts.ts";
+import { buildAssetContext, buildAssetIntelligenceMessages, buildChatMessages, titleFromMessage } from "../../../backend/supabase/functions/_shared/ai/prompts.ts";
 import { optionalDate, requireString } from "../../../backend/supabase/functions/_shared/validation.ts";
 import { HttpError } from "../../../backend/supabase/functions/_shared/http.ts";
 import { startOfUtcDay } from "../../../backend/supabase/functions/_shared/ai/usage.ts";
@@ -33,6 +33,22 @@ Deno.test("chat messages: system prompt, context, history trimmed, user last", (
   strictEqual(m[1].content, "CTX");
   strictEqual(m.length, 2 + 20 + 1);
   strictEqual(m[m.length - 1].content, "now?");
+});
+
+Deno.test("asset profile prompt is grounded in stored records and does not ask for inferred specifications", () => {
+  const messages = buildAssetIntelligenceMessages({
+    asset: { name: "Pump 4", specifications: { power: "not recorded" } },
+    inspections: [{ condition: "good", notes: "No leak observed" }],
+    maintenance: [{ title: "Seal check", performed_on: "2026-10-01" }],
+    documents: [{ file_name: "manual.pdf" }],
+    recognitions: [{ recognition_result: { fields: { model_number: { value: null } } } }],
+  });
+  const prompt = messages.map((m) => m.content).join("\n");
+  ok(prompt.includes("Pump 4"));
+  ok(prompt.includes("No leak observed"));
+  ok(prompt.includes("manual.pdf"));
+  ok(prompt.includes("Do not invent or infer model numbers, specifications"));
+  ok(prompt.includes("OCR, vision, and user corrections"));
 });
 
 Deno.test("titleFromMessage clips to 60 chars", () => {

@@ -61,7 +61,9 @@ class ApiCaller(
             throw e
         } catch (e: Exception) {
             val error = errors.fromException(e)
-            logger.w(TAG, "$source call failed: ${e.javaClass.simpleName}: ${e.message} → ${error::class.simpleName}", e)
+            // Retrofit parse and transport exception messages can include server/user supplied
+            // text. Keep diagnostics useful without logging response bodies, tokens, or content.
+            logger.w(TAG, "$source call failed: ${e.javaClass.simpleName} → ${error::class.simpleName}")
             AppResult.Failure(error)
         }
     }

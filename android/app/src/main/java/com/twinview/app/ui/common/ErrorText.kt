@@ -26,10 +26,27 @@ fun AppError.toMessage(context: Context): String = when (this) {
     is AppError.Rejected -> userMessage
     is AppError.RateLimited -> detail ?: context.getString(R.string.error_rate_limited)
     is AppError.ServiceUnavailable -> detail ?: context.getString(R.string.error_service_unavailable)
-    is AppError.BackendNotReady -> context.getString(R.string.error_backend_not_ready)
+    is AppError.BackendNotReady -> context.getString(backendReadinessMessageRes(detail))
     is AppError.Misconfigured -> context.getString(R.string.error_misconfigured)
     is AppError.Server -> context.getString(R.string.error_server, httpCode)
     is AppError.Unknown -> context.getString(R.string.error_unknown)
+}
+
+internal fun backendReadinessMessageRes(detail: String?): Int {
+    val diagnostic = detail.orEmpty()
+    return when {
+        diagnostic.contains("PGRST205", ignoreCase = true) ||
+            diagnostic.contains("PGRST202", ignoreCase = true) ||
+            diagnostic.contains("PGRST200", ignoreCase = true) ||
+            diagnostic.contains("42P01", ignoreCase = true) ||
+            diagnostic.contains("42883", ignoreCase = true) ||
+            diagnostic.contains("3F000", ignoreCase = true) -> R.string.error_backend_schema_not_ready
+        diagnostic.contains("Bucket not found", ignoreCase = true) -> R.string.error_backend_storage_not_ready
+        diagnostic.contains("ai_not_configured", ignoreCase = true) -> R.string.error_backend_ai_not_ready
+        diagnostic.contains("NOT_FOUND", ignoreCase = true) && diagnostic.contains("function", ignoreCase = true) ->
+            R.string.error_backend_function_not_ready
+        else -> R.string.error_backend_not_ready
+    }
 }
 
 fun Issue.toMessage(context: Context): String = when (this) {

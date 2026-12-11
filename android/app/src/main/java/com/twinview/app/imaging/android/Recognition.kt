@@ -1,5 +1,6 @@
 package com.twinview.app.imaging.android
 
+import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.twinview.app.domain.model.RecognitionImageUpload
@@ -57,36 +58,62 @@ class RecognitionSync(
     private val gson: Gson,
 ) {
     suspend fun sync(sessionId: String): AppResult<RecognitionSessionInfo> = withContext(Dispatchers.IO) {
+        Log.i(TAG, "stage=capture_load status=started")
         val captures = store.listCaptures(sessionId)
-        if (captures.isEmpty()) return@withContext AppResult.Failure(com.twinview.app.domain.result.AppError.NotFound)
+        if (captures.isEmpty()) {
+            Log.w(TAG, "stage=capture_load status=failed reason=no_captures")
+            return@withContext AppResult.Failure(com.twinview.app.domain.result.AppError.NotFound)
+        }
+        Log.i(TAG, "stage=capture_load status=complete count=${captures.size}")
         val quality = qualitySummary(captures)
         val engine = if (captures.any { it.ocr?.status == OcrRunStatus.DONE }) MlKitOcrEngine.ENGINE_LABEL else null
 
+        Log.i(TAG, "stage=recognition_session_sync status=started")
         val session = repo.ensureSession(sessionId, config.version, engine, quality)
-        if (session !is AppResult.Success) return@withContext session
+        if (session !is AppResult.Success) {
+            Log.w(TAG, "stage=recognition_session_sync status=failed error=${(session as AppResult.Failure).error::class.simpleName}")
+            return@withContext session
+        }
+        Log.i(TAG, "stage=recognition_session_sync status=complete")
         val serverId = session.data.id
         store.writeServerSessionId(sessionId, serverId)
 
+        Log.i(TAG, "stage=recognition_image_sync status=started count=${captures.size}")
         for (c in captures) {
             val upload = toUpload(sessionId, c)
             val r = repo.uploadImage(serverId, upload)
-            if (r is AppResult.Failure) return@withContext r
+            if (r is AppResult.Failure) {
+                Log.w(TAG, "stage=recognition_image_sync status=failed error=${r.error::class.simpleName}")
+                return@withContext r
+            }
         }
+        Log.i(TAG, "stage=recognition_image_sync status=complete")
 
+        Log.i(TAG, "stage=ocr_context_prepare status=started")
         val ocr = JsonObject().apply {
             add("reading", gson.toJsonTree(nameplates.reading(sessionId)))
             nameplates.review(sessionId)?.let { add("review", gson.toJsonTree(it)) }
         }
+        Log.i(TAG, "stage=ocr_context_prepare status=complete")
         repo.saveOcrResults(serverId, ocr.toString(), quality, engine)
     }
 
     /** Uploads/reuses the photos and OCR, then asks the authenticated Edge Function to identify them. */
     suspend fun identify(sessionId: String): AppResult<MachineIdentificationReply> = withContext(Dispatchers.IO) {
+        Log.i(TAG, "flow=identify_machine status=started")
         when (val uploaded = sync(sessionId)) {
-            is AppResult.Success -> repo.identifyMachine(uploaded.data.id)
-            is AppResult.Failure -> uploaded
+            is AppResult.Success -> {
+                Log.i(TAG, "stage=sync_before_edge_function status=complete")
+                repo.identifyMachine(uploaded.data.id)
+            }
+            is AppResult.Failure -> {
+                Log.w(TAG, "stage=sync_before_edge_function status=failed error=${uploaded.error::class.simpleName}")
+                uploaded
+            }
         }
     }
+
+    private companion object { const val TAG = "TwinViewRecognition" }
 
     private fun qualitySummary(captures: List<CaptureRecord>): String = JsonObject().apply {
         addProperty("photos", captures.size)

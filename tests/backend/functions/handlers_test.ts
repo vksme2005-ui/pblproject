@@ -2,6 +2,7 @@ import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
 import { createChatHandler } from "../../../backend/supabase/functions/ai-chat/handler.ts";
 import { createReportHandler } from "../../../backend/supabase/functions/generate-report/handler.ts";
 import { createProvidersHandler } from "../../../backend/supabase/functions/ai-providers/handler.ts";
+import { createAssetIntelligenceSummaryHandler } from "../../../backend/supabase/functions/asset-intelligence-summary/handler.ts";
 import { withHandler } from "../../../backend/supabase/functions/_shared/http.ts";
 import type { AiDeps } from "../../../backend/supabase/functions/_shared/ai/deps.ts";
 import type { AiProvider, ProviderId } from "../../../backend/supabase/functions/_shared/ai/types.ts";
@@ -147,6 +148,47 @@ Deno.test("ai-providers lists configured providers without keys", async () => {
   strictEqual(data.default_provider, "groq");
   deepStrictEqual(data.providers.map((p: { id: string }) => p.id), ["groq", "anthropic"]);
   ok(!JSON.stringify(data).toLowerCase().includes("key"));
+});
+
+Deno.test("asset-intelligence-summary: uses only caller-visible stored data and saves server-owned summary", async () => {
+  const fb = new FakeBackend();
+  fb.on((c) => {
+    const p = c.url.pathname;
+    if (p === "/rest/v1/assets" && c.method === "GET") return jsonRes([{ id: ASSET, name: "Press 8", model_number: "M-8" }]);
+    if (p === "/rest/v1/inspections") return jsonRes([{ condition: "fair", notes: "Vibration recorded" }]);
+    if (p === "/rest/v1/maintenance_records") return jsonRes([{ title: "Bearing inspection", performed_on: "2026-11-01" }]);
+    if (p === "/rest/v1/asset_documents") return jsonRes([{ file_name: "manual.pdf" }]);
+    if (p === "/rest/v1/recognition_sessions") return jsonRes([{ recognition_result: { fields: { model_number: { value: "M-8", source: "ocr" } } } }]);
+    if (p === "/rest/v1/ai_usage" && c.method === "POST") return jsonRes([], 201);
+    if (p === "/rest/v1/asset_intelligence_summaries" && c.method === "POST") return jsonRes([c.body], 201);
+  });
+  let sentContext = "";
+  const summaryProvider: AiProvider = {
+    id: "groq",
+    model: "qwen-test",
+    complete: (request) => {
+      sentContext = request.messages.map((m) => m.content).join("\n");
+      return Promise.resolve({ provider: "groq", model: "qwen-test", content: "Press 8 is recorded as model M-8. Inspection noted vibration; a bearing inspection is recorded.", promptTokens: 70, completionTokens: 20, latencyMs: 4 });
+    },
+  };
+  const handler = withHandler(["POST"], createAssetIntelligenceSummaryHandler(deps(fb, [summaryProvider])));
+  const res = await handler(authedRequest("asset-intelligence-summary", { asset_id: ASSET, owner_id: "spoof" }));
+  strictEqual(res.status, 200);
+  const { data } = await res.json();
+  strictEqual(data.summary.includes("M-8"), true);
+  for (const fact of ["Press 8", "Vibration recorded", "Bearing inspection", "manual.pdf", "ocr"]) strictEqual(sentContext.includes(fact), true);
+  const saved = fb.find("POST", "/rest/v1/asset_intelligence_summaries")[0];
+  strictEqual(saved.headers.get("authorization"), `Bearer ${SERVICE}`);
+  strictEqual((saved.body as { owner_id: string }).owner_id, USER_ID);
+  strictEqual(saved.url.searchParams.get("on_conflict"), "asset_id");
+});
+
+Deno.test("asset-intelligence-summary: RLS-hidden asset and invalid authentication are rejected", async () => {
+  const fb = new FakeBackend();
+  fb.on((c) => c.url.pathname === "/rest/v1/assets" ? jsonRes([]) : undefined);
+  const handler = withHandler(["POST"], createAssetIntelligenceSummaryHandler(deps(fb, [provider("groq")])));
+  strictEqual((await handler(authedRequest("asset-intelligence-summary", { asset_id: ASSET }))).status, 404);
+  strictEqual((await handler(authedRequest("asset-intelligence-summary", { asset_id: ASSET }, "wrong"))).status, 401);
 });
 
 Deno.test("generate-report: builds CSV, uploads to owner folder, marks ready", async () => {
