@@ -1,0 +1,16 @@
+# Android local configuration
+local.properties
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Signing credentials
+*.jks
+*.keystore
+keystore.properties
+
+# Gradle and build outputs
+.gradle/
+**/build/

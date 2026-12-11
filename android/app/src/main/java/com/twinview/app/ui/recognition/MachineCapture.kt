@@ -1,0 +1,452 @@
+package com.twinview.app.ui.recognition
+
+import android.net.Uri
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.core.os.bundleOf
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import coil.load
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.twinview.app.R
+import com.twinview.app.databinding.FragmentMachineCaptureBinding
+import com.twinview.app.databinding.ItemCaptureBinding
+import com.twinview.app.imaging.android.CaptureProcessor
+import com.twinview.app.imaging.android.CaptureStore
+import com.twinview.app.imaging.android.IngestResult
+import com.twinview.app.imaging.android.RecognitionSync
+import com.twinview.app.domain.result.AppError
+import com.twinview.app.domain.result.AppResult
+import com.twinview.app.domain.model.MachineIdentificationReply
+import com.twinview.app.imaging.core.OcrRunStatus
+import com.twinview.app.imaging.core.CaptureRecord
+import com.twinview.app.imaging.core.CaptureSource
+import com.twinview.app.imaging.core.CaptureStatus
+import com.twinview.app.imaging.core.PhotoKind
+import com.twinview.app.imaging.core.QualityVerdict
+import com.twinview.app.imaging.core.StepStatus
+import com.twinview.app.ui.common.appViewModels
+import com.twinview.app.ui.common.collectWhileStarted
+import com.twinview.app.ui.common.toMessage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.Locale
+
+data class CaptureUiState(
+    val sessionId: String = "",
+    val kind: PhotoKind = PhotoKind.FULL_MACHINE,
+    val captures: List<CaptureRecord> = emptyList(),
+    val processing: Int = 0,
+    /** Upload to Supabase in progress (Milestone 3). */
+    val syncing: Boolean = false,
+    val identifying: Boolean = false,
+    val identificationFailed: Boolean = false,
+    /** Server recognition_sessions.id once this machine's photos were saved. */
+    val serverSessionId: String? = null,
+) {
+    val hasNameplateText get() = captures.any { it.ocr?.status == OcrRunStatus.DONE }
+}
+
+sealed interface CaptureMessage {
+    data class Text(val text: String) : CaptureMessage
+    data class Error(val error: AppError) : CaptureMessage
+    data class Identified(val reply: MachineIdentificationReply) : CaptureMessage
+}
+
+/**
+ * Milestone 1: photos of one machine are validated, stored (original untouched) and enhanced with
+ * OpenCV entirely on the device. Milestone 2: nameplate photos are read with on-device OCR.
+ * Milestone 3: "Save to TwinView" uploads the session (photos, metadata, OCR) - only when the user
+ * asks. Nothing here creates an asset.
+ */
+class MachineCaptureViewModel(
+    private val store: CaptureStore,
+    private val processor: CaptureProcessor,
+    private val sync: RecognitionSync,
+) : ViewModel() {
+    private val _state = MutableStateFlow(CaptureUiState())
+    val state: StateFlow<CaptureUiState> = _state.asStateFlow()
+    private val _messages = Channel<CaptureMessage>(Channel.BUFFERED)
+    val messages = _messages.receiveAsFlow()
+
+    init {
+        viewModelScope.launch {
+            val (id, list) = withContext(Dispatchers.IO) { store.currentSessionId().let { it to store.listCaptures(it) } }
+            val server = withContext(Dispatchers.IO) { store.readServerSessionId(id) }
+            _state.value = _state.value.copy(sessionId = id, captures = list, serverSessionId = server)
+        }
+    }
+
+    private suspend fun say(text: String) = _messages.send(CaptureMessage.Text(text))
+
+    fun setKind(kind: PhotoKind) { _state.value = _state.value.copy(kind = kind) }
+
+    fun addPhotos(uris: List<Uri>, source: CaptureSource) {
+        if (uris.isEmpty()) return
+        val kind = _state.value.kind
+        viewModelScope.launch {
+            val session = _state.value.sessionId.ifEmpty { withContext(Dispatchers.IO) { store.currentSessionId() } }
+            _state.value = _state.value.copy(processing = _state.value.processing + uris.size)
+            for (uri in uris) {
+                when (val r = processor.ingest(session, uri, kind, source)) {
+                    is IngestResult.Stored -> {
+                        _state.value = _state.value.copy(captures = _state.value.captures + r.record)
+                        if (r.record.status == CaptureStatus.PROCESSING_FAILED) say("Photo kept, but it could not be processed: ${r.record.error}")
+                        else if (r.record.assessment?.verdict == QualityVerdict.RETAKE) say("Quality too low for recognition - please take another photo.")
+                        else if (r.record.ocr?.status == OcrRunStatus.FAILED) say("Photo kept, but its text could not be read: ${r.record.ocr.error}")
+                    }
+                    is IngestResult.Rejected -> say(r.reason)
+                }
+                _state.value = _state.value.copy(processing = _state.value.processing - 1)
+            }
+        }
+    }
+
+    fun delete(record: CaptureRecord) {
+        viewModelScope.launch {
+            val ok = withContext(Dispatchers.IO) { store.deleteCapture(record.sessionId, record.id) }
+            if (ok) _state.value = _state.value.copy(captures = _state.value.captures.filterNot { it.id == record.id })
+        }
+    }
+
+    /** Reads text from a photo on request (e.g. a component label). Runs on the device. */
+    fun readText(record: CaptureRecord) {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(processing = _state.value.processing + 1)
+            val updated = processor.readText(record)
+            _state.value = _state.value.copy(
+                processing = _state.value.processing - 1,
+                captures = _state.value.captures.map { if (it.id == updated.id) updated else it },
+            )
+            val ocr = updated.ocr
+            say(if (ocr?.status == OcrRunStatus.DONE) "Read ${ocr.lineCount} line(s) of text." else "Text could not be read: ${ocr?.error}")
+        }
+    }
+
+    /** Uploads this machine's photos, metadata and OCR to the user's private recognition storage. */
+    fun saveToServer() {
+        if (_state.value.syncing || _state.value.captures.isEmpty()) return
+        viewModelScope.launch {
+            _state.value = _state.value.copy(syncing = true)
+            when (val r = sync.sync(_state.value.sessionId)) {
+                is AppResult.Success -> {
+                    _state.value = _state.value.copy(syncing = false, serverSessionId = r.data.id)
+                    say("Saved ${_state.value.captures.size} photo(s) to your private recognition storage. No asset was created.")
+                }
+                is AppResult.Failure -> {
+                    _state.value = _state.value.copy(syncing = false)
+                    _messages.send(CaptureMessage.Error(r.error))
+                }
+            }
+        }
+    }
+
+    fun identifyMachine() {
+        val current = _state.value
+        if (current.identifying || current.processing > 0 || current.captures.isEmpty()) return
+        viewModelScope.launch {
+            _state.value = _state.value.copy(identifying = true, identificationFailed = false)
+            when (val r = sync.identify(_state.value.sessionId)) {
+                is AppResult.Success -> {
+                    _state.value = _state.value.copy(identifying = false, serverSessionId = r.data.sessionId)
+                    _messages.send(CaptureMessage.Identified(r.data))
+                }
+                is AppResult.Failure -> {
+                    _state.value = _state.value.copy(identifying = false, identificationFailed = true)
+                    _messages.send(CaptureMessage.Error(r.error))
+                }
+            }
+        }
+    }
+
+    /** Starts a new machine. Earlier photos stay on the device (they are only removed by an explicit delete). */
+    fun newMachine() {
+        viewModelScope.launch {
+            val id = withContext(Dispatchers.IO) { store.newSession() }
+            _state.value = _state.value.copy(sessionId = id, captures = emptyList(), serverSessionId = null)
+        }
+    }
+
+    fun originalFile(r: CaptureRecord): File = store.originalFile(r.sessionId, r)
+    fun processedFile(r: CaptureRecord): File? = store.processedFile(r.sessionId, r)
+}
+
+class MachineCaptureFragment : Fragment() {
+    private var _b: FragmentMachineCaptureBinding? = null
+    private val b get() = _b!!
+    private val vm by appViewModels { c, _ -> MachineCaptureViewModel(c.captureStore, c.captureProcessor, c.recognitionSync) }
+    private var pendingCapture: Uri? = null
+
+    private val pickImages = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PICK)) { uris ->
+        vm.addPhotos(uris, CaptureSource.GALLERY)
+    }
+    private val takePicture = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val uri = pendingCapture
+        pendingCapture = null
+        if (ok && uri != null) vm.addPhotos(listOf(uri), CaptureSource.CAMERA)
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _b = FragmentMachineCaptureBinding.inflate(inflater, container, false)
+        return b.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        pendingCapture = savedInstanceState?.getString(KEY_CAPTURE)?.let(Uri::parse)
+        val adapter = CaptureAdapter(vm, onOpen = ::showDetails, onDelete = ::confirmDelete)
+        b.list.adapter = adapter
+
+        b.kindGroup.addOnButtonCheckedListener { _, id, checked ->
+            if (!checked) return@addOnButtonCheckedListener
+            vm.setKind(when (id) {
+                R.id.btnKindNameplate -> PhotoKind.NAMEPLATE
+                R.id.btnKindComponent -> PhotoKind.COMPONENT
+                else -> PhotoKind.FULL_MACHINE
+            })
+        }
+        b.btnCamera.setOnClickListener { capture() }
+        b.btnGallery.setOnClickListener { pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        b.btnReviewNameplate.setOnClickListener {
+            findNavController().navigate(R.id.nameplateReviewFragment, bundleOf("sessionId" to vm.state.value.sessionId))
+        }
+        b.btnSave.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.capture_save_title)
+                .setMessage(R.string.capture_save_message)
+                .setPositiveButton(R.string.capture_save) { _, _ -> vm.saveToServer() }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+        b.btnIdentifyMachine.setOnClickListener { vm.identifyMachine() }
+        b.btnNewMachine.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.capture_new_machine)
+                .setMessage(R.string.capture_new_machine_message)
+                .setPositiveButton(R.string.capture_new_machine) { _, _ -> vm.newMachine() }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+
+        collectWhileStarted(vm.state) { s ->
+            val checkedId = when (s.kind) {
+                PhotoKind.NAMEPLATE -> R.id.btnKindNameplate
+                PhotoKind.COMPONENT -> R.id.btnKindComponent
+                PhotoKind.FULL_MACHINE -> R.id.btnKindMachine
+            }
+            if (b.kindGroup.checkedButtonId != checkedId) b.kindGroup.check(checkedId)
+            b.progress.visibility = if (s.processing > 0) View.VISIBLE else View.GONE
+            b.tvProcessing.visibility = b.progress.visibility
+            b.tvProcessing.text = getString(R.string.capture_processing, s.processing)
+            b.tvEmpty.visibility = if (s.captures.isEmpty() && s.processing == 0) View.VISIBLE else View.GONE
+            val retakes = s.captures.count { it.assessment?.verdict == QualityVerdict.RETAKE || it.status == CaptureStatus.PROCESSING_FAILED }
+            b.tvSummary.text = getString(R.string.capture_summary, s.captures.size, retakes)
+            b.tvSummary.visibility = if (s.captures.isEmpty()) View.GONE else View.VISIBLE
+            adapter.submitList(s.captures)
+            b.actionsRow.visibility = if (s.captures.isEmpty()) View.GONE else View.VISIBLE
+            b.btnReviewNameplate.isEnabled = s.hasNameplateText && s.processing == 0
+            b.btnSave.isEnabled = !s.syncing && s.processing == 0
+            b.btnSave.setText(if (s.syncing) R.string.capture_saving else if (s.serverSessionId != null) R.string.capture_save_again else R.string.capture_save)
+            b.btnIdentifyMachine.isEnabled = s.captures.isNotEmpty() && s.processing == 0 && !s.syncing && !s.identifying
+            b.btnIdentifyMachine.setText(
+                when {
+                    s.identifying -> R.string.capture_identifying
+                    s.identificationFailed -> R.string.capture_retry_identification
+                    else -> R.string.capture_identify_machine
+                },
+            )
+        }
+        collectWhileStarted(vm.messages) { msg ->
+            val text = when (msg) {
+                is CaptureMessage.Text -> msg.text
+                is CaptureMessage.Error -> msg.error.toMessage(requireContext())
+                is CaptureMessage.Identified -> "Machine identified. Review the suggested fields before confirming."
+            }
+            when (msg) {
+                is CaptureMessage.Identified -> {
+                    val nav = findNavController()
+                    val previous = nav.previousBackStackEntry
+                    if (previous?.destination?.id == R.id.assetEditFragment) {
+                        previous.savedStateHandle[KEY_RECOGNITION_SESSION] = msg.reply.sessionId
+                        previous.savedStateHandle[KEY_RECOGNITION_RESULT] = msg.reply.resultJson
+                        nav.popBackStack()
+                    } else {
+                        nav.navigate(
+                            R.id.assetEditFragment,
+                            bundleOf(
+                                KEY_RECOGNITION_SESSION to msg.reply.sessionId,
+                                KEY_RECOGNITION_RESULT to msg.reply.resultJson,
+                            ),
+                        )
+                    }
+                }
+                else -> Toast.makeText(requireContext(), text, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        pendingCapture?.let { outState.putString(KEY_CAPTURE, it.toString()) }
+    }
+
+    private fun capture() {
+        val dir = File(requireContext().cacheDir, "captures").apply { mkdirs() }
+        val file = File.createTempFile("machine_", ".jpg", dir)
+        val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.fileprovider", file)
+        pendingCapture = uri
+        try {
+            takePicture.launch(uri)
+        } catch (_: Exception) {
+            pendingCapture = null
+            Toast.makeText(requireContext(), R.string.capture_no_camera, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun confirmDelete(r: CaptureRecord) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.capture_delete_title)
+            .setMessage(R.string.capture_delete_message)
+            .setPositiveButton(R.string.delete) { _, _ -> vm.delete(r) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun showDetails(r: CaptureRecord) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.capture_details_title, kindLabel(r.kind)))
+            .setMessage(describe(r))
+            .setPositiveButton(R.string.close, null)
+            .apply {
+                // Nameplates are read automatically; any photo can be (re-)read on request.
+                if (r.kind != PhotoKind.FULL_MACHINE) {
+                    setNeutralButton(if (r.ocr == null) R.string.capture_read_text else R.string.capture_read_again) { _, _ -> vm.readText(r) }
+                }
+            }
+            .show()
+    }
+
+    private fun describe(r: CaptureRecord): String = buildString {
+        appendLine("Status: ${r.status.name.lowercase(Locale.US)}")
+        r.error?.let { appendLine("Error: $it") }
+        appendLine("Original: ${r.original.width}x${r.original.height}, ${r.original.sizeBytes / 1024} KB, ${r.original.mimeType}")
+        appendLine("SHA-256: ${r.original.sha256.take(16)}...")
+        r.processed?.let { appendLine("Processed: ${it.width}x${it.height}, ${it.sizeBytes / 1024} KB (stored separately)") }
+        r.metrics?.let { m ->
+            appendLine()
+            appendLine("Quality metrics")
+            appendLine("  sharpness (Laplacian var): ${"%.1f".format(m.sharpness)}")
+            appendLine("  brightness mean / std: ${"%.1f".format(m.meanLuma)} / ${"%.1f".format(m.lumaStdDev)}")
+            appendLine("  highlight clip: ${"%.1f".format(m.highlightClip * 100)}%, shadow clip: ${"%.1f".format(m.shadowClip * 100)}%")
+            appendLine("  edge density: ${"%.3f".format(m.edgeDensity)}")
+        }
+        r.assessment?.let { a ->
+            appendLine("Verdict: ${a.verdict.name.lowercase(Locale.US)}")
+            a.issues.forEach { appendLine("  - ${it.name.lowercase(Locale.US)}: ${it.retakeHint}") }
+        }
+        r.ocr?.let { o ->
+            appendLine()
+            append("Text (OCR): ${o.status.name.lowercase(Locale.US)}, ${o.lineCount} line(s), ${o.durationMs} ms, ${o.engine} on ${o.imageVariant.name.lowercase(Locale.US)} image")
+            o.error?.let { append(" - $it") }
+            appendLine()
+        }
+        appendLine()
+        appendLine("Pipeline ${r.pipeline.version} (${r.pipeline.fingerprint})")
+        r.pipeline.steps.forEach { s ->
+            append("  ${s.name}: ${s.status.name.lowercase(Locale.US)}")
+            if (s.durationMs > 0) append(" (${s.durationMs} ms)")
+            s.detail?.let { append(" - $it") }
+            appendLine()
+        }
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+
+    private companion object {
+        const val KEY_CAPTURE = "pending_machine_capture"
+        const val KEY_RECOGNITION_SESSION = "recognitionSessionId"
+        const val KEY_RECOGNITION_RESULT = "recognitionResultJson"
+        const val MAX_PICK = 10
+    }
+}
+
+internal fun kindLabel(kind: PhotoKind) = when (kind) {
+    PhotoKind.FULL_MACHINE -> "Full machine"
+    PhotoKind.NAMEPLATE -> "Nameplate"
+    PhotoKind.COMPONENT -> "Component"
+}
+
+private class CaptureAdapter(
+    private val vm: MachineCaptureViewModel,
+    private val onOpen: (CaptureRecord) -> Unit,
+    private val onDelete: (CaptureRecord) -> Unit,
+) : ListAdapter<CaptureRecord, CaptureAdapter.Holder>(Diff) {
+
+    class Holder(val b: ItemCaptureBinding) : RecyclerView.ViewHolder(b.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        Holder(ItemCaptureBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(h: Holder, position: Int) {
+        val r = getItem(position)
+        val ctx = h.b.root.context
+        h.b.ivOriginal.load(vm.originalFile(r)) { crossfade(true) }
+        val processed = vm.processedFile(r)
+        if (processed != null && processed.exists()) h.b.ivProcessed.load(processed) { crossfade(true) }
+        else h.b.ivProcessed.setImageResource(R.drawable.ic_image)
+        h.b.tvKind.text = kindLabel(r.kind)
+
+        val (label, color) = when {
+            r.status == CaptureStatus.PROCESSING_FAILED -> R.string.capture_verdict_failed to R.color.tv_status_bad
+            r.assessment?.verdict == QualityVerdict.GOOD -> R.string.capture_verdict_good to R.color.tv_status_ok
+            r.assessment?.verdict == QualityVerdict.USABLE -> R.string.capture_verdict_usable to R.color.tv_status_warn
+            else -> R.string.capture_verdict_retake to R.color.tv_status_bad
+        }
+        h.b.tvVerdict.setText(label)
+        h.b.tvVerdict.setTextColor(ContextCompat.getColor(ctx, color))
+
+        val hints = r.assessment?.issues?.map { it.retakeHint }.orEmpty()
+        h.b.tvIssues.text = when {
+            r.status == CaptureStatus.PROCESSING_FAILED -> ctx.getString(R.string.capture_failed_hint)
+            hints.isEmpty() -> ctx.getString(R.string.capture_no_issues)
+            else -> hints.joinToString("\n")
+        }
+        val applied = r.pipeline.steps.count { it.status == StepStatus.APPLIED }
+        h.b.tvMeta.text = ctx.getString(
+            R.string.capture_meta, r.pipeline.version, r.original.width, r.original.height,
+            r.metrics?.sharpness ?: 0.0, applied,
+        )
+        val ocr = r.ocr
+        h.b.tvOcr.visibility = if (ocr == null) View.GONE else View.VISIBLE
+        if (ocr != null) {
+            h.b.tvOcr.text = if (ocr.status == OcrRunStatus.DONE) ctx.getString(R.string.capture_ocr_done, ocr.lineCount)
+            else ctx.getString(R.string.capture_ocr_failed)
+            h.b.tvOcr.setTextColor(ContextCompat.getColor(ctx, if (ocr.status == OcrRunStatus.DONE && ocr.lineCount > 0) R.color.tv_status_ok else R.color.tv_status_warn))
+        }
+        h.b.root.setOnClickListener { onOpen(r) }
+        h.b.btnDelete.setOnClickListener { onDelete(r) }
+    }
+
+    private object Diff : DiffUtil.ItemCallback<CaptureRecord>() {
+        override fun areItemsTheSame(old: CaptureRecord, new: CaptureRecord) = old.id == new.id
+        override fun areContentsTheSame(old: CaptureRecord, new: CaptureRecord) = old == new
+    }
+}
