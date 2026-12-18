@@ -1,5 +1,5 @@
 {
-  "version": "tv-img-1.0.0",
+  "version": "tv-img-1.1.0",
   "maxLongEdgePx": 2048,
   "maxDecodeLongEdgePx": 4096,
   "analysisLongEdgePx": 1024,

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.twinview.app.imaging.NameplateParserTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-11T14:18:18.592Z" hostname="SREENI-LAPTOP" time="0.083">
+  <properties/>
+  <testcase name="implausibleValuesAndWrongUnits" classname="com.twinview.app.imaging.NameplateParserTest" time="0.03"/>
+  <testcase name="manufacturerIsNotInferredAsCertainFromBrand" classname="com.twinview.app.imaging.NameplateParserTest" time="0.002"/>
+  <testcase name="readingSerialisesWithStableWireNames" classname="com.twinview.app.imaging.NameplateParserTest" time="0.006"/>
+  <testcase name="ambiguousThousandsSeparatorIsUncertain" classname="com.twinview.app.imaging.NameplateParserTest" time="0.001"/>
+  <testcase name="dutyTypeIsNotMistakenForModel" classname="com.twinview.app.imaging.NameplateParserTest" time="0.001"/>
+  <testcase name="emptyOcrOutput" classname="com.twinview.app.imaging.NameplateParserTest" time="0.0"/>
+  <testcase name="powerVariants" classname="com.twinview.app.imaging.NameplateParserTest" time="0.003"/>
+  <testcase name="caseAndSpacingInsensitive" classname="com.twinview.app.imaging.NameplateParserTest" time="0.001"/>
+  <testcase name="lowConfidenceAndLowQualityPhotosAreUncertain" classname="com.twinview.app.imaging.NameplateParserTest" time="0.001"/>
+  <testcase name="instrumentedFixturesParseFromCleanText" classname="com.twinview.app.imaging.NameplateParserTest" time="0.012"/>
+  <testcase name="nemaStyleLabelledPlate" classname="com.twinview.app.imaging.NameplateParserTest" time="0.003"/>
+  <testcase name="missingFieldsAreExplicitAndNeverFilled" classname="com.twinview.app.imaging.NameplateParserTest" time="0.001"/>
+  <testcase name="thermalClassLabelWithOcrNoiseIsKeptButUncertain" classname="com.twinview.app.imaging.NameplateParserTest" time="0.001"/>
+  <testcase name="serialLabelWithZeroForOIsNotTakenAsTheValue" classname="com.twinview.app.imaging.NameplateParserTest" time="0.003"/>
+  <testcase name="ocrNoiseIsCorrectedButFlagged" classname="com.twinview.app.imaging.NameplateParserTest" time="0.0"/>
+  <testcase name="everyValueKeepsItsProvenance" classname="com.twinview.app.imaging.NameplateParserTest" time="0.0"/>
+  <testcase name="voltageAndCurrent" classname="com.twinview.app.imaging.NameplateParserTest" time="0.002"/>
+  <testcase name="iecStyleMotorPlate" classname="com.twinview.app.imaging.NameplateParserTest" time="0.004"/>
+  <testcase name="duplicatesCollapseConflictsArePreserved" classname="com.twinview.app.imaging.NameplateParserTest" time="0.002"/>
+  <testcase name="ipEfficiencyInsulation" classname="com.twinview.app.imaging.NameplateParserTest" time="0.004"/>
+  <testcase name="frequencyRpmPhase" classname="com.twinview.app.imaging.NameplateParserTest" time="0.004"/>
+  <system-out><![CDATA[iec: manufacturer=Siemens, brand=Siemens, power_kw=7.5, voltage=400, current=14.6, frequency=50, speed_rpm=1460, phases=3, power_factor=0.83, ip_rating=IP55, insulation_class=F, efficiency_class=IE3
+nema: model_number=EM3615T, serial_number=7F21A0093, power_hp=5, voltage=230/460, current=13.4/6.7, frequency=60, speed_rpm=1750, phases=3, insulation_class=F, efficiency_percent=89.5
+abb: manufacturer=ABB, brand=ABB, power_kw=11, voltage=400, current=21.5, frequency=50, speed_rpm=1465, ip_rating=IP55, efficiency_class=IE3
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

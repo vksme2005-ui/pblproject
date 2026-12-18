@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipe"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <TextView
+                style="@style/TwinView.Brand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/brand" />
+
+            <TextView
+                android:id="@+id/tvGreeting"
+                style="@style/TwinView.Headline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/greeting_generic" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/dashboard_subtitle"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="13sp" />
+
+            <include
+                android:id="@+id/state"
+                layout="@layout/view_state" />
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TwinView.SectionTitle"
+                    android:text="@string/asset_overview" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include android:id="@+id/tileTotal" layout="@layout/view_stat_tile" />
+                    <Space android:layout_width="12dp" android:layout_height="1dp" />
+                    <include android:id="@+id/tileActive" layout="@layout/view_stat_tile" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include android:id="@+id/tileAttention" layout="@layout/view_stat_tile" />
+                    <Space android:layout_width="12dp" android:layout_height="1dp" />
+                    <include android:id="@+id/tileInspections" layout="@layout/view_stat_tile" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardMaintenance"
+                    style="@style/TwinView.Card"
+                    android:layout_marginTop="12dp"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/maintenance_overview"
+                        android:textColor="@color/tv_copper_dark"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_build"
+                        app:drawableTint="@color/tv_copper_dark" />
+
+                    <TextView
+                        android:id="@+id/tvOverdue"
+                        style="@style/TwinView.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvDueSoon"
+                        style="@style/TwinView.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/TwinView.SectionTitle"
+                    android:text="@string/status_breakdown" />
+
+                <LinearLayout
+                    android:id="@+id/statusBars"
+                    style="@style/TwinView.Card" />
+
+                <TextView
+                    style="@style/TwinView.SectionTitle"
+                    android:text="@string/recent_activity" />
+
+                <LinearLayout
+                    android:id="@+id/activityList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvNoActivity"
+                    style="@style/TwinView.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/no_recent_activity"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TwinView.SectionTitle"
+                android:text="@string/quick_actions" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNewInspection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/action_new_inspection"
+                app:icon="@drawable/ic_inspect" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddAsset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/action_add_asset"
+                app:icon="@drawable/ic_add" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogMaintenance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/action_log_maintenance"
+                app:icon="@drawable/ic_build" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAskAi"
+                style="@style/TwinView.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/action_ask_assistant"
+                app:icon="@drawable/ic_ai" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

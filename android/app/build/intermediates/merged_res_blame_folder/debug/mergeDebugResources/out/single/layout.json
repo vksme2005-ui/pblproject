@@ -1,0 +1,122 @@
+[
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_asset_list.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_asset_list.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_checklist.xml",
+        "source": "com.twinview.app-main-57:/layout/item_checklist.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/view_state.xml",
+        "source": "com.twinview.app-main-57:/layout/view_state.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_reports.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_reports.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_nameplate_review.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_nameplate_review.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_chat_message.xml",
+        "source": "com.twinview.app-main-57:/layout/item_chat_message.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_record_list.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_record_list.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/activity_main.xml",
+        "source": "com.twinview.app-main-57:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_assistant.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_assistant.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_inspection_form.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_inspection_form.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_nameplate_field.xml",
+        "source": "com.twinview.app-main-57:/layout/item_nameplate_field.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_asset_edit.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_asset_edit.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_image_thumb.xml",
+        "source": "com.twinview.app-main-57:/layout/item_image_thumb.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/activity_auth.xml",
+        "source": "com.twinview.app-main-57:/layout/activity_auth.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_forgot_password.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_forgot_password.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_stat_bar.xml",
+        "source": "com.twinview.app-main-57:/layout/item_stat_bar.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_machine_capture.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_machine_capture.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_settings.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_inspection_detail.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_inspection_detail.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_capture.xml",
+        "source": "com.twinview.app-main-57:/layout/item_capture.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_maintenance_edit.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_maintenance_edit.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_report.xml",
+        "source": "com.twinview.app-main-57:/layout/item_report.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_asset.xml",
+        "source": "com.twinview.app-main-57:/layout/item_asset.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_kv.xml",
+        "source": "com.twinview.app-main-57:/layout/item_kv.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/view_stat_tile.xml",
+        "source": "com.twinview.app-main-57:/layout/view_stat_tile.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/item_record.xml",
+        "source": "com.twinview.app-main-57:/layout/item_record.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_login.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_login.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_register.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_register.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_dashboard.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_asset_detail.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_asset_detail.xml"
+    }
+]

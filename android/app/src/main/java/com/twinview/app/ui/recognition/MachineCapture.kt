@@ -42,6 +42,7 @@ import com.twinview.app.imaging.core.QualityVerdict
 import com.twinview.app.imaging.core.StepStatus
 import com.twinview.app.ui.common.appViewModels
 import com.twinview.app.ui.common.collectWhileStarted
+import com.twinview.app.ui.common.applySystemBarPadding
 import com.twinview.app.ui.common.toMessage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -272,6 +273,9 @@ class MachineCaptureFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         pendingCapture = savedInstanceState?.getString(KEY_CAPTURE)?.let(Uri::parse)
+        // Edge-to-edge layouts include the gesture/navigation area. Keeping this padding on the
+        // fragment root lets the RecyclerView shrink while the fixed action buttons stay visible.
+        b.root.applySystemBarPadding(top = false, bottom = true)
         val adapter = CaptureAdapter(vm, onOpen = ::showDetails, onDelete = ::confirmDelete)
         b.list.adapter = adapter
 
@@ -316,7 +320,25 @@ class MachineCaptureFragment : Fragment() {
                 .setNegativeButton(R.string.cancel, null)
                 .show()
         }
-        b.btnIdentifyMachine.setOnClickListener { vm.identifyMachine() }
+        b.btnIdentifyMachine.setOnClickListener {
+            val needsRetake = vm.state.value.captures.filter {
+                it.status == CaptureStatus.PROCESSING_FAILED || it.assessment?.verdict == QualityVerdict.RETAKE
+            }
+            if (needsRetake.isEmpty()) {
+                vm.identifyMachine()
+            } else {
+                val reasons = needsRetake.flatMap { record ->
+                    if (record.status == CaptureStatus.PROCESSING_FAILED) listOf(getString(R.string.capture_failed_hint))
+                    else record.assessment?.blocking.orEmpty().map { it.retakeHint }
+                }.distinct().joinToString(" ")
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.capture_quality_attention_title)
+                    .setMessage(getString(R.string.capture_quality_attention_message, needsRetake.size, reasons))
+                    .setNegativeButton(R.string.capture_retake_action, null)
+                    .setPositiveButton(R.string.capture_continue_anyway) { _, _ -> vm.identifyMachine() }
+                    .show()
+            }
+        }
         b.btnNewMachine.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.capture_new_machine)
@@ -338,7 +360,8 @@ class MachineCaptureFragment : Fragment() {
             b.tvProcessing.text = getString(R.string.capture_processing, s.processing)
             b.tvEmpty.visibility = if (s.captures.isEmpty() && s.processing == 0) View.VISIBLE else View.GONE
             val retakes = s.captures.count { it.assessment?.verdict == QualityVerdict.RETAKE || it.status == CaptureStatus.PROCESSING_FAILED }
-            b.tvSummary.text = getString(R.string.capture_summary, s.captures.size, retakes)
+            val warningCount = s.captures.count { it.assessment?.warnings?.isNotEmpty() == true }
+            b.tvSummary.text = getString(R.string.capture_summary, s.captures.size, retakes, warningCount)
             b.tvSummary.visibility = if (s.captures.isEmpty()) View.GONE else View.VISIBLE
             adapter.submitList(s.captures)
             b.actionsRow.visibility = if (s.captures.isEmpty()) View.GONE else View.VISIBLE
@@ -500,16 +523,25 @@ private class CaptureAdapter(
             r.status == CaptureStatus.PROCESSING_FAILED -> R.string.capture_verdict_failed to R.color.tv_status_bad
             r.assessment?.verdict == QualityVerdict.GOOD -> R.string.capture_verdict_good to R.color.tv_status_ok
             r.assessment?.verdict == QualityVerdict.USABLE -> R.string.capture_verdict_usable to R.color.tv_status_warn
-            else -> R.string.capture_verdict_retake to R.color.tv_status_bad
+            r.assessment?.verdict == QualityVerdict.RETAKE -> R.string.capture_verdict_retake to R.color.tv_status_bad
+            else -> R.string.capture_verdict_unassessed to R.color.tv_status_warn
         }
         h.b.tvVerdict.setText(label)
         h.b.tvVerdict.setTextColor(ContextCompat.getColor(ctx, color))
 
-        val hints = r.assessment?.issues?.map { it.retakeHint }.orEmpty()
+        val assessment = r.assessment
         h.b.tvIssues.text = when {
             r.status == CaptureStatus.PROCESSING_FAILED -> ctx.getString(R.string.capture_failed_hint)
-            hints.isEmpty() -> ctx.getString(R.string.capture_no_issues)
-            else -> hints.joinToString("\n")
+            assessment == null -> ctx.getString(R.string.capture_quality_unavailable)
+            assessment.issues.isEmpty() -> ctx.getString(R.string.capture_no_issues)
+            else -> buildList {
+                if (assessment.blocking.isNotEmpty()) {
+                    add(ctx.getString(R.string.capture_quality_blocking, assessment.blocking.joinToString("; ") { it.retakeHint }))
+                }
+                if (assessment.warnings.isNotEmpty()) {
+                    add(ctx.getString(R.string.capture_quality_warning, assessment.warnings.joinToString("; ") { it.retakeHint }))
+                }
+            }.joinToString("\n")
         }
         val applied = r.pipeline.steps.count { it.status == StepStatus.APPLIED }
         h.b.tvMeta.text = ctx.getString(

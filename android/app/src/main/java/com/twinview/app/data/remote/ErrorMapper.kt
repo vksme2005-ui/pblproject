@@ -15,10 +15,23 @@ import java.net.SocketTimeoutException
 /** Which Supabase API produced an error body; each has its own error shape. */
 enum class ApiSource { AUTH, REST, STORAGE, FUNCTIONS }
 
-/** Machine-readable code + message pulled out of any Supabase error body, for logs and mapping. */
-data class ServerErrorInfo(val code: String?, val message: String?) {
-    /** Compact single-line form for Logcat, e.g. `[PGRST205] Could not find the table ...`. */
-    fun describe(): String = listOfNotNull(code?.let { "[$it]" }, message).joinToString(" ").ifEmpty { "(no error body)" }
+/** Machine-readable code + safe upstream metadata pulled out of a Supabase error body. */
+data class ServerErrorInfo(
+    val code: String?,
+    val message: String?,
+    val providerStatus: Int? = null,
+    val providerCode: String? = null,
+    val providerStage: String? = null,
+) {
+    /** Compact single-line form for Logcat; provider metadata is limited to allowlisted identifiers. */
+    fun describe(): String {
+        val upstream = listOfNotNull(
+            providerStatus?.let { "HTTP $it" },
+            providerCode,
+            providerStage,
+        ).takeIf { it.isNotEmpty() }?.joinToString("/")?.let { "[provider $it]" }
+        return listOfNotNull(code?.let { "[$it]" }, message, upstream).joinToString(" ").ifEmpty { "(no error body)" }
+    }
 }
 
 /** Translates HTTP failures and exceptions into [AppError]. Pure: no Android or Retrofit types. */
@@ -54,7 +67,14 @@ class ErrorMapper(private val gson: Gson) {
         }
         val code = str(inner, "code") ?: str(o, "error_code", "code") ?: str(o, "error")
         val message = str(inner, "message") ?: str(o, "message", "msg", "error_description") ?: str(o, "error")
-        return ServerErrorInfo(code, message?.take(MAX_MESSAGE))
+        val details = inner?.get("details")?.takeIf { it.isJsonObject }?.asJsonObject
+        val providerStatus = details?.get("provider_status")
+            ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+            ?.asInt
+            ?.takeIf { it in 100..599 }
+        val providerCode = safeIdentifier(details?.get("provider_code")?.takeIf { it.isJsonPrimitive }?.asString)
+        val providerStage = safeIdentifier(details?.get("stage")?.takeIf { it.isJsonPrimitive }?.asString)
+        return ServerErrorInfo(code, message?.take(MAX_MESSAGE), providerStatus, providerCode, providerStage)
     }
 
     private inline fun <reified T> parse(body: String?): T? =
@@ -131,6 +151,9 @@ class ErrorMapper(private val gson: Gson) {
 
     companion object {
         private const val MAX_MESSAGE = 300
+        private val SAFE_IDENTIFIER = Regex("[A-Za-z0-9_.-]{1,80}")
+
+        private fun safeIdentifier(value: String?): String? = value?.takeIf { SAFE_IDENTIFIER.matches(it) }
 
         /**
          * PGRST205 table/view not in schema cache, PGRST202 RPC not found, PGRST200 relationship

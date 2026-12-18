@@ -1,0 +1,27 @@
+{
+  "version": "tv-img-1.1.0",
+  "maxLongEdgePx": 2048,
+  "maxDecodeLongEdgePx": 4096,
+  "analysisLongEdgePx": 1024,
+  "jpegQuality": 92,
+  "denoise": { "enabled": true, "diameter": 7, "sigmaColor": 40.0, "sigmaSpace": 40.0 },
+  "contrast": { "enabled": true, "lowPercentile": 1.0, "highPercentile": 99.0, "maxGain": 2.5, "minGain": 1.05 },
+  "clahe": { "enabled": true, "clipLimit": 2.0, "tileGrid": 8 },
+  "deskew": { "enabled": true, "kinds": ["nameplate"], "maxAngleDeg": 20.0, "minAngleDeg": 0.5, "minLineFraction": 0.2, "minLines": 3 },
+  "perspective": { "enabled": true, "kinds": ["nameplate"], "minAreaFraction": 0.15, "approxEpsilonFraction": 0.02 },
+  "sharpen": { "enabled": true, "sigma": 1.5, "amount": 0.6 },
+  "crop": { "enabled": true, "kinds": ["component", "full_machine"], "marginFraction": 0.03, "minRemovedFraction": 0.10 },
+  "validation": { "maxFileBytes": 10485760, "minShortEdgePx": 720 },
+  "quality": {
+    "minSharpness": 60.0,
+    "minSharpnessNameplate": 120.0,
+    "warnSharpnessFactor": 1.5,
+    "minMeanLuma": 45.0,
+    "maxMeanLuma": 215.0,
+    "minLumaStdDev": 22.0,
+    "maxHighlightClip": 0.08,
+    "warnHighlightClip": 0.03,
+    "maxShadowClip": 0.35,
+    "minEdgeDensityNameplate": 0.02
+  }
+}

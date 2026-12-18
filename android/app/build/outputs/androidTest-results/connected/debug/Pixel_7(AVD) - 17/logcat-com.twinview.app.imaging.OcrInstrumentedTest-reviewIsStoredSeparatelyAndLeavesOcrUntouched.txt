@@ -1,0 +1,172 @@
+12-10 11:53:10.930 11769 11782 I TestRunner: started: reviewIsStoredSeparatelyAndLeavesOcrUntouched(com.twinview.app.imaging.OcrInstrumentedTest)
+12-10 11:53:10.984 11769 11782 D OpenCV/StaticHelper: First attempt to load libs
+12-10 11:53:10.984 11769 11782 D OpenCV/StaticHelper: Trying to load library opencv_java4
+12-10 11:53:11.023 11769 11782 D nativeloader: Load /data/app/~~3oKfL00YNS_sy00R_F2mEw==/com.twinview.app-68ohj6VKW0f2V_l5xIxOTA==/base.apk!/lib/x86_64/libopencv_java4.so using class loader ns clns-9 (caller=/data/app/~~3oKfL00YNS_sy00R_F2mEw==/com.twinview.app-68ohj6VKW0f2V_l5xIxOTA==/base.apk!classes17.dex): ok
+12-10 11:53:11.024 11769 11782 D OpenCV/StaticHelper: Library opencv_java4 loaded
+12-10 11:53:11.024 11769 11782 D OpenCV/StaticHelper: First attempt to load libs is OK
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: General configuration for OpenCV 4.14.0 =====================================
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   Version control:               4.14.0-dirty
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   Platform:
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Timestamp:                   2026-07-18T07:59:11Z
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Host:                        Linux 5.4.0-216-generic x86_64
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Target:                      Android 1 x86_64
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     CMake:                       3.22.1-g37088a8
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     CMake generator:             Ninja
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     CMake build tool:            /opt/android-sdk/cmake/3.22.1/bin/ninja
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Configuration:               Release
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Algorithm Hint:              ALGO_HINT_ACCURATE
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   CPU/HW features:
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Baseline:                    SSE SSE2 SSE3
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       requested:                 SSE3
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Dispatched code generation:  SSE4_1 SSE4_2 AVX FP16 AVX2 AVX512_SKX
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       SSE4_1 (19 files):         + SSSE3 SSE4_1
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       SSE4_2 (1 files):          + SSSE3 SSE4_1 POPCNT SSE4_2
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       AVX (9 files):             + SSSE3 SSE4_1 POPCNT SSE4_2 AVX
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       FP16 (0 files):            + SSSE3 SSE4_1 POPCNT SSE4_2 AVX FP16
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       AVX2 (40 files):           + SSSE3 SSE4_1 POPCNT SSE4_2 AVX FP16 AVX2 FMA3
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       AVX512_SKX (19 files):     + SSSE3 SSE4_1 POPCNT SSE4_2 AVX FP16 AVX2 FMA3 AVX_512F AVX512_COMMON AVX512_SKX
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   C/C++:
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Built as dynamic libs?:      NO
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C++ standard:                11
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C++ Compiler:                /opt/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++  (ver 18.0.3)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C++ flags (Release):         -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security     -fsigned-char -W -Wall -Wreturn-type -Wnon-virtual-dtor -Waddress -Wsequence-point -Wformat -Wformat-security -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -Winit-self -Wpointer-arith -Wshadow -Wsign-promo -Wuninitialized -Winconsistent-missing-override -Wno-delete-non-virtual-dtor -Wno-unnamed-type-template-args -Wno-comment -Wno-deprecated-enum-enum-conversion -Wno-deprecated-anon-enum-enum-conversion -fdiagnostics-show-option -Qunused-arguments  -fvisibility=hidden -fvisibility-inlines-hidden  -O3 -DNDEBUG   -DNDEBUG
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C++ flags (Debug):           -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security     -fsigned-char -W -Wall -Wreturn-type -Wnon-virtual-dtor -Waddress -Wsequence-point -Wformat -Wformat-security -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -Winit-self -Wpointer-arith -Wshadow -Wsign-promo -Wuninitialized -Winconsistent-missing-override -Wno-delete-non-virtual-dtor -Wno-unnamed-type-template-args -Wno-comment -Wno-deprecated-enum-enum-conversion -Wno-deprecated-anon-enum-enum-conversion -fdiagnostics-show-option -Qunused-arguments  -fvisibility=hidden -fvisibility-inlines-hidden  -fno-limit-debug-info   -O0 -DDEBUG -D_DEBUG -g
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C Compiler:                  /opt/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C flags (Release):           -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fsigned-char -W -Wall -Wreturn-type -Wnon-virtual-dtor -Waddress -Wsequence-point -Wformat -Wformat-security -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -Winit-self -Wpointer-arith -Wshadow -Wsign-promo -Wuninitialized -Winconsistent-missing-override -Wno-delete-non-virtual-dtor -Wno-unnamed-type-template-args -Wno-comment -Wno-deprecated-enum-enum-conversion -Wno-deprecated-anon-enum-enum-conversion -fdiagnostics-show-option -Qunused-arguments  -fvisibility=hidden -fvisibility-inlines-hidden  -O3 -DNDEBUG   -DNDEBUG
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     C flags (Debug):             -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fsigned-char -W -Wall -Wreturn-type -Wnon-virtual-dtor -Waddress -Wsequence-point -Wformat -Wformat-security -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -Winit-self -Wpointer-arith -Wshadow -Wsign-promo -Wuninitialized -Winconsistent-missing-override -Wno-delete-non-virtual-dtor -Wno-unnamed-type-template-args -Wno-comment -Wno-deprecated-enum-enum-conversion -Wno-deprecated-anon-enum-enum-conversion -fdiagnostics-show-option -Qunused-arguments  -fvisibility=hidden -fvisibility-inlines-hidden  -fno-limit-debug-info   -O0 -DDEBUG -D_DEBUG -g
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Linker flags (Release):      -Wl,--exclude-libs,libippicv.a -Wl,--exclude-libs,libippiw.a -Wl,-z,max-page-size=16384 -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,-z,max-page-size=16384  -Wl,--as-needed -Wl,--no-undefined -Wl,--gc-sections  
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Linker flags (Debug):        -Wl,--exclude-libs,libippicv.a -Wl,--exclude-libs,libippiw.a -Wl,-z,max-page-size=16384 -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,-z,max-page-size=16384  -Wl,--as-needed -Wl,--no-undefined  
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     ccache:                      YES
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Precompiled headers:         NO
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Extra dependencies:          z dl m log
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     3rdparty dependencies:       libcpufeatures libprotobuf ade tbb ittnotify libjpeg-turbo libwebp libpng libtiff libopenjp2 IlmImf ipphal ippiw ippicv
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   OpenCV modules:
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     To be built:                 calib3d core dnn features2d flann gapi highgui imgcodecs imgproc java ml objdetect photo stitching video videoio
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Disabled:                    world
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Disabled by dependency:      -
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Unavailable:                 python2 python3 ts
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Applications:                -
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Documentation:               NO
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Non-free algorithms:         NO
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   Android NDK:                   /opt/android-sdk/ndk/27.2.12479018 (ver 27.2.12479018)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Android ABI:                 x86_64
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     NDK toolchain:               x86_64-linux-android-clang
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     STL type:                    c++_shared
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     Native API level:            21
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   Android SDK:                   /opt/android-sdk (tools:  build tools: 34.0.0)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   GUI:                           NONE
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:   Media I/O: 
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     ZLib:                        z (ver 1.3.0.1)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     JPEG:                        build-libjpeg-turbo (ver 3.1.2-70)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       SIMD Support Request:      YES
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       SIMD Support:              YES
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     WEBP:                        build (ver decoder: 0x0210, encoder: 0x0210, demux: 0x0107)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     AVIF:                        NO
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:     PNG:                         build (ver 1.6.57)
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       SIMD Support Request:      YES
+12-10 11:53:11.026 11769 11782 I OpenCV/StaticHelper:       SIMD Support:              YES (Intel SSE)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:       Metadata Support:          EXIF XMP ICC cICP
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     TIFF:                        build (ver 42 - 4.7.1)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     JPEG 2000:                   build (ver 2.5.3)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     OpenEXR:                     build (ver 2.3.0)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     GIF:                         YES
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     HDR:                         YES
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     SUNRASTER:                   YES
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     PXM:                         YES
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     PFM:                         YES
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Video I/O:
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Orbbec:                      NO
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:    MEDIANDK:                     YES
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:    NDK Camera:                   NO
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Parallel framework:            TBB (ver 2022.1 interface 12150)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Trace:                         YES (with Intel ITT(3.25.4))
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Other third-party libraries:
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Intel IPP:                   2026.0.0 [2026.0.0]
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:            at:                   /home/ci/build/o4a/3rdparty/ippicv/ippicv_lnx/icv
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Intel IPP IW:                sources (2026.0.0)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:               at:                /home/ci/build/o4a/3rdparty/ippicv/ippicv_lnx/iw
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Custom HAL:                  YES (ipp (ver 0.0.1))
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Protobuf:                    build (3.19.1)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Flatbuffers:                 builtin/3rdparty (25.9.23)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Python (for build):            /usr/bin/python3
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Java:                          export all functions
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     ant:                         NO
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Java wrappers:               YES (GRADLE)
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:     Java tests:                  NO
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: 
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper:   Install to:                    /home/ci/build/o4a/install
+12-10 11:53:11.027 11769 11782 I OpenCV/StaticHelper: -----------------------------------------------------------------
+12-10 11:53:11.060 11769 11782 I HWUI    : Using FreeType backend (prop=Auto)
+12-10 11:53:11.131 11769 11786 I om.twinview.app: hiddenapi: Accessing hidden field Landroid/graphics/Bitmap;->mNativePtr:J (runtime_flags=0, domain=platform, api=unsupported) from Lorg/opencv/android/Utils; (domain=app, TargetSdkVersion=37) using JNI: allowed
+12-10 11:53:11.149 11769 11769 W DefaultDispatch: type=1400 audit(0.0:167): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c248,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.twinview.app
+12-10 11:53:11.149 11769 11769 W DefaultDispatch: type=1400 audit(0.0:168): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c248,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.twinview.app
+12-10 11:53:11.149 11769 11769 W DefaultDispatch: type=1400 audit(0.0:169): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c248,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.twinview.app
+12-10 11:53:11.484 11769 11796 D DecoupledTextDelegate: Start loading thick OCR module.
+12-10 11:53:11.487 11769 11796 I DynamiteModule: Considering local module com.google.mlkit.dynamite.text.latin:10000 and remote module com.google.mlkit.dynamite.text.latin:0
+12-10 11:53:11.487 11769 11796 I DynamiteModule: Selected local version of com.google.mlkit.dynamite.text.latin
+12-10 11:53:11.558 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=DEFAULT, name=FIREBASE_ML_SDK for destination cct
+12-10 11:53:11.558 11769 11797 D nativeloader: Load /data/app/~~3oKfL00YNS_sy00R_F2mEw==/com.twinview.app-68ohj6VKW0f2V_l5xIxOTA==/base.apk!/lib/x86_64/libmlkit_google_ocr_pipeline.so using class loader ns clns-9 (caller=/data/app/~~3oKfL00YNS_sy00R_F2mEw==/com.twinview.app-68ohj6VKW0f2V_l5xIxOTA==/base.apk!classes17.dex): ok
+12-10 11:53:11.565 11769 11792 D TransportRuntime.JobInfoScheduler: Scheduling upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) with jobId=-1102961729 in 30000ms(Backend next call timestamp 0). Attempt 1
+12-10 11:53:11.566 11769 11797 I native  : I0000 00:00:1796883791.565862   11797 asset_manager_util.cc:61] Created global reference to asset manager.
+12-10 11:53:11.573   698  1087 D ConnectivityService: requestNetwork for uid/pid:1000/698 asUid: 10248 activeRequest: null callbackRequest: 671 [NetworkRequest [ REQUEST id=672, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10248 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|BLK
+12-10 11:53:11.578   698   907 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=672, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10248 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-10 11:53:11.581   698   907 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=672, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10248 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-10 11:53:11.585   698   907 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=672, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10248 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-10 11:53:11.588   698   915 D ConnectivityService: NetReassign [672 : null → 100] [c 0] [a 3] [i 12]
+12-10 11:53:11.591   698   907 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=672, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10248 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-10 11:53:11.599 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+12-10 11:53:11.606 11769 11792 D TransportRuntime.JobInfoScheduler: Scheduling upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) with jobId=-1097980992 in 86400000ms(Backend next call timestamp 0). Attempt 1
+12-10 11:53:11.621 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+12-10 11:53:11.626 11769 11792 D TransportRuntime.JobInfoScheduler: Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+12-10 11:53:11.638 11769 11797 I Manager : DeviceManager::DeviceManager
+12-10 11:53:11.639 11769 11797 W ServerFlag: Failed to parse result of GetServerConfigurableFlag, errno=34
+12-10 11:53:11.639 11769 11797 I Manager : findAvailableDevices
+12-10 11:53:11.659 11769 11799 I native  : I0000 00:00:1796883791.659733   11799 text_detector_thread_pool_context.cc:38] Compute manager max in flight region detector overwrite: 1
+12-10 11:53:11.659 11769 11800 I native  : I0000 00:00:1796883791.659913   11800 text_classifier.cc:32] Creating classifier TfliteTextClassifier
+12-10 11:53:11.660 11769 11800 I native  : I0000 00:00:1796883791.660155   11800 common_util.h:41] Resizing Thread Pool: ocr_segm to 3
+12-10 11:53:11.664 11769 11800 I native  : I0000 00:00:1796883791.664770   11800 tflite_lstm_client_base.cc:371] Resizing interpreter pool to 4
+12-10 11:53:11.664 11769 11799 I native  : I0000 00:00:1796883791.664861   11799 common_util.h:41] Resizing Thread Pool: ocr_det_0 to 3
+12-10 11:53:11.665 11769 11800 I tflite  : Initialized TensorFlow Lite runtime.
+12-10 11:53:11.670 11769 11800 I native  : I0000 00:00:1796883791.670857   11800 multi_pass_line_recognition_mutator.cc:342] Preloading recognizers.
+12-10 11:53:11.674 11769 11799 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-10 11:53:11.675 11769 11799 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:11.675 11769 11810 I native  : I0000 00:00:1796883791.675639   11810 tflite_model_pooled_runner.cc:625] Loading mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/conv_model.fb
+12-10 11:53:11.677 11769 11810 I native  : I0000 00:00:1796883791.676987   11810 tflite_model_pooled_runner.cc:636] Loading mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/lstm_model.fb
+12-10 11:53:11.680 11769 11810 I native  : I0000 00:00:1796883791.680370   11810 tflite_model_pooled_runner.cc:836] Resizing interpreter pool to 4
+12-10 11:53:11.681 11769 11799 I native  : I0000 00:00:1796883791.681052   11799 tflite_detector_client_with_shape_cache.cc:105] Caching size: 10
+12-10 11:53:11.684 11769 11799 I native  : I0000 00:00:1796883791.684975   11799 tflite_model_pooled_runner.cc:625] Loading mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite
+12-10 11:53:11.685 11769 11799 I native  : I0000 00:00:1796883791.685570   11799 tflite_model_pooled_runner.cc:836] Resizing interpreter pool to 1
+12-10 11:53:11.685 11769 11799 I native  : I0000 00:00:1796883791.685858   11799 tflite_model_pooled_runner.cc:625] Loading mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite
+12-10 11:53:11.686 11769 11810 I native  : I0000 00:00:1796883791.685988   11810 mobile_langid_v2.cc:58] MobileLangID V2 initialized.
+12-10 11:53:11.686 11769 11810 I native  : I0000 00:00:1796883791.686029   11810 multi_pass_line_recognition_mutator.cc:364] Finished preloading a recognizer for "Latn"
+12-10 11:53:11.686 11769 11800 I native  : I0000 00:00:1796883791.686070   11800 multi_pass_line_recognition_mutator.cc:398] Finished preloading recognizers.
+12-10 11:53:11.688 11769 11799 I native  : I0000 00:00:1796883791.688100   11799 tflite_model_pooled_runner.cc:836] Resizing interpreter pool to 1
+12-10 11:53:11.694 11769 11797 D PipelineManager: Start process bitmap
+12-10 11:53:11.695 11769 11797 I native  : I0000 00:00:1796883791.695660   11797 scheduler.cc:693] ImageMetadata: 1385x398
+12-10 11:53:11.710 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:11.892 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.016 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.153 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.154   698   907 D WifiConfigStore: Writing to stores completed in 44 ms.
+12-10 11:53:12.164 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.421 11769 11797 D PipelineManager: OCR process succeeded via visionkit pipeline.
+12-10 11:53:12.436 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+12-10 11:53:12.442 11769 11792 D TransportRuntime.JobInfoScheduler: Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+12-10 11:53:12.461 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+12-10 11:53:12.467 11769 11792 D TransportRuntime.JobInfoScheduler: Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+12-10 11:53:12.570 11769 11782 I TV-OCR  : [review] {"fields":[{"decision":"corrected","extractedStatus":"uncertain","extractedValue":"400","field":"voltage","reviewedAt":"2026-12-09T00:00:00Z","source":"user","unit":"V","value":"415"},{"decision":"confirmed","extractedStatus":"uncertain","extractedValue":"11","field":"power_kw","reviewedAt":"2026-12-09T00:00:00Z","source":"user","unit":"kW","value":"11"},{"decision":"entered","extractedStatus":"not_found","field":"serial_number","reviewedAt":"2026-12-09T00:00:00Z","source":"user","value":"TEST-SN-0001"}],"parserVersion":"tv-ocr-parser-1.0.1","schema":"twinview.nameplate-review.v1","updatedAt":"2026-12-10T06:23:12.529988Z"}
+12-10 11:53:12.575 11769 11782 I TestRunner: finished: reviewIsStoredSeparatelyAndLeavesOcrUntouched(com.twinview.app.imaging.OcrInstrumentedTest)

@@ -1,0 +1,577 @@
+-- Merging decision tree log ---
+provider#androidx.core.content.FileProvider
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:42:9-50:20
+	android:grantUriPermissions
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:46:13-47
+	android:authorities
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:44:13-64
+	android:exported
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:45:13-37
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:43:13-62
+manifest
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:2:1-52:12
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:2:1-52:12
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:2:1-52:12
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:2:1-52:12
+MERGED from [androidx.databinding:viewbinding:9.4.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\72328815f2bac793e4840ef86bd2c86e\transformed\viewbinding-9.4.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5f8d32553678660d188d2dcdce9107ab\transformed\navigation-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b554a57f75c21f23a1c52033c1cf2db9\transformed\navigation-common-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-fragment:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4db9f355aaac0c5914da0c996f3f0b0c\transformed\navigation-fragment-2.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-fragment-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\620f998bcf367f54201bcc98a04656ca\transformed\navigation-fragment-ktx-2.9.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-ui-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\6940e11e0a80d9d81c2be9dea714b470\transformed\navigation-ui-ktx-2.9.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-ui:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b9d09991750fb58747d8861b613e9da\transformed\navigation-ui-2.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.material:material:1.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f97f666e35ea6e2cb5c7ac43c9c6a5e4\transformed\material-1.14.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5c0ce0e6ec25ae49caabecda9088d48\transformed\constraintlayout-2.2.2\AndroidManifest.xml:2:1-9:12
+MERGED from [io.coil-kt:coil:2.7.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c2c45efddf62dd6e0841bccc67e93e0c\transformed\coil-2.7.0\AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt:coil-base:2.7.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fd1233f7ace47ad41bf79c5b07995bca\transformed\coil-base-2.7.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\8523aad1267cb1a1a6eb1270c81c355d\transformed\appcompat-resources-1.8.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:text-recognition:16.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\59ab6dc229bb796bcad4d5b93c6dd617\transformed\text-recognition-16.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fa909cc22daa96fc4746b457df6f9fa7\transformed\play-services-mlkit-text-recognition-19.0.1\AndroidManifest.xml:2:1-8:12
+MERGED from [com.google.mlkit:text-recognition-bundled-common:17.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3697f1f2c6996ec90914fbf4e9264f38\transformed\text-recognition-bundled-common-17.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:2:1-26:12
+MERGED from [androidx.appcompat:appcompat:1.8.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2bbcadcbe884a0473928f63d4d970d33\transformed\appcompat-1.8.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\033b5f5e667a35d18397161940ecae92\transformed\recyclerview-1.4.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\468f376ebee9b479bbbf57cf028764a9\transformed\viewpager2-1.1.0-beta02\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\cad0cb7e74b231a1db813e7ae8b81cac\transformed\vision-interfaces-16.3.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e0201bc71e0edbd9edd7d580a96412bb\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.fragment:fragment:1.8.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\024deaf8f52e0df9c53f1e045e6adce4\transformed\fragment-1.8.6\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.fragment:fragment-ktx:1.8.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\192a61509326868ca31c6f66fc340cf6\transformed\fragment-ktx-1.8.6\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\252d1981f716fde7fffb5e551fbdf0f5\transformed\swiperefreshlayout-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4c7a448695e34d2625fdd05d677306e9\transformed\emoji2-views-helper-1.3.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\150573d787d199bde39ecc857de50a5f\transformed\drawerlayout-1.1.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\eae04a938a38c658186654db3abd13eb\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9d535d3121e6f819f5c071c071c0f7a4\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\01165d8b9877e23580b24299cd153abd\transformed\slidingpanelayout-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.customview:customview:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2be33215415370e385914a48d0ccdffb\transformed\customview-1.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.transition:transition:1.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9bbda4898bc09aead2642817dacbc2c4\transformed\transition-1.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\7cbd8dd7668695753a3ffe93827798f7\transformed\dynamicanimation-1.1.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\8cab9f6c39c95aa78276375112337a42\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0afcac7ca9a83dc989109c6003f2950c\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\188f78dfce834148e8248fc818819795\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.activity:activity-ktx:1.13.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\410d398c96b960aabf2b5b39819c8623\transformed\activity-ktx-1.13.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.13.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5abde9ced06d83953842d383b46d6ea2\transformed\activity-1.13.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e328c02da36c88b71667a2ef29c2e52a\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0376b22eaad6830be8d46260cee4b62b\transformed\graphics-shapes-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fe72d2ad03355132613f2a2ba1f0ea4e\transformed\lifecycle-livedata-2.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b2c35a2c85fc6ea3ee36427e81903309\transformed\savedstate-ktx-1.3.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-android:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\bdcc5a11f43da6e41c0fbfe00f3dc7e9\transformed\savedstate-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f79ec9744390e4c8ed7e88d434eae7f1\transformed\lifecycle-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fdc900aac6fc3112ca050c9179533401\transformed\lifecycle-viewmodel-2.9.0\AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9837519e89a2e82dcc7e83b6b33de1d7\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1817e9f01adef49856d4942f6ceeb1ed\transformed\lifecycle-livedata-core-2.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4e6624f7cc15f82ba0206f85014929e2\transformed\lifecycle-runtime-ktx\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\140683b74539b0780e5ca98f730b30d1\transformed\lifecycle-livedata-core-ktx-2.9.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\ea84574d2b0e4d221d0bb059ca0e56df\transformed\lifecycle-viewmodel-ktx-2.9.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c35ac3a63db3f12884e77ce39b77d021\transformed\lifecycle-viewmodel-savedstate-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-ktx:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2ef38ee3512f5d4bf2e5e6ecdd8790e2\transformed\core-ktx-1.19.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\bd25413f015e0828733296e6aaded085\transformed\navigationevent\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4416950544142fcd01533f88f4c11763\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\971683e22630bcf84c15042e43bd9153\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3a497130770c91776e619035da45af2d\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [org.opencv:opencv:4.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c9ff652703351fc1bc2c7f3e41b05b79\transformed\opencv-4.14.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\dd0e18ab0bab6ba0006b842bc07ef874\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5701ccb77fd222744a5c049c97b0d6f\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\ac32faac80dafed9b23d0a8f280512c1\transformed\cardview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f548b7dbba54fcf1604049779a717917\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\39d5468767ade1f13602e56a476acf4d\transformed\exifinterface-1.3.7\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\017387f1a5a91637b1e5b3993914c40f\transformed\transport-api-2.2.1\AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b80683075927fe67d599eb2c519cc8f3\transformed\firebase-components-16.1.0\AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b28fc561be80caeb8219ae5092782b5c\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\7d60ac187b30286aee53dfa108aca95c\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c09046155072881fc11dba1bf5317e1f\transformed\runtime-annotation\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\55643601fe4e426a43c528db8f44e058\transformed\image-1.0.0-beta1\AndroidManifest.xml:2:1-9:12
+	package
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+	xmlns:tools
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:3:5-51
+	android:versionCode
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:5:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:5:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:6:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:6:22-76
+uses-feature#android.hardware.camera.any
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:10:5-89
+	android:required
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:10:62-86
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:10:19-61
+application
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:12:5-51:19
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:12:5-51:19
+MERGED from [com.google.android.material:material:1.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f97f666e35ea6e2cb5c7ac43c9c6a5e4\transformed\material-1.14.0\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f97f666e35ea6e2cb5c7ac43c9c6a5e4\transformed\material-1.14.0\AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5c0ce0e6ec25ae49caabecda9088d48\transformed\constraintlayout-2.2.2\AndroidManifest.xml:7:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5c0ce0e6ec25ae49caabecda9088d48\transformed\constraintlayout-2.2.2\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e0201bc71e0edbd9edd7d580a96412bb\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e0201bc71e0edbd9edd7d580a96412bb\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:24:5-31:19
+MERGED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:24:5-31:19
+MERGED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3a497130770c91776e619035da45af2d\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3a497130770c91776e619035da45af2d\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\55643601fe4e426a43c528db8f44e058\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\55643601fe4e426a43c528db8f44e058\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
+	android:extractNativeLibs
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:21:9-35
+	android:label
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:18:9-41
+	android:fullBackupContent
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:16:9-54
+	android:roundIcon
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:20:9-54
+	tools:targetApi
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:23:9-29
+	android:icon
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:17:9-43
+	android:allowBackup
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:14:9-35
+	android:theme
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:22:9-46
+	android:networkSecurityConfig
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:19:9-69
+	android:dataExtractionRules
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:15:9-65
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:13:9-36
+activity#com.twinview.app.ui.main.MainActivity
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:25:9-33:20
+	android:windowSoftInputMode
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:28:13-55
+	android:exported
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:27:13-36
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:26:13-49
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:29:13-32:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:30:17-69
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:30:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:31:17-77
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:31:27-74
+activity#com.twinview.app.ui.auth.AuthActivity
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:35:9-39:58
+	android:windowSoftInputMode
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:39:13-55
+	android:exported
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:37:13-37
+	android:theme
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:38:13-55
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:36:13-49
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:47:13-49:54
+	android:resource
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:49:17-51
+	android:name
+		ADDED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:48:17-67
+uses-sdk
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+MERGED from [androidx.databinding:viewbinding:9.4.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\72328815f2bac793e4840ef86bd2c86e\transformed\viewbinding-9.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:9.4.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\72328815f2bac793e4840ef86bd2c86e\transformed\viewbinding-9.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5f8d32553678660d188d2dcdce9107ab\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5f8d32553678660d188d2dcdce9107ab\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b554a57f75c21f23a1c52033c1cf2db9\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b554a57f75c21f23a1c52033c1cf2db9\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-fragment:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4db9f355aaac0c5914da0c996f3f0b0c\transformed\navigation-fragment-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-fragment:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4db9f355aaac0c5914da0c996f3f0b0c\transformed\navigation-fragment-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-fragment-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\620f998bcf367f54201bcc98a04656ca\transformed\navigation-fragment-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-fragment-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\620f998bcf367f54201bcc98a04656ca\transformed\navigation-fragment-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-ui-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\6940e11e0a80d9d81c2be9dea714b470\transformed\navigation-ui-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-ui-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\6940e11e0a80d9d81c2be9dea714b470\transformed\navigation-ui-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-ui:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b9d09991750fb58747d8861b613e9da\transformed\navigation-ui-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-ui:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b9d09991750fb58747d8861b613e9da\transformed\navigation-ui-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f97f666e35ea6e2cb5c7ac43c9c6a5e4\transformed\material-1.14.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f97f666e35ea6e2cb5c7ac43c9c6a5e4\transformed\material-1.14.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5c0ce0e6ec25ae49caabecda9088d48\transformed\constraintlayout-2.2.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5c0ce0e6ec25ae49caabecda9088d48\transformed\constraintlayout-2.2.2\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt:coil:2.7.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c2c45efddf62dd6e0841bccc67e93e0c\transformed\coil-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt:coil:2.7.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c2c45efddf62dd6e0841bccc67e93e0c\transformed\coil-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt:coil-base:2.7.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fd1233f7ace47ad41bf79c5b07995bca\transformed\coil-base-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt:coil-base:2.7.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fd1233f7ace47ad41bf79c5b07995bca\transformed\coil-base-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\8523aad1267cb1a1a6eb1270c81c355d\transformed\appcompat-resources-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\8523aad1267cb1a1a6eb1270c81c355d\transformed\appcompat-resources-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:text-recognition:16.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\59ab6dc229bb796bcad4d5b93c6dd617\transformed\text-recognition-16.0.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:text-recognition:16.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\59ab6dc229bb796bcad4d5b93c6dd617\transformed\text-recognition-16.0.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fa909cc22daa96fc4746b457df6f9fa7\transformed\play-services-mlkit-text-recognition-19.0.1\AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fa909cc22daa96fc4746b457df6f9fa7\transformed\play-services-mlkit-text-recognition-19.0.1\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:text-recognition-bundled-common:17.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3697f1f2c6996ec90914fbf4e9264f38\transformed\text-recognition-bundled-common-17.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:text-recognition-bundled-common:17.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3697f1f2c6996ec90914fbf4e9264f38\transformed\text-recognition-bundled-common-17.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:6:5-44
+MERGED from [androidx.appcompat:appcompat:1.8.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2bbcadcbe884a0473928f63d4d970d33\transformed\appcompat-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat:1.8.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2bbcadcbe884a0473928f63d4d970d33\transformed\appcompat-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\033b5f5e667a35d18397161940ecae92\transformed\recyclerview-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\033b5f5e667a35d18397161940ecae92\transformed\recyclerview-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\468f376ebee9b479bbbf57cf028764a9\transformed\viewpager2-1.1.0-beta02\AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\468f376ebee9b479bbbf57cf028764a9\transformed\viewpager2-1.1.0-beta02\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\cad0cb7e74b231a1db813e7ae8b81cac\transformed\vision-interfaces-16.3.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\cad0cb7e74b231a1db813e7ae8b81cac\transformed\vision-interfaces-16.3.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e0201bc71e0edbd9edd7d580a96412bb\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e0201bc71e0edbd9edd7d580a96412bb\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
+MERGED from [androidx.fragment:fragment:1.8.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\024deaf8f52e0df9c53f1e045e6adce4\transformed\fragment-1.8.6\AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment:1.8.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\024deaf8f52e0df9c53f1e045e6adce4\transformed\fragment-1.8.6\AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.8.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\192a61509326868ca31c6f66fc340cf6\transformed\fragment-ktx-1.8.6\AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.8.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\192a61509326868ca31c6f66fc340cf6\transformed\fragment-ktx-1.8.6\AndroidManifest.xml:5:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\252d1981f716fde7fffb5e551fbdf0f5\transformed\swiperefreshlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\252d1981f716fde7fffb5e551fbdf0f5\transformed\swiperefreshlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4c7a448695e34d2625fdd05d677306e9\transformed\emoji2-views-helper-1.3.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4c7a448695e34d2625fdd05d677306e9\transformed\emoji2-views-helper-1.3.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\150573d787d199bde39ecc857de50a5f\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\150573d787d199bde39ecc857de50a5f\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\eae04a938a38c658186654db3abd13eb\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\eae04a938a38c658186654db3abd13eb\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9d535d3121e6f819f5c071c071c0f7a4\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9d535d3121e6f819f5c071c071c0f7a4\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\01165d8b9877e23580b24299cd153abd\transformed\slidingpanelayout-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\01165d8b9877e23580b24299cd153abd\transformed\slidingpanelayout-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2be33215415370e385914a48d0ccdffb\transformed\customview-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2be33215415370e385914a48d0ccdffb\transformed\customview-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9bbda4898bc09aead2642817dacbc2c4\transformed\transition-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9bbda4898bc09aead2642817dacbc2c4\transformed\transition-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\7cbd8dd7668695753a3ffe93827798f7\transformed\dynamicanimation-1.1.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\7cbd8dd7668695753a3ffe93827798f7\transformed\dynamicanimation-1.1.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\8cab9f6c39c95aa78276375112337a42\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\8cab9f6c39c95aa78276375112337a42\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0afcac7ca9a83dc989109c6003f2950c\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0afcac7ca9a83dc989109c6003f2950c\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\188f78dfce834148e8248fc818819795\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\188f78dfce834148e8248fc818819795\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\410d398c96b960aabf2b5b39819c8623\transformed\activity-ktx-1.13.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\410d398c96b960aabf2b5b39819c8623\transformed\activity-ktx-1.13.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.13.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5abde9ced06d83953842d383b46d6ea2\transformed\activity-1.13.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.13.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5abde9ced06d83953842d383b46d6ea2\transformed\activity-1.13.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e328c02da36c88b71667a2ef29c2e52a\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\e328c02da36c88b71667a2ef29c2e52a\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0376b22eaad6830be8d46260cee4b62b\transformed\graphics-shapes-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0376b22eaad6830be8d46260cee4b62b\transformed\graphics-shapes-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fe72d2ad03355132613f2a2ba1f0ea4e\transformed\lifecycle-livedata-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fe72d2ad03355132613f2a2ba1f0ea4e\transformed\lifecycle-livedata-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b2c35a2c85fc6ea3ee36427e81903309\transformed\savedstate-ktx-1.3.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b2c35a2c85fc6ea3ee36427e81903309\transformed\savedstate-ktx-1.3.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\bdcc5a11f43da6e41c0fbfe00f3dc7e9\transformed\savedstate-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\bdcc5a11f43da6e41c0fbfe00f3dc7e9\transformed\savedstate-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f79ec9744390e4c8ed7e88d434eae7f1\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f79ec9744390e4c8ed7e88d434eae7f1\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fdc900aac6fc3112ca050c9179533401\transformed\lifecycle-viewmodel-2.9.0\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\fdc900aac6fc3112ca050c9179533401\transformed\lifecycle-viewmodel-2.9.0\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9837519e89a2e82dcc7e83b6b33de1d7\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\9837519e89a2e82dcc7e83b6b33de1d7\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1817e9f01adef49856d4942f6ceeb1ed\transformed\lifecycle-livedata-core-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1817e9f01adef49856d4942f6ceeb1ed\transformed\lifecycle-livedata-core-2.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4e6624f7cc15f82ba0206f85014929e2\transformed\lifecycle-runtime-ktx\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4e6624f7cc15f82ba0206f85014929e2\transformed\lifecycle-runtime-ktx\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\140683b74539b0780e5ca98f730b30d1\transformed\lifecycle-livedata-core-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\140683b74539b0780e5ca98f730b30d1\transformed\lifecycle-livedata-core-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\ea84574d2b0e4d221d0bb059ca0e56df\transformed\lifecycle-viewmodel-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\ea84574d2b0e4d221d0bb059ca0e56df\transformed\lifecycle-viewmodel-ktx-2.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c35ac3a63db3f12884e77ce39b77d021\transformed\lifecycle-viewmodel-savedstate-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c35ac3a63db3f12884e77ce39b77d021\transformed\lifecycle-viewmodel-savedstate-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-ktx:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2ef38ee3512f5d4bf2e5e6ecdd8790e2\transformed\core-ktx-1.19.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\2ef38ee3512f5d4bf2e5e6ecdd8790e2\transformed\core-ktx-1.19.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\bd25413f015e0828733296e6aaded085\transformed\navigationevent\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\bd25413f015e0828733296e6aaded085\transformed\navigationevent\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4416950544142fcd01533f88f4c11763\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\4416950544142fcd01533f88f4c11763\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\971683e22630bcf84c15042e43bd9153\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\971683e22630bcf84c15042e43bd9153\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3a497130770c91776e619035da45af2d\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\3a497130770c91776e619035da45af2d\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [org.opencv:opencv:4.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c9ff652703351fc1bc2c7f3e41b05b79\transformed\opencv-4.14.0\AndroidManifest.xml:5:5-44
+MERGED from [org.opencv:opencv:4.14.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c9ff652703351fc1bc2c7f3e41b05b79\transformed\opencv-4.14.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\dd0e18ab0bab6ba0006b842bc07ef874\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\dd0e18ab0bab6ba0006b842bc07ef874\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5701ccb77fd222744a5c049c97b0d6f\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f5701ccb77fd222744a5c049c97b0d6f\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\ac32faac80dafed9b23d0a8f280512c1\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\ac32faac80dafed9b23d0a8f280512c1\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f548b7dbba54fcf1604049779a717917\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\f548b7dbba54fcf1604049779a717917\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\39d5468767ade1f13602e56a476acf4d\transformed\exifinterface-1.3.7\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\39d5468767ade1f13602e56a476acf4d\transformed\exifinterface-1.3.7\AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\017387f1a5a91637b1e5b3993914c40f\transformed\transport-api-2.2.1\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\017387f1a5a91637b1e5b3993914c40f\transformed\transport-api-2.2.1\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b80683075927fe67d599eb2c519cc8f3\transformed\firebase-components-16.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b80683075927fe67d599eb2c519cc8f3\transformed\firebase-components-16.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b28fc561be80caeb8219ae5092782b5c\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b28fc561be80caeb8219ae5092782b5c\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\7d60ac187b30286aee53dfa108aca95c\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\7d60ac187b30286aee53dfa108aca95c\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c09046155072881fc11dba1bf5317e1f\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\c09046155072881fc11dba1bf5317e1f\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\55643601fe4e426a43c528db8f44e058\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\55643601fe4e426a43c528db8f44e058\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml
+service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
+ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:15:9-23:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:15:9-23:19
+	android:exported
+		ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:11:13-37
+	tools:targetApi
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:19:13-32
+	android:directBootAware
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:17:13-43
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:10:13-91
+meta-data#com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar
+ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:13:17-114
+meta-data#com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar
+ADDED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:13:17-124
+provider#com.google.mlkit.common.internal.MlKitInitProvider
+ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:9:9-13:38
+	android:authorities
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:11:13-69
+	android:exported
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:12:13-37
+	android:initOrder
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:13:13-35
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:10:13-78
+meta-data#com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar
+ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:20:13-22:85
+	android:value
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:22:17-82
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:21:17-120
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\d5f9820a0a35ee17bdeeecfe7710e622\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:25:9-27:40
+	android:required
+		ADDED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:26:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:28:9-30:40
+	android:required
+		ADDED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:30:13-37
+	android:name
+		ADDED from [androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:29:13-51
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:23:9-81
+permission#com.twinview.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:26:22-94
+uses-permission#com.twinview.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:33:13-132

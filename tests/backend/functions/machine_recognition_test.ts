@@ -101,7 +101,7 @@ function setup(options: { mode?: Mode; ownerId?: string; sessionId?: string; ima
     calls.push({ method: init?.method ?? "GET", url, headers, body });
 
     if (url.hostname === "api.groq.com") {
-      if (mode === "groq_failure") return jsonRes({ error: { message: "offline" } }, 503);
+      if (mode === "groq_failure") return jsonRes({ error: { message: "offline", code: "rate_limit_exceeded", type: "rate_limit_error" } }, 503);
       if (mode === "invalid") return jsonRes({ choices: [{ message: { content: "not json" } }], usage: {} });
       const requestContent = (body as { messages?: Array<{ content?: Array<{ text?: string }> }> }).messages?.[0]?.content ?? [];
       const visualOnly = requestContent[0]?.text?.includes("VISUAL-ONLY PASS") === true;
@@ -305,6 +305,9 @@ Deno.test("machine-recognition: Groq failure persists a retryable error and retr
   strictEqual(failed.status, 502);
   const failure = await failed.json();
   strictEqual(failure.error.code, "provider_unavailable");
+  strictEqual(failure.error.details.provider_status, 503);
+  strictEqual(failure.error.details.provider_code, "rate_limit_exceeded");
+  strictEqual(failure.error.details.stage, "visual_assessment");
   strictEqual(s.getSession().status, "draft");
   strictEqual(s.getSession().recognition_error, "provider_unavailable");
   s.setMode("success");

@@ -36,7 +36,7 @@ data class PipelineConfig(
     fun toJson(): String = prettyGson.toJson(this)
 
     companion object {
-        const val DEFAULT_VERSION = "tv-img-1.0.0"
+        const val DEFAULT_VERSION = "tv-img-1.1.0"
         private val canonicalGson: Gson = Gson()
         private val prettyGson: Gson = GsonBuilder().setPrettyPrinting().create()
 

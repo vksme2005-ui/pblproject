@@ -35,6 +35,12 @@ interface ImageRow {
   original_path: string;
   processed_path: string | null;
   mime_type: string;
+  width?: number | null;
+  height?: number | null;
+  processed_width?: number | null;
+  processed_height?: number | null;
+  size_bytes?: number | null;
+  quality_verdict?: string | null;
   sha256: string;
   ocr: unknown;
 }
@@ -55,9 +61,12 @@ const FIELD_KEYS = [
 ] as const;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_TOTAL_IMAGE_BYTES = 14_000_000;
+// Keep margin below Groq's 20 MB multimodal request limit for JSON and prompt overhead.
+const MAX_GROQ_REQUEST_BYTES = 19_000_000;
 const MAX_VISION_IMAGES = 3;
 const BUCKET = "recognition-images";
 const RESULT_SCHEMA = "twinview.machine-recognition.v2";
+const GROQ_IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const nullableTextSchema = { anyOf: [{ type: "string" }, { type: "null" }] };
 const nullableNumberSchema = { anyOf: [{ type: "number" }, { type: "null" }] };
 const fieldJsonSchema = {
@@ -201,7 +210,7 @@ async function identifyMachine(args: {
   await enforceDailyLimit(serviceDb, ownerId, deps.dailyLimit ?? 100);
 
   const images = await serviceDb.select<ImageRow>("recognition_images", {
-    select: "id,client_capture_id,kind,original_path,processed_path,mime_type,sha256,ocr",
+    select: "id,client_capture_id,kind,original_path,processed_path,mime_type,width,height,processed_width,processed_height,size_bytes,quality_verdict,sha256,ocr",
     session_id: `eq.${session.id}`,
     owner_id: `eq.${ownerId}`,
     order: "created_at.asc",
@@ -235,6 +244,7 @@ async function identifyMachine(args: {
     const categories = await serviceDb.select<CategoryRow>("asset_categories", { select: "slug,label", order: "sort_order.asc", limit: "100" });
     const selected = chooseImageParts(images);
     const photoParts: Array<Record<string, unknown>> = [];
+    const imageDiagnostics: GroqImageDiagnostic[] = [];
     let totalImageBytes = 0;
     for (const [index, item] of selected.entries()) {
       const stored = await serviceDb.download(BUCKET, item.path, MAX_IMAGE_BYTES);
@@ -242,16 +252,36 @@ async function identifyMachine(args: {
       if (totalImageBytes > MAX_TOTAL_IMAGE_BYTES) {
         throw new HttpError(413, "recognition_images_too_large", "Selected photos exceed the Groq request size limit. Remove or retake a smaller photo, then retry.");
       }
+      const mimeType = item.variant === "processed"
+        ? "image/jpeg"
+        : supportedImageMime(item.image.mime_type, stored.contentType);
+      const width = item.variant === "processed" ? item.image.processed_width : item.image.width;
+      const height = item.variant === "processed" ? item.image.processed_height : item.image.height;
       photoParts.push({
         type: "text",
         text: `Image ${index + 1}: ${item.image.kind} capture, ${item.variant} file. Use only this session's images.`,
       });
       photoParts.push({
         type: "image_url",
-        image_url: { url: `data:${item.variant === "processed" ? "image/jpeg" : stored.contentType};base64,${bytesToBase64(stored.bytes)}` },
+        image_url: { url: `data:${mimeType};base64,${bytesToBase64(stored.bytes)}` },
+      });
+      imageDiagnostics.push({
+        kind: item.image.kind,
+        variant: item.variant,
+        mime_type: mimeType,
+        bytes: stored.bytes.byteLength,
+        width: typeof width === "number" ? width : null,
+        height: typeof height === "number" ? height : null,
       });
     }
     const ocrText = collectOcrText(session.ocr_results, images);
+    log("info", "machine_recognition_image_payload_ready", {
+      model,
+      image_count: imageDiagnostics.length,
+      raw_image_bytes: totalImageBytes,
+      ocr_characters: ocrText.length,
+      images: imageDiagnostics,
+    });
     const deadline = Date.now() + (deps.timeoutMs ?? 45000);
     log("info", "machine_recognition_visual_pass_started", { imageCount: selected.length, model });
     const visualResponse = await callGroq(
@@ -259,10 +289,21 @@ async function identifyMachine(args: {
       [{ type: "text", text: buildVisualPrompt(categories) }, ...photoParts],
       Math.max(1, deadline - Date.now()),
       "twinview_visual_assessment_v1", visualAssessmentJsonSchema,
+      { stage: "visual_assessment", images: imageDiagnostics },
     );
     promptTokens += nonNegativeInt(visualResponse.usage?.prompt_tokens);
     completionTokens += nonNegativeInt(visualResponse.usage?.completion_tokens);
-    const visualAssessment = normalizeVisualAssessment(parseModelJson(visualResponse.content), categories);
+    let visualAssessment: Record<string, unknown>;
+    try {
+      visualAssessment = normalizeVisualAssessment(parseModelJson(visualResponse.content), categories);
+    } catch (error) {
+      log("warn", "machine_recognition_model_output_invalid", {
+        stage: "visual_assessment",
+        model,
+        error_code: error instanceof HttpError ? error.code : "invalid_ai_response",
+      });
+      throw error;
+    }
 
     log("info", "machine_recognition_evidence_fusion_started", { imageCount: selected.length, model });
     const fusionResponse = await callGroq(
@@ -270,10 +311,21 @@ async function identifyMachine(args: {
       [{ type: "text", text: buildPrompt(ocrText, categories, visualAssessment) }, ...photoParts],
       Math.max(1, deadline - Date.now()),
       "twinview_machine_recognition_v2", finalResultJsonSchema,
+      { stage: "evidence_fusion", images: imageDiagnostics },
     );
     promptTokens += nonNegativeInt(fusionResponse.usage?.prompt_tokens);
     completionTokens += nonNegativeInt(fusionResponse.usage?.completion_tokens);
-    const result = normalizeResult(parseModelJson(fusionResponse.content), categories, ocrText, model, visualAssessment, fingerprint);
+    let result: Record<string, unknown>;
+    try {
+      result = normalizeResult(parseModelJson(fusionResponse.content), categories, ocrText, model, visualAssessment, fingerprint);
+    } catch (error) {
+      log("warn", "machine_recognition_model_output_invalid", {
+        stage: "evidence_fusion",
+        model,
+        error_code: error instanceof HttpError ? error.code : "invalid_ai_response",
+      });
+      throw error;
+    }
     log("info", "machine_recognition_completed", { model, cached: false });
     const updated = await serviceDb.update<SessionRow>("recognition_sessions", {
       id: `eq.${session.id}`,
@@ -303,7 +355,8 @@ async function identifyMachine(args: {
 
 function chooseImageParts(images: ImageRow[]): SelectedImage[] {
   const rank = (kind: string) => kind === "full_machine" ? 0 : kind === "nameplate" ? 1 : kind === "component" ? 2 : 3;
-  const ordered = [...images].sort((a, b) => rank(a.kind) - rank(b.kind) || a.id.localeCompare(b.id));
+  const qualityRank = (verdict: string | null | undefined) => verdict === "good" ? 0 : verdict === "usable" ? 1 : verdict === "retake" ? 2 : 3;
+  const ordered = [...images].sort((a, b) => qualityRank(a.quality_verdict) - qualityRank(b.quality_verdict) || rank(a.kind) - rank(b.kind) || a.id.localeCompare(b.id));
   const selected: SelectedImage[] = [];
   const add = (image: ImageRow, variant: SelectedImage["variant"]) => {
     if (selected.length >= MAX_VISION_IMAGES) return;
@@ -314,8 +367,10 @@ function chooseImageParts(images: ImageRow[]): SelectedImage[] {
 
   // Give the primary full-machine capture its original and OpenCV version first. If no full
   // machine photo exists, provide the original and processed nameplate pair instead.
-  const primary = ordered.find((image) => image.kind === "full_machine")
-    ?? ordered.find((image) => image.kind === "nameplate")
+  const bestUsable = ordered.filter((image) => image.quality_verdict !== "retake");
+  const primaryCandidates = bestUsable.length ? bestUsable : ordered;
+  const primary = primaryCandidates.find((image) => image.kind === "full_machine")
+    ?? primaryCandidates.find((image) => image.kind === "nameplate")
     ?? ordered[0];
   if (primary) {
     add(primary, "original");
@@ -424,42 +479,142 @@ async function callGroq(
   timeoutMs: number,
   schemaName: string,
   schema: Record<string, unknown>,
+  diagnostics: { stage: string; images: GroqImageDiagnostic[] },
 ): Promise<{ content: string; usage?: Record<string, unknown> }> {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs);
   try {
+    const requestBody = JSON.stringify({
+      model,
+      messages: [{ role: "user", content }],
+      response_format: { type: "json_schema", json_schema: { name: schemaName, strict: true, schema } },
+      temperature: 0.1,
+      max_completion_tokens: 3000,
+      stream: false,
+    });
+    const requestBytes = new TextEncoder().encode(requestBody).byteLength;
+    const rawImageBytes = diagnostics.images.reduce((sum, image) => sum + image.bytes, 0);
+    if (requestBytes > MAX_GROQ_REQUEST_BYTES) {
+      log("warn", "groq_request_rejected_locally", {
+        stage: diagnostics.stage,
+        model,
+        reason: "serialized_payload_too_large",
+        request_bytes: requestBytes,
+        raw_image_bytes: rawImageBytes,
+        image_count: diagnostics.images.length,
+      });
+      throw new HttpError(413, "groq_payload_too_large", "Selected photos exceed the safe Groq request size. Remove a photo or use smaller images, then retry.", {
+        retryable: false,
+        request_bytes: requestBytes,
+        image_count: diagnostics.images.length,
+      });
+    }
+    const started = Date.now();
+    log("info", "groq_request_started", {
+      stage: diagnostics.stage,
+      model,
+      schema: schemaName,
+      image_count: diagnostics.images.length,
+      raw_image_bytes: rawImageBytes,
+      request_bytes: requestBytes,
+    });
     const res = await fetcher("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       signal: abort.signal,
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "user", content }],
-        response_format: { type: "json_schema", json_schema: { name: schemaName, strict: true, schema } },
-        temperature: 0.1,
-        max_completion_tokens: 3000,
-        stream: false,
-      }),
+      body: requestBody,
     });
     const data = await res.json().catch(() => null) as Record<string, unknown> | null;
     if (!res.ok) {
       const retryable = res.status === 408 || res.status === 429 || res.status >= 500;
+      const providerError = data?.error && typeof data.error === "object" && !Array.isArray(data.error)
+        ? data.error as Record<string, unknown>
+        : null;
+      const providerCode = safeProviderIdentifier(providerError?.code);
+      const providerType = safeProviderIdentifier(providerError?.type);
+      log("warn", "groq_request_rejected", {
+        stage: diagnostics.stage,
+        model,
+        http_status: res.status,
+        provider_error_code: providerCode,
+        provider_error_type: providerType,
+        retryable,
+        elapsed_ms: Date.now() - started,
+        image_count: diagnostics.images.length,
+        raw_image_bytes: rawImageBytes,
+        request_bytes: requestBytes,
+      });
       throw new HttpError(502, retryable ? "provider_unavailable" : "provider_rejected_request",
-        "Groq Vision rejected or could not process this request.", { retryable, provider_status: res.status });
+        "Groq Vision rejected or could not process this request.", {
+          retryable,
+          provider_status: res.status,
+          provider_code: providerCode,
+          stage: diagnostics.stage,
+        });
     }
     const choice = Array.isArray(data?.choices) ? data.choices[0] as Record<string, unknown> | undefined : undefined;
     const message = choice?.message as Record<string, unknown> | undefined;
     const value = message?.content;
     if (typeof value !== "string" || !value.trim()) {
+      log("warn", "groq_response_content_invalid", {
+        stage: diagnostics.stage,
+        model,
+        http_status: res.status,
+        finish_reason: safeProviderIdentifier(choice?.finish_reason),
+        refusal: typeof message?.refusal === "string" && message.refusal.length > 0,
+        elapsed_ms: Date.now() - started,
+        image_count: diagnostics.images.length,
+      });
       throw new HttpError(502, "invalid_ai_response", "Groq Vision returned an empty identification. You can retry.", { retryable: true });
     }
+    log("info", "groq_response_received", {
+      stage: diagnostics.stage,
+      model,
+      http_status: res.status,
+      finish_reason: safeProviderIdentifier(choice?.finish_reason),
+      elapsed_ms: Date.now() - started,
+      prompt_tokens: nonNegativeInt((data?.usage as Record<string, unknown> | undefined)?.prompt_tokens),
+      completion_tokens: nonNegativeInt((data?.usage as Record<string, unknown> | undefined)?.completion_tokens),
+    });
     return { content: value, usage: data?.usage as Record<string, unknown> | undefined };
   } catch (error) {
     if (error instanceof HttpError) throw error;
+    log("warn", "groq_transport_failure", {
+      stage: diagnostics.stage,
+      model,
+      error_name: error instanceof Error ? safeProviderIdentifier(error.name) : "unknown",
+      image_count: diagnostics.images.length,
+    });
     throw new HttpError(502, "provider_unavailable", "Groq Vision could not be reached. You can retry.", { retryable: true });
   } finally {
     clearTimeout(timer);
   }
+}
+
+interface GroqImageDiagnostic {
+  kind: string;
+  variant: "original" | "processed";
+  mime_type: string;
+  bytes: number;
+  width: number | null;
+  height: number | null;
+}
+
+function supportedImageMime(metadataMime: string, storageMime: string): string {
+  const normalize = (value: string) => value.split(";")[0].trim().toLowerCase();
+  const metadata = normalize(metadataMime);
+  const storage = normalize(storageMime);
+  if (GROQ_IMAGE_MIME_TYPES.has(metadata)) return metadata;
+  if (GROQ_IMAGE_MIME_TYPES.has(storage)) return storage;
+  throw new HttpError(422, "unsupported_image_mime", "A selected photo format is not supported. Use JPEG, PNG, or WebP.", {
+    metadata_mime: safeProviderIdentifier(metadata),
+    storage_mime: safeProviderIdentifier(storage),
+  });
+}
+
+function safeProviderIdentifier(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  return value.replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 80) || null;
 }
 
 interface RecognitionField {

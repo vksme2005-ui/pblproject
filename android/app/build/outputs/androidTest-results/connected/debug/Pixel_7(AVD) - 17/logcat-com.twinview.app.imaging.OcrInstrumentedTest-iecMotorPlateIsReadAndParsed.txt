@@ -1,0 +1,48 @@
+12-10 11:53:12.581 11769 11782 I TestRunner: started: iecMotorPlateIsReadAndParsed(com.twinview.app.imaging.OcrInstrumentedTest)
+12-10 11:53:12.601 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=DEFAULT, name=FIREBASE_ML_SDK for destination cct
+12-10 11:53:12.601 11769 11832 D PipelineManager: Start process bitmap
+12-10 11:53:12.606 11769 11792 D TransportRuntime.JobInfoScheduler: Upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+12-10 11:53:12.615 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.627 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.640 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.677 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.686 11769 11800 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-10 11:53:12.815  1350  1748 I ActivityScheduler: nextTriggerTime: 55733836, in 238100ms, detectorType: 39, FULL_TYPE alarmWindowMillis: 80000
+12-10 11:53:12.825  1350  1748 W AlarmManager: alarm window unlikely to be respected [CONTEXT service_id=231 ]
+12-10 11:53:12.825  1350  1748 W AlarmManager: java.lang.IllegalArgumentException: alarm "NetworkLocationActivityDetection" has short window length
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at drid.c(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):32)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at dric.c(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):18)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at hwqe.b(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):118)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at hutp.v(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):59)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at huvh.q(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):135)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at huvh.u(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):107)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at huvn.E(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):74)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at huus.q(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):18)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at huui.b(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):28)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at hutl.m(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):188)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at hutj.k(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):55)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at hvlw.run(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):7)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at dtfh.lX(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):1)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at dtfh.dispatchMessage(:com.google.android.gms@264531038@26.45.31 (260800-1020418964):152)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at android.os.Looper.loop(Looper.java:397)
+12-10 11:53:12.825  1350  1748 W AlarmManager: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 11:53:13.162 11769 11832 D PipelineManager: OCR process succeeded via visionkit pipeline.
+12-10 11:53:13.173 11769 11782 I TV-OCR  : [iec] OCR 7 lines in 576 ms: SIEMENS|3~ MOT. 1LE1003-1 DB23-4AA4|No. N1234567890|400 V 50 Hz 7.5 kW|14.6 A cos phi 0.83|1460 rpm IP55 Th.CI. F|IE3 91.0%
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] manufacturer = Siemens  (uncertain, conf=0.75223213, raw='SIEMENS')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] brand = Siemens  (extracted, conf=0.75223213, raw='SIEMENS')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] power_kw = 7.5 kW (extracted, conf=0.83984375, raw='400 V 50 Hz 7.5 kW')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] voltage = 400 V (extracted, conf=0.83984375, raw='400 V 50 Hz 7.5 kW')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] current = 14.6 A (extracted, conf=0.8296875, raw='14.6 A cos phi 0.83')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] frequency = 50 Hz (extracted, conf=0.83984375, raw='400 V 50 Hz 7.5 kW')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] speed_rpm = 1460 rpm (extracted, conf=0.7615017, raw='1460 rpm IP55 Th.CI. F')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] phases = 3  (extracted, conf=0.7529297, raw='3~ MOT. 1LE1003-1 DB23-4AA4')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] power_factor = 0.83  (extracted, conf=0.8296875, raw='14.6 A cos phi 0.83')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] ip_rating = IP55  (extracted, conf=0.7615017, raw='1460 rpm IP55 Th.CI. F')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] insulation_class = F  (uncertain, conf=0.7615017, raw='1460 rpm IP55 Th.CI. F')
+12-10 11:53:13.180 11769 11782 I TV-OCR  : [iec] efficiency_class = IE3  (extracted, conf=0.73095703, raw='IE3 91.0%')
+12-10 11:53:13.181 11769 11782 I TV-OCR  : [iec] missing: model_number, serial_number, designation, power_hp, efficiency_percent, duty, frame, ambient_temp, weight, year
+12-10 11:53:13.185 11769 11782 I TestRunner: finished: iecMotorPlateIsReadAndParsed(com.twinview.app.imaging.OcrInstrumentedTest)

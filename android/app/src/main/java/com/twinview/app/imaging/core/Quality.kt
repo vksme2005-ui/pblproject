@@ -23,9 +23,9 @@ enum class QualityIssue(val retakeHint: String) {
     @SerializedName("blurry") BLURRY("Hold the phone steady and tap to focus before taking the photo."),
     @SerializedName("slightly_blurry") SLIGHTLY_BLURRY("Slightly soft - a steadier shot would read better."),
     @SerializedName("too_dark") TOO_DARK("Add light or turn on the flash."),
-    @SerializedName("too_bright") TOO_BRIGHT("Reduce direct light on the subject."),
-    @SerializedName("glare") GLARE("Change the angle to avoid reflections on the surface."),
-    @SerializedName("some_glare") SOME_GLARE("Some reflections - a slightly different angle may help."),
+    @SerializedName("too_bright") TOO_BRIGHT("The image is bright; check that important details remain visible."),
+    @SerializedName("glare") GLARE("Large bright areas are clipped; check whether they obscure important details."),
+    @SerializedName("some_glare") SOME_GLARE("Some bright areas are clipped; check whether important details remain visible."),
     @SerializedName("low_contrast") LOW_CONTRAST("Improve lighting so details stand out."),
     @SerializedName("crushed_shadows") CRUSHED_SHADOWS("Large areas are completely dark - add light."),
     @SerializedName("low_detail") LOW_DETAIL("No readable text found - fill the frame with the nameplate."),
@@ -65,10 +65,15 @@ object QualityEvaluator {
         }
         when {
             m.meanLuma < t.minMeanLuma -> blocking += QualityIssue.TOO_DARK
-            m.meanLuma > t.maxMeanLuma -> blocking += QualityIssue.TOO_BRIGHT
+            // Bright backgrounds are common in equipment photos. Global mean luminance is a
+            // warning signal, not proof that the machine or nameplate is unreadable.
+            m.meanLuma > t.maxMeanLuma -> warnings += QualityIssue.TOO_BRIGHT
         }
         when {
-            m.highlightClip > t.maxHighlightClip -> blocking += QualityIssue.GLARE
+            // This is the fraction of the whole frame at luma >= 250, not a localized glare
+            // detector. A white wall or a white machine can exceed this threshold without
+            // obscuring the subject, so clipping is reported as a warning for every photo kind.
+            m.highlightClip > t.maxHighlightClip -> warnings += QualityIssue.GLARE
             m.highlightClip > t.warnHighlightClip -> warnings += QualityIssue.SOME_GLARE
         }
         if (m.shadowClip > t.maxShadowClip) warnings += QualityIssue.CRUSHED_SHADOWS

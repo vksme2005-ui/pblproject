@@ -1,0 +1,285 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.twinview.app"
+4    android:versionCode="1"
+5    android:versionName="2.0.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="26"
+8-->INJECTED
+9        android:targetSdkVersion="37" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:5:5-67
+11-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:6:5-79
+12-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:6:22-76
+13
+14    <!--
+15         Photos are taken by the system camera app (ACTION_IMAGE_CAPTURE) and picked with the
+16         Photo Picker, so neither CAMERA nor storage permissions are required.
+17    -->
+18    <uses-feature
+18-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:10:5-89
+19        android:name="android.hardware.camera.any"
+19-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:10:19-61
+20        android:required="false" />
+20-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:10:62-86
+21
+22    <permission
+22-->[androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:22:5-24:47
+23        android:name="com.twinview.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+23-->[androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:23:9-81
+24        android:protectionLevel="signature" />
+24-->[androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:24:9-44
+25
+26    <uses-permission android:name="com.twinview.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+26-->[androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:26:5-97
+26-->[androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:26:22-94
+27
+28    <application
+28-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:12:5-51:19
+29        android:name="com.twinview.app.TwinViewApp"
+29-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:13:9-36
+30        android:allowBackup="true"
+30-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:14:9-35
+31        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+31-->[androidx.core:core:1.19.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\227976f6ccda13bc7013b9c547264f00\transformed\core-1.19.0\AndroidManifest.xml:28:18-86
+32        android:dataExtractionRules="@xml/data_extraction_rules"
+32-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:15:9-65
+33        android:debuggable="true"
+34        android:extractNativeLibs="false"
+34-->INJECTED
+35        android:fullBackupContent="@xml/backup_rules"
+35-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:16:9-54
+36        android:icon="@mipmap/ic_launcher"
+36-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:17:9-43
+37        android:label="@string/app_name"
+37-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:18:9-41
+38        android:networkSecurityConfig="@xml/network_security_config"
+38-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:19:9-69
+39        android:roundIcon="@mipmap/ic_launcher_round"
+39-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:20:9-54
+40        android:supportsRtl="true"
+40-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:21:9-35
+41        android:testOnly="true"
+42        android:theme="@style/Theme.TwinView" >
+42-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:22:9-46
+43        <activity
+43-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:25:9-33:20
+44            android:name="com.twinview.app.ui.main.MainActivity"
+44-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:26:13-49
+45            android:exported="true"
+45-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:27:13-36
+46            android:windowSoftInputMode="adjustResize" >
+46-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:28:13-55
+47            <intent-filter>
+47-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:29:13-32:29
+48                <action android:name="android.intent.action.MAIN" />
+48-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:30:17-69
+48-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:30:25-66
+49
+50                <category android:name="android.intent.category.LAUNCHER" />
+50-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:31:17-77
+50-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:31:27-74
+51            </intent-filter>
+52        </activity>
+53        <activity
+53-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:35:9-39:58
+54            android:name="com.twinview.app.ui.auth.AuthActivity"
+54-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:36:13-49
+55            android:exported="false"
+55-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:37:13-37
+56            android:theme="@style/Theme.TwinView.Auth"
+56-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:38:13-55
+57            android:windowSoftInputMode="adjustResize" />
+57-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:39:13-55
+58
+59        <!-- Shares camera capture files (cache/captures/) with the camera app. -->
+60        <provider
+60-->INJECTED
+61            android:name="androidx.core.content.FileProvider"
+61-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:43:13-62
+62            android:authorities="com.twinview.app.fileprovider"
+62-->INJECTED
+63            android:exported="false"
+63-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:45:13-37
+64            android:grantUriPermissions="true" >
+64-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:46:13-47
+65            <meta-data
+65-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:47:13-49:54
+66                android:name="android.support.FILE_PROVIDER_PATHS"
+66-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:48:17-67
+67                android:resource="@xml/file_paths" />
+67-->C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\src\main\AndroidManifest.xml:49:17-51
+68        </provider>
+69
+70        <service
+70-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:9:9-15:19
+71            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+71-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:10:13-91
+72            android:directBootAware="true"
+72-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:17:13-43
+73            android:exported="false" >
+73-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:11:13-37
+74            <meta-data
+74-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:12:13-14:85
+75                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+75-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:13:17-114
+76                android:value="com.google.firebase.components.ComponentRegistrar" />
+76-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\10d76c4592054b82ef41399d19da7cf2\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:14:17-82
+77            <meta-data
+77-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
+78                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+78-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:13:17-124
+79                android:value="com.google.firebase.components.ComponentRegistrar" />
+79-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a7aade7ddc1b3c6e388a56db89dac38\transformed\vision-common-17.3.0\AndroidManifest.xml:14:17-82
+80            <meta-data
+80-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:20:13-22:85
+81                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+81-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:21:17-120
+82                android:value="com.google.firebase.components.ComponentRegistrar" />
+82-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:22:17-82
+83        </service>
+84
+85        <provider
+85-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:9:9-13:38
+86            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+86-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:10:13-78
+87            android:authorities="com.twinview.app.mlkitinitprovider"
+87-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:11:13-69
+88            android:exported="false"
+88-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:12:13-37
+89            android:initOrder="99" />
+89-->[com.google.mlkit:common:18.11.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a72e586b52eb52d435ba894b927a04a7\transformed\common-18.11.0\AndroidManifest.xml:13:13-35
+90
+91        <activity
+91-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+92            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+92-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+93            android:exported="false"
+93-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+94            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+94-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\a7281f082e7dfc1ed03c33cd416f1827\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+95
+96        <meta-data
+96-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+97            android:name="com.google.android.gms.version"
+97-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+98            android:value="@integer/google_play_services_version" />
+98-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62babcc171b81d73e152b151ae32cf32\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+99
+100        <provider
+100-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+101            android:name="androidx.startup.InitializationProvider"
+101-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+102            android:authorities="com.twinview.app.androidx-startup"
+102-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+103            android:exported="false" >
+103-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+104            <meta-data
+104-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+105                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+105-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+106                android:value="androidx.startup" />
+106-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\b97bd6ea5384af5e5d4e08ca1aa38eb0\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+107            <meta-data
+107-->[androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:29:13-31:52
+108                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+108-->[androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:30:17-78
+109                android:value="androidx.startup" />
+109-->[androidx.lifecycle:lifecycle-process:2.9.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\5b0874ee38c41a4f26d6fbc2b3edcda6\transformed\lifecycle-process-2.9.0\AndroidManifest.xml:31:17-49
+110            <meta-data
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+111                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+112                android:value="androidx.startup" />
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+113        </provider>
+114
+115        <uses-library
+115-->[androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:25:9-27:40
+116            android:name="androidx.window.extensions"
+116-->[androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:26:13-54
+117            android:required="false" />
+117-->[androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:27:13-37
+118        <uses-library
+118-->[androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:28:9-30:40
+119            android:name="androidx.window.sidecar"
+119-->[androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:29:13-51
+120            android:required="false" />
+120-->[androidx.window:window:1.0.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\1a29149656f20f323a1b0dda07487b99\transformed\window-1.0.0\AndroidManifest.xml:30:13-37
+121
+122        <receiver
+122-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+123            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+123-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+124            android:directBootAware="false"
+124-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+125            android:enabled="true"
+125-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+126            android:exported="true"
+126-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+127            android:permission="android.permission.DUMP" >
+127-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+128            <intent-filter>
+128-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+129                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+129-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+129-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+130            </intent-filter>
+131            <intent-filter>
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+132                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+132-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+132-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+133            </intent-filter>
+134            <intent-filter>
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+135                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+136            </intent-filter>
+137            <intent-filter>
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+138                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\51702e6a057e6616324e93c03807a455\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+139            </intent-filter>
+140        </receiver>
+141
+142        <service
+142-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+143            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+143-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+144            android:exported="false" >
+144-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+145            <meta-data
+145-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+146                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+146-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+147                android:value="cct" />
+147-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\62bbd06f2d84c16a9641ab885a831501\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+148        </service>
+149        <service
+149-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+150            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+150-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+151            android:exported="false"
+151-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+152            android:permission="android.permission.BIND_JOB_SERVICE" >
+152-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+153        </service>
+154
+155        <receiver
+155-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+156            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+156-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
+157            android:exported="false" />
+157-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vibha\.gradle\caches\9.6.0\transforms\0f8700bed6454af814cb47fa020235ae\transformed\transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+158    </application>
+159
+160</manifest>

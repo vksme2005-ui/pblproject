@@ -126,10 +126,13 @@ class QualityEvaluatorTest {
 
     @Test fun exposureProblems() {
         assertTrue(QualityIssue.TOO_DARK in eval(good.copy(meanLuma = 20.0)).blocking)
-        assertTrue(QualityIssue.TOO_BRIGHT in eval(good.copy(meanLuma = 240.0)).blocking)
-        assertTrue(QualityIssue.GLARE in eval(good.copy(highlightClip = 0.2)).blocking)
+        assertTrue(QualityIssue.TOO_BRIGHT in eval(good.copy(meanLuma = 240.0)).warnings)
+        assertTrue(QualityIssue.GLARE in eval(good.copy(highlightClip = 0.2)).warnings)
         assertTrue(QualityIssue.SOME_GLARE in eval(good.copy(highlightClip = 0.05)).warnings)
         assertTrue(QualityIssue.CRUSHED_SHADOWS in eval(good.copy(shadowClip = 0.5)).warnings)
+        assertEquals(QualityVerdict.USABLE, eval(good.copy(meanLuma = 230.0, highlightClip = 0.25)).verdict)
+        assertTrue(QualityIssue.GLARE in eval(good.copy(meanLuma = 230.0, highlightClip = 0.25)).warnings)
+        assertEquals(QualityVerdict.RETAKE, eval(good.copy(sharpness = 20.0, highlightClip = 0.25)).verdict)
     }
 
     @Test fun lowContrastBlocksOnlyNameplates() {

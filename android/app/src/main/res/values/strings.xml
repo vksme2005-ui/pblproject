@@ -354,7 +354,7 @@
     <string name="capture_take_photo">Take photo</string>
     <string name="capture_gallery">Gallery</string>
     <string name="capture_processing">Processing %1$d photo(s)…</string>
-    <string name="capture_summary">%1$d photo(s) · %2$d need a retake</string>
+    <string name="capture_summary">%1$d photo(s) · %2$d need a retake · %3$d have warnings</string>
     <string name="capture_empty">Choose a photo type, then take or choose photos of one machine: the whole machine, its nameplate and any components.</string>
     <string name="capture_new_machine">Start a new machine</string>
     <string name="capture_new_machine_message">Start a new set of photos for a different machine? Photos already taken stay on this device.</string>
@@ -367,8 +367,16 @@
     <string name="capture_verdict_usable">Usable</string>
     <string name="capture_verdict_retake">Retake</string>
     <string name="capture_verdict_failed">Failed</string>
+    <string name="capture_verdict_unassessed">Not assessed</string>
     <string name="capture_no_issues">Good enough for recognition.</string>
-    <string name="capture_failed_hint">The original is kept, but it could not be processed. Try another photo.</string>
+    <string name="capture_failed_hint">OpenCV could not process this photo. The original is kept; retry with another photo for a processed image.</string>
+    <string name="capture_quality_unavailable">Photo quality could not be assessed. Check the image before continuing.</string>
+    <string name="capture_quality_blocking">Needs retake: %1$s</string>
+    <string name="capture_quality_warning">Warning: %1$s</string>
+    <string name="capture_quality_attention_title">Some photos may need a retake</string>
+    <string name="capture_quality_attention_message">%1$d photo(s) have blocking quality issues: %2$s. Retaking is recommended. You can continue with the original photos, but identification may be less reliable.</string>
+    <string name="capture_continue_anyway">Continue anyway</string>
+    <string name="capture_retake_action">Retake photos</string>
     <string name="capture_meta">%1$s · %2$dx%3$d · sharpness %4$.0f · %5$d steps applied</string>
     <string name="capture_no_camera">No camera app is available.</string>
     <string name="capture_ocr_done">Text read: %1$d line(s)</string>
