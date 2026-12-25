@@ -1,1 +1,0 @@
-C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\build\intermediates\compiled_navigation_res\debug\compileDebugNavigationResources\navigation_nav_auth.xml.flat C:\Users\Vibha\AndroidStudioProjects\TwinView-2.0\android\app\build\intermediates\compiled_navigation_res\debug\compileDebugNavigationResources\navigation_nav_main.xml.flat 

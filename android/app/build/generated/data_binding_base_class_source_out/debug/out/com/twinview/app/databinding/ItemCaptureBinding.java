@@ -4,6 +4,7 @@ package com.twinview.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -23,6 +24,9 @@ public final class ItemCaptureBinding implements ViewBinding {
 
   @NonNull
   public final ImageButton btnDelete;
+
+  @NonNull
+  public final CheckBox cbCompare;
 
   @NonNull
   public final ImageView ivOriginal;
@@ -46,11 +50,12 @@ public final class ItemCaptureBinding implements ViewBinding {
   public final TextView tvVerdict;
 
   private ItemCaptureBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnDelete,
-      @NonNull ImageView ivOriginal, @NonNull ImageView ivProcessed, @NonNull TextView tvIssues,
-      @NonNull TextView tvKind, @NonNull TextView tvMeta, @NonNull TextView tvOcr,
-      @NonNull TextView tvVerdict) {
+      @NonNull CheckBox cbCompare, @NonNull ImageView ivOriginal, @NonNull ImageView ivProcessed,
+      @NonNull TextView tvIssues, @NonNull TextView tvKind, @NonNull TextView tvMeta,
+      @NonNull TextView tvOcr, @NonNull TextView tvVerdict) {
     this.rootView = rootView;
     this.btnDelete = btnDelete;
+    this.cbCompare = cbCompare;
     this.ivOriginal = ivOriginal;
     this.ivProcessed = ivProcessed;
     this.tvIssues = tvIssues;
@@ -90,6 +95,12 @@ public final class ItemCaptureBinding implements ViewBinding {
       id = R.id.btnDelete;
       ImageButton btnDelete = ViewBindings.findChildViewById(rootView, id);
       if (btnDelete == null) {
+        break missingId;
+      }
+
+      id = R.id.cbCompare;
+      CheckBox cbCompare = ViewBindings.findChildViewById(rootView, id);
+      if (cbCompare == null) {
         break missingId;
       }
 
@@ -135,8 +146,8 @@ public final class ItemCaptureBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemCaptureBinding((LinearLayout) rootView, btnDelete, ivOriginal, ivProcessed,
-          tvIssues, tvKind, tvMeta, tvOcr, tvVerdict);
+      return new ItemCaptureBinding((LinearLayout) rootView, btnDelete, cbCompare, ivOriginal,
+          ivProcessed, tvIssues, tvKind, tvMeta, tvOcr, tvVerdict);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -30,6 +30,9 @@ public final class FragmentMachineCaptureBinding implements ViewBinding {
   public final MaterialButton btnCamera;
 
   @NonNull
+  public final MaterialButton btnCompareDino;
+
+  @NonNull
   public final MaterialButton btnGallery;
 
   @NonNull
@@ -73,16 +76,17 @@ public final class FragmentMachineCaptureBinding implements ViewBinding {
 
   private FragmentMachineCaptureBinding(@NonNull LinearLayout rootView,
       @NonNull LinearLayout actionsRow, @NonNull MaterialButton btnCamera,
-      @NonNull MaterialButton btnGallery, @NonNull MaterialButton btnIdentifyMachine,
-      @NonNull MaterialButton btnKindComponent, @NonNull MaterialButton btnKindMachine,
-      @NonNull MaterialButton btnKindNameplate, @NonNull MaterialButton btnNewMachine,
-      @NonNull MaterialButton btnReviewNameplate, @NonNull MaterialButton btnSave,
-      @NonNull MaterialButtonToggleGroup kindGroup, @NonNull RecyclerView list,
-      @NonNull LinearProgressIndicator progress, @NonNull TextView tvEmpty,
-      @NonNull TextView tvProcessing, @NonNull TextView tvSummary) {
+      @NonNull MaterialButton btnCompareDino, @NonNull MaterialButton btnGallery,
+      @NonNull MaterialButton btnIdentifyMachine, @NonNull MaterialButton btnKindComponent,
+      @NonNull MaterialButton btnKindMachine, @NonNull MaterialButton btnKindNameplate,
+      @NonNull MaterialButton btnNewMachine, @NonNull MaterialButton btnReviewNameplate,
+      @NonNull MaterialButton btnSave, @NonNull MaterialButtonToggleGroup kindGroup,
+      @NonNull RecyclerView list, @NonNull LinearProgressIndicator progress,
+      @NonNull TextView tvEmpty, @NonNull TextView tvProcessing, @NonNull TextView tvSummary) {
     this.rootView = rootView;
     this.actionsRow = actionsRow;
     this.btnCamera = btnCamera;
+    this.btnCompareDino = btnCompareDino;
     this.btnGallery = btnGallery;
     this.btnIdentifyMachine = btnIdentifyMachine;
     this.btnKindComponent = btnKindComponent;
@@ -135,6 +139,12 @@ public final class FragmentMachineCaptureBinding implements ViewBinding {
       id = R.id.btnCamera;
       MaterialButton btnCamera = ViewBindings.findChildViewById(rootView, id);
       if (btnCamera == null) {
+        break missingId;
+      }
+
+      id = R.id.btnCompareDino;
+      MaterialButton btnCompareDino = ViewBindings.findChildViewById(rootView, id);
+      if (btnCompareDino == null) {
         break missingId;
       }
 
@@ -223,9 +233,9 @@ public final class FragmentMachineCaptureBinding implements ViewBinding {
       }
 
       return new FragmentMachineCaptureBinding((LinearLayout) rootView, actionsRow, btnCamera,
-          btnGallery, btnIdentifyMachine, btnKindComponent, btnKindMachine, btnKindNameplate,
-          btnNewMachine, btnReviewNameplate, btnSave, kindGroup, list, progress, tvEmpty,
-          tvProcessing, tvSummary);
+          btnCompareDino, btnGallery, btnIdentifyMachine, btnKindComponent, btnKindMachine,
+          btnKindNameplate, btnNewMachine, btnReviewNameplate, btnSave, kindGroup, list, progress,
+          tvEmpty, tvProcessing, tvSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

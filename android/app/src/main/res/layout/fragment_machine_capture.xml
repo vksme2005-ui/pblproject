@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Machine recognition: on-device capture, OpenCV processing and quality checks (M1), nameplate OCR (M2), opt-in upload (M3). -->
+<!-- Machine capture with DINOv2 image comparison -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -127,7 +127,6 @@
         android:paddingBottom="16dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-    <!-- Milestone 2/3: review the OCR'd nameplate fields; upload only when the user asks. -->
     <LinearLayout
         android:id="@+id/actionsRow"
         android:layout_width="match_parent"
@@ -155,6 +154,17 @@
             android:text="@string/capture_save" />
     </LinearLayout>
 
+    <!-- DINOv2 image comparison -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCompareDino"
+        style="@style/TwinView.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:enabled="false"
+        android:text="Compare with DINOv2 (0/2)"
+        app:icon="@drawable/ic_image" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnIdentifyMachine"
         style="@style/TwinView.ActionButton"
@@ -170,4 +180,5 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/capture_new_machine" />
+
 </LinearLayout>

@@ -16,6 +16,10 @@
         "source": "com.twinview.app-main-57:/layout/fragment_reports.xml"
     },
     {
+        "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_dino_comparison.xml",
+        "source": "com.twinview.app-main-57:/layout/fragment_dino_comparison.xml"
+    },
+    {
         "merged": "com.twinview.app-mergeDebugResources-54:/layout/fragment_nameplate_review.xml",
         "source": "com.twinview.app-main-57:/layout/fragment_nameplate_review.xml"
     },

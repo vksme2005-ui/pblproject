@@ -93,8 +93,11 @@ id btnAskAi
 id btnBack
 id btnCamera
 id btnChangeStatus
+id btnCompare
+id btnCompareDino
 id btnCreate
 id btnDelete
+id btnDinoComparison
 id btnDownload
 id btnEdit
 id btnFollowUp
@@ -120,12 +123,15 @@ id btnReviewNameplate
 id btnSave
 id btnSaveProfile
 id btnSaveReview
+id btnSelectImage1
+id btnSelectImage2
 id btnSend
 id btnSignIn
 id btnSignOut
 id btnUploadDocument
 id bubble
 id cardMaintenance
+id cbCompare
 id cbConfirm
 id checklist
 id checklistRows
@@ -134,6 +140,7 @@ id chipsCondition
 id chipsStatus
 id content
 id dashboardFragment
+id dinoComparisonFragment
 id documentRows
 id emptyIntro
 id etConfirm
@@ -171,6 +178,8 @@ id inspectionDetailFragment
 id inspectionFormFragment
 id inspectionListFragment
 id inspectionRows
+id ivImage1
+id ivImage2
 id ivOriginal
 id ivProcessed
 id ivSource
@@ -201,6 +210,7 @@ id recognitionRows
 id registerFragment
 id reportRows
 id reportsFragment
+id resultCard
 id root
 id row
 id rvImages
@@ -273,6 +283,7 @@ id tvConditionError
 id tvCount
 id tvCriticality
 id tvDetails
+id tvDevice
 id tvDocumentsUnavailable
 id tvDueSoon
 id tvEmpty
@@ -283,6 +294,7 @@ id tvItem
 id tvKey
 id tvKind
 id tvLabel
+id tvMessage
 id tvMeta
 id tvMissingTitle
 id tvName
@@ -299,7 +311,9 @@ id tvOverdue
 id tvProcessing
 id tvRecognitionSummary
 id tvRecognitionUnavailable
+id tvScore
 id tvSignedInAs
+id tvSimilarity
 id tvSourceInfo
 id tvStatus
 id tvSubtitle
@@ -321,6 +335,7 @@ layout fragment_asset_edit
 layout fragment_asset_list
 layout fragment_assistant
 layout fragment_dashboard
+layout fragment_dino_comparison
 layout fragment_forgot_password
 layout fragment_inspection_detail
 layout fragment_inspection_form
@@ -356,6 +371,7 @@ string about_version
 string account
 string action_add_asset
 string action_ask_assistant
+string action_dino_comparison
 string action_log_maintenance
 string action_new_inspection
 string active_assets
@@ -414,6 +430,7 @@ string brand_footer
 string brand_tagline
 string cancel
 string capture_brand
+string capture_compare
 string capture_continue_anyway
 string capture_delete_message
 string capture_delete_title

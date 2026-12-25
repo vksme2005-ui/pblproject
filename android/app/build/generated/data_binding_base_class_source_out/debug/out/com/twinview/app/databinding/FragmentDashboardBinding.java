@@ -31,6 +31,9 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final MaterialButton btnAskAi;
 
   @NonNull
+  public final MaterialButton btnDinoComparison;
+
+  @NonNull
   public final MaterialButton btnLogMaintenance;
 
   @NonNull
@@ -77,18 +80,19 @@ public final class FragmentDashboardBinding implements ViewBinding {
 
   private FragmentDashboardBinding(@NonNull SwipeRefreshLayout rootView,
       @NonNull LinearLayout activityList, @NonNull MaterialButton btnAddAsset,
-      @NonNull MaterialButton btnAskAi, @NonNull MaterialButton btnLogMaintenance,
-      @NonNull MaterialButton btnNewInspection, @NonNull LinearLayout cardMaintenance,
-      @NonNull LinearLayout content, @NonNull ViewStateBinding state,
-      @NonNull LinearLayout statusBars, @NonNull SwipeRefreshLayout swipe,
-      @NonNull ViewStatTileBinding tileActive, @NonNull ViewStatTileBinding tileAttention,
-      @NonNull ViewStatTileBinding tileInspections, @NonNull ViewStatTileBinding tileTotal,
-      @NonNull TextView tvDueSoon, @NonNull TextView tvGreeting, @NonNull TextView tvNoActivity,
-      @NonNull TextView tvOverdue) {
+      @NonNull MaterialButton btnAskAi, @NonNull MaterialButton btnDinoComparison,
+      @NonNull MaterialButton btnLogMaintenance, @NonNull MaterialButton btnNewInspection,
+      @NonNull LinearLayout cardMaintenance, @NonNull LinearLayout content,
+      @NonNull ViewStateBinding state, @NonNull LinearLayout statusBars,
+      @NonNull SwipeRefreshLayout swipe, @NonNull ViewStatTileBinding tileActive,
+      @NonNull ViewStatTileBinding tileAttention, @NonNull ViewStatTileBinding tileInspections,
+      @NonNull ViewStatTileBinding tileTotal, @NonNull TextView tvDueSoon,
+      @NonNull TextView tvGreeting, @NonNull TextView tvNoActivity, @NonNull TextView tvOverdue) {
     this.rootView = rootView;
     this.activityList = activityList;
     this.btnAddAsset = btnAddAsset;
     this.btnAskAi = btnAskAi;
+    this.btnDinoComparison = btnDinoComparison;
     this.btnLogMaintenance = btnLogMaintenance;
     this.btnNewInspection = btnNewInspection;
     this.cardMaintenance = cardMaintenance;
@@ -148,6 +152,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
       id = R.id.btnAskAi;
       MaterialButton btnAskAi = ViewBindings.findChildViewById(rootView, id);
       if (btnAskAi == null) {
+        break missingId;
+      }
+
+      id = R.id.btnDinoComparison;
+      MaterialButton btnDinoComparison = ViewBindings.findChildViewById(rootView, id);
+      if (btnDinoComparison == null) {
         break missingId;
       }
 
@@ -243,9 +253,10 @@ public final class FragmentDashboardBinding implements ViewBinding {
       }
 
       return new FragmentDashboardBinding((SwipeRefreshLayout) rootView, activityList, btnAddAsset,
-          btnAskAi, btnLogMaintenance, btnNewInspection, cardMaintenance, content, binding_state,
-          statusBars, swipe, binding_tileActive, binding_tileAttention, binding_tileInspections,
-          binding_tileTotal, tvDueSoon, tvGreeting, tvNoActivity, tvOverdue);
+          btnAskAi, btnDinoComparison, btnLogMaintenance, btnNewInspection, cardMaintenance,
+          content, binding_state, statusBars, swipe, binding_tileActive, binding_tileAttention,
+          binding_tileInspections, binding_tileTotal, tvDueSoon, tvGreeting, tvNoActivity,
+          tvOverdue);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

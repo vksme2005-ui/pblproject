@@ -40,6 +40,7 @@
     <string name="account">Account</string>
     <string name="action_add_asset">Add asset</string>
     <string name="action_ask_assistant">Ask the AI assistant</string>
+    <string name="action_dino_comparison">DINOv2 Image Comparison</string>
     <string name="action_log_maintenance">Log maintenance</string>
     <string name="action_new_inspection">New inspection</string>
     <string name="active_assets">Active</string>
@@ -98,6 +99,7 @@
     <string name="brand_tagline">SMART INDUSTRIAL ASSET MANAGEMENT</string>
     <string name="cancel">Cancel</string>
     <string name="capture_brand">MACHINE RECOGNITION</string>
+    <string name="capture_compare">Compare</string>
     <string name="capture_continue_anyway">Continue anyway</string>
     <string name="capture_delete_message">Delete this photo? Its original and processed copies are removed from this device permanently.</string>
     <string name="capture_delete_title">Delete photo</string>

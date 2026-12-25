@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TwinView2"
+rootProject.name = "twinview02"
 include(":app")

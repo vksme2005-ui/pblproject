@@ -4,7 +4,7 @@
     <string name="brand_tagline">SMART INDUSTRIAL ASSET MANAGEMENT</string>
     <string name="brand_footer">INTELLIGENT ASSET MANAGEMENT</string>
     <string name="logo_description">TwinView logo</string>
-
+    <string name="action_dino_comparison">DINOv2 Image Comparison</string>
     <!-- Common -->
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
@@ -414,4 +414,5 @@
     <string name="review_raw">Read as: \"%1$s\"</string>
     <string name="review_alternatives">Different values on the plate: %1$s</string>
     <string name="review_source_photo">From photo %1$s</string>
+    <string name="capture_compare">Compare</string>
 </resources>

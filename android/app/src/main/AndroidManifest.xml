@@ -8,7 +8,6 @@
     <!-- Photos are taken by the system camera app (ACTION_IMAGE_CAPTURE) and picked with the
          Photo Picker, so neither CAMERA nor storage permissions are required. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
-
     <application
         android:name=".TwinViewApp"
         android:allowBackup="true"
@@ -20,6 +19,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TwinView"
+        android:usesCleartextTraffic="true"
         tools:targetApi="37">
 
         <activity

@@ -89,6 +89,9 @@ class DashboardFragment : Fragment() {
         b.btnAddAsset.setOnClickListener { nav.navigate(R.id.assetEditFragment) }
         b.btnLogMaintenance.setOnClickListener { nav.navigate(R.id.maintenanceEditFragment) }
         b.btnAskAi.setOnClickListener { nav.navigate(R.id.assistantFragment) }
+        b.btnDinoComparison.setOnClickListener {
+            nav.navigate(R.id.dinoComparisonFragment)
+        }
         b.cardMaintenance.setOnClickListener { nav.navigate(R.id.maintenanceListFragment) }
         b.tileTotal.root.setOnClickListener { nav.navigate(R.id.assetListFragment) }
         b.tileInspections.root.setOnClickListener { nav.navigate(R.id.inspectionListFragment) }

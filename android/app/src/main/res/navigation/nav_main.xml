@@ -5,6 +5,7 @@
     app:startDestination="@id/dashboardFragment">
 
     <!-- Top-level (bottom navigation) -->
+
     <fragment
         android:id="@+id/dashboardFragment"
         android:name="com.twinview.app.ui.dashboard.DashboardFragment"
@@ -19,14 +20,26 @@
         android:id="@+id/inspectionListFragment"
         android:name="com.twinview.app.ui.inspection.InspectionListFragment"
         android:label="@string/inspections">
-        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
 
     <fragment
         android:id="@+id/assistantFragment"
         android:name="com.twinview.app.ui.assistant.AssistantFragment"
         android:label="@string/assistant_title">
-        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
 
     <fragment
@@ -34,70 +47,147 @@
         android:name="com.twinview.app.ui.reports.ReportsFragment"
         android:label="@string/reports_title" />
 
+
     <!-- Detail / form screens -->
+
     <fragment
         android:id="@+id/assetDetailFragment"
         android:name="com.twinview.app.ui.assets.AssetDetailFragment"
         android:label="@string/digital_twin">
-        <argument android:name="assetId" app:argType="string" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string" />
+
     </fragment>
 
     <fragment
         android:id="@+id/assetEditFragment"
         android:name="com.twinview.app.ui.assets.AssetEditFragment"
         android:label="@string/add_asset_title">
-        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
-        <argument android:name="recognitionSessionId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
-        <argument android:name="recognitionResultJson" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <argument
+            android:name="recognitionSessionId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <argument
+            android:name="recognitionResultJson"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
 
     <fragment
         android:id="@+id/inspectionFormFragment"
         android:name="com.twinview.app.ui.inspection.InspectionFormFragment"
         android:label="@string/new_inspection">
-        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
 
     <fragment
         android:id="@+id/inspectionDetailFragment"
         android:name="com.twinview.app.ui.inspection.InspectionDetailFragment"
         android:label="@string/inspection_details">
-        <argument android:name="inspectionId" app:argType="string" />
+
+        <argument
+            android:name="inspectionId"
+            app:argType="string" />
+
     </fragment>
 
     <fragment
         android:id="@+id/maintenanceListFragment"
         android:name="com.twinview.app.ui.maintenance.MaintenanceListFragment"
         android:label="@string/maintenance_history">
-        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
 
     <fragment
         android:id="@+id/maintenanceEditFragment"
         android:name="com.twinview.app.ui.maintenance.MaintenanceEditFragment"
         android:label="@string/add_maintenance">
-        <argument android:name="recordId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
-        <argument android:name="assetId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
-        <argument android:name="inspectionId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="recordId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <argument
+            android:name="assetId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <argument
+            android:name="inspectionId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.twinview.app.ui.settings.SettingsFragment"
         android:label="@string/settings_title" />
+
+
+    <!-- Machine recognition -->
+
     <fragment
         android:id="@+id/machineCaptureFragment"
         android:name="com.twinview.app.ui.recognition.MachineCaptureFragment"
         android:label="@string/nav_identify_machine">
-        <argument android:name="captureSessionId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+
+        <argument
+            android:name="captureSessionId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
     </fragment>
+
+    <!-- Nameplate OCR review -->
 
     <fragment
         android:id="@+id/nameplateReviewFragment"
         android:name="com.twinview.app.ui.recognition.NameplateReviewFragment"
         android:label="@string/review_title">
+
         <argument
             android:name="sessionId"
             app:argType="string" />
+
     </fragment>
+
+
+    <!-- DINOv2 AI image comparison -->
+
+    <fragment
+        android:id="@+id/dinoComparisonFragment"
+        android:name="com.twinview.app.ui.recognition.DinoComparisonFragment"
+        android:label="DINOv2 Image Comparison" />
+
 </navigation>

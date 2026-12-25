@@ -91,8 +91,11 @@ int id btnAskAi 0x0
 int id btnBack 0x0
 int id btnCamera 0x0
 int id btnChangeStatus 0x0
+int id btnCompare 0x0
+int id btnCompareDino 0x0
 int id btnCreate 0x0
 int id btnDelete 0x0
+int id btnDinoComparison 0x0
 int id btnDownload 0x0
 int id btnEdit 0x0
 int id btnFollowUp 0x0
@@ -118,12 +121,15 @@ int id btnReviewNameplate 0x0
 int id btnSave 0x0
 int id btnSaveProfile 0x0
 int id btnSaveReview 0x0
+int id btnSelectImage1 0x0
+int id btnSelectImage2 0x0
 int id btnSend 0x0
 int id btnSignIn 0x0
 int id btnSignOut 0x0
 int id btnUploadDocument 0x0
 int id bubble 0x0
 int id cardMaintenance 0x0
+int id cbCompare 0x0
 int id cbConfirm 0x0
 int id checklist 0x0
 int id checklistRows 0x0
@@ -132,6 +138,7 @@ int id chipsCondition 0x0
 int id chipsStatus 0x0
 int id content 0x0
 int id dashboardFragment 0x0
+int id dinoComparisonFragment 0x0
 int id documentRows 0x0
 int id emptyIntro 0x0
 int id etConfirm 0x0
@@ -169,6 +176,8 @@ int id inspectionDetailFragment 0x0
 int id inspectionFormFragment 0x0
 int id inspectionListFragment 0x0
 int id inspectionRows 0x0
+int id ivImage1 0x0
+int id ivImage2 0x0
 int id ivOriginal 0x0
 int id ivProcessed 0x0
 int id ivSource 0x0
@@ -199,6 +208,7 @@ int id recognitionRows 0x0
 int id registerFragment 0x0
 int id reportRows 0x0
 int id reportsFragment 0x0
+int id resultCard 0x0
 int id root 0x0
 int id row 0x0
 int id rvImages 0x0
@@ -271,6 +281,7 @@ int id tvConditionError 0x0
 int id tvCount 0x0
 int id tvCriticality 0x0
 int id tvDetails 0x0
+int id tvDevice 0x0
 int id tvDocumentsUnavailable 0x0
 int id tvDueSoon 0x0
 int id tvEmpty 0x0
@@ -281,6 +292,7 @@ int id tvItem 0x0
 int id tvKey 0x0
 int id tvKind 0x0
 int id tvLabel 0x0
+int id tvMessage 0x0
 int id tvMeta 0x0
 int id tvMissingTitle 0x0
 int id tvName 0x0
@@ -297,7 +309,9 @@ int id tvOverdue 0x0
 int id tvProcessing 0x0
 int id tvRecognitionSummary 0x0
 int id tvRecognitionUnavailable 0x0
+int id tvScore 0x0
 int id tvSignedInAs 0x0
+int id tvSimilarity 0x0
 int id tvSourceInfo 0x0
 int id tvStatus 0x0
 int id tvSubtitle 0x0
@@ -319,6 +333,7 @@ int layout fragment_asset_edit 0x0
 int layout fragment_asset_list 0x0
 int layout fragment_assistant 0x0
 int layout fragment_dashboard 0x0
+int layout fragment_dino_comparison 0x0
 int layout fragment_forgot_password 0x0
 int layout fragment_inspection_detail 0x0
 int layout fragment_inspection_form 0x0
@@ -354,6 +369,7 @@ int string about_version 0x0
 int string account 0x0
 int string action_add_asset 0x0
 int string action_ask_assistant 0x0
+int string action_dino_comparison 0x0
 int string action_log_maintenance 0x0
 int string action_new_inspection 0x0
 int string active_assets 0x0
@@ -412,6 +428,7 @@ int string brand_footer 0x0
 int string brand_tagline 0x0
 int string cancel 0x0
 int string capture_brand 0x0
+int string capture_compare 0x0
 int string capture_continue_anyway 0x0
 int string capture_delete_message 0x0
 int string capture_delete_title 0x0

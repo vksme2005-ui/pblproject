@@ -1,8 +1,0 @@
-12-10 11:53:13.741 11769 11782 I TestRunner: started: nameplateCaptureIsReadAutomaticallyButMachinePhotoIsNot(com.twinview.app.imaging.OcrInstrumentedTest)
-12-10 11:53:13.991 11769 11797 D PipelineManager: Start process bitmap
-12-10 11:53:13.995 11769 11792 D TransportRuntime.SQLiteEventStore: Storing event with priority=DEFAULT, name=FIREBASE_ML_SDK for destination cct
-12-10 11:53:14.009 11769 11792 D TransportRuntime.JobInfoScheduler: Upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-12-10 11:53:14.054 11769 11799 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-10 11:53:14.315 11769 11797 D PipelineManager: OCR process succeeded via visionkit pipeline.
-12-10 11:53:14.564 11769 11782 I TV-OCR  : [pipeline] manufacturer=ABB, brand=ABB, power_kw=11, voltage=400, current=21.5, frequency=50, speed_rpm=1465, ip_rating=IP55, efficiency_class=IE3
-12-10 11:53:14.567 11769 11782 I TestRunner: finished: nameplateCaptureIsReadAutomaticallyButMachinePhotoIsNot(com.twinview.app.imaging.OcrInstrumentedTest)

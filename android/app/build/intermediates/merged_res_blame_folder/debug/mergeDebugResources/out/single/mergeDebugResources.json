@@ -104,6 +104,10 @@
         "source": "com.twinview.app-main-57:/drawable-nodpi/twinview_factory_bg.jpg"
     },
     {
+        "merged": "com.twinview.app-debug-55:/layout_fragment_dino_comparison.xml.flat",
+        "source": "com.twinview.app-main-57:/layout/fragment_dino_comparison.xml"
+    },
+    {
         "merged": "com.twinview.app-debug-55:/layout_fragment_register.xml.flat",
         "source": "com.twinview.app-main-57:/layout/fragment_register.xml"
     },

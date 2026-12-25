@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/swipe"
     android:layout_width="match_parent"
@@ -59,9 +60,18 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <include android:id="@+id/tileTotal" layout="@layout/view_stat_tile" />
-                    <Space android:layout_width="12dp" android:layout_height="1dp" />
-                    <include android:id="@+id/tileActive" layout="@layout/view_stat_tile" />
+                    <include
+                        android:id="@+id/tileTotal"
+                        layout="@layout/view_stat_tile" />
+
+                    <Space
+                        android:layout_width="12dp"
+                        android:layout_height="1dp" />
+
+                    <include
+                        android:id="@+id/tileActive"
+                        layout="@layout/view_stat_tile" />
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -71,9 +81,18 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <include android:id="@+id/tileAttention" layout="@layout/view_stat_tile" />
-                    <Space android:layout_width="12dp" android:layout_height="1dp" />
-                    <include android:id="@+id/tileInspections" layout="@layout/view_stat_tile" />
+                    <include
+                        android:id="@+id/tileAttention"
+                        layout="@layout/view_stat_tile" />
+
+                    <Space
+                        android:layout_width="12dp"
+                        android:layout_height="1dp" />
+
+                    <include
+                        android:id="@+id/tileInspections"
+                        layout="@layout/view_stat_tile" />
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -107,6 +126,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp" />
+
                 </LinearLayout>
 
                 <TextView
@@ -135,6 +155,7 @@
                     android:layout_marginTop="8dp"
                     android:text="@string/no_recent_activity"
                     android:visibility="gone" />
+
             </LinearLayout>
 
             <TextView
@@ -173,6 +194,19 @@
                 android:layout_marginTop="10dp"
                 android:text="@string/action_ask_assistant"
                 app:icon="@drawable/ic_ai" />
+
+            <!-- DINOv2 AI Image Comparison -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDinoComparison"
+                style="@style/TwinView.ActionButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/action_dino_comparison"
+                app:icon="@drawable/ic_image" />
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

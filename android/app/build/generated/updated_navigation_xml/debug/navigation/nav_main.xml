@@ -5,6 +5,7 @@ android:id="@+id/nav_main"
 app:startDestination="@id/dashboardFragment" >
 
 <!-- Top-level (bottom navigation) -->
+
 <fragment
     android:id="@+id/dashboardFragment"
     android:name="com.twinview.app.ui.dashboard.DashboardFragment"
@@ -43,6 +44,7 @@ app:startDestination="@id/dashboardFragment" >
     android:label="@string/reports_title" />
 
 <!-- Detail / form screens -->
+
 <fragment
     android:id="@+id/assetDetailFragment"
     android:name="com.twinview.app.ui.assets.AssetDetailFragment"
@@ -135,6 +137,9 @@ app:startDestination="@id/dashboardFragment" >
     android:id="@+id/settingsFragment"
     android:name="com.twinview.app.ui.settings.SettingsFragment"
     android:label="@string/settings_title" />
+
+<!-- Machine recognition -->
+
 <fragment
     android:id="@+id/machineCaptureFragment"
     android:name="com.twinview.app.ui.recognition.MachineCaptureFragment"
@@ -147,6 +152,9 @@ app:startDestination="@id/dashboardFragment" >
         app:nullable="true" />
 
 </fragment>
+
+<!-- Nameplate OCR review -->
+
 <fragment
     android:id="@+id/nameplateReviewFragment"
     android:name="com.twinview.app.ui.recognition.NameplateReviewFragment"
@@ -157,4 +165,11 @@ app:startDestination="@id/dashboardFragment" >
         app:argType="string" />
 
 </fragment>
+
+<!-- DINOv2 AI image comparison -->
+
+<fragment
+    android:id="@+id/dinoComparisonFragment"
+    android:name="com.twinview.app.ui.recognition.DinoComparisonFragment"
+    android:label="DINOv2 Image Comparison" />
 </navigation>
