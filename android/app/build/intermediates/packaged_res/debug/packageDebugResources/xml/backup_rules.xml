@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The session is encrypted with a device-bound Keystore key and must not be backed up. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="twinview_secure.xml" />
+        <exclude domain="file" path="machine_captures/" />
+</full-backup-content>
